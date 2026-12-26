@@ -1,6 +1,6 @@
 <script setup lang="ts">
 const { isToday } = useEra()
-const { data } = await useAsyncData('about', () => queryCollection('pages').path('/pages/about').first())
+const { data } = await useContent('about', () => queryCollection('pages').path('/pages/about').first())
 const about = data.value!
 const { start, sections } = pageSections(about)
 useWorkMeta(about.title, about.description, about.photo)
@@ -10,7 +10,7 @@ useWorkMeta(about.title, about.description, about.photo)
   <!-- One page for every era. All the words are in content/pages/about.md: each "##" heading becomes a section here. -->
   <div class="about">
     <section class="opening">
-      <img v-if="about.photo" :src="about.photo" :alt="about.photoAlt" width="320" height="320">
+      <EraPicture v-if="about.photo" :src="about.photo" :alt="about.photoAlt" width="320" height="320" />
       <div>
         <h1>{{ about.heading ?? about.title }}</h1>
         <DraftNote :reviewed="about.reviewed" />

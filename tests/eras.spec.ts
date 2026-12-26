@@ -204,15 +204,22 @@ test('dragging follows the pointer and the slider stays still', async ({ page })
   await page.mouse.up()
 })
 
+// In small groups, so they can run side by side.
+const CHECKED = [
+  ['/', '/contact', '/projects/plotdevice'],
+  ['/projects', '/talks', '/talks/wait-tahw'],
+  ['/projects/rtl-wtf', '/projects/techbro-skills', '/talks/when-knowledge-is-free'],
+  ['/about', '/speaking', '/now'],
+]
 for (const width of [1440, 390, 320]) {
-  for (const era of ERAS) {
-    test(`${era} at ${width}px: accessible, and no sideways scrolling`, async ({ browser }) => {
+  for (const era of ERAS) for (const paths of CHECKED) {
+    test(`${era} at ${width}px: ${paths.join(' ')} accessible, and no sideways scrolling`, async ({ browser }) => {
       const context = await browser.newContext({ viewport: { width, height: 844 }, reducedMotion: 'reduce' })
       const page = await context.newPage()
-      for (const path of ['/', '/contact', '/projects/plotdevice', '/projects', '/talks', '/talks/wait-tahw', '/projects/rtl-wtf', '/projects/techbro-skills', '/talks/when-knowledge-is-free', '/about', '/speaking', '/now']) {
+      for (const path of paths) {
         await open(page, path, era)
         expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `${path} overflows`).toBeLessThanOrEqual(0)
-        const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze()
+        const { violations } = await new AxeBuilder({ page }).analyze()
         expect(violations.map(v => `${path} ${v.id}: ${v.nodes[0]!.target}`)).toEqual([])
       }
       await context.close()
@@ -330,3 +337,67 @@ test('the speaker kit copies a bio, and the photos exist', async ({ page, contex
   expect(photos).toHaveLength(2)
   for (const photo of photos) expect((await request.get(photo)).headers()['content-type']).toBe('image/jpeg')
 })
+
+test('nothing keeps moving for more than five seconds, unless there is a way to stop it', async ({ page }) => {
+  for (const era of ['today', ...ERAS.filter(e => e !== 'today')]) {
+    await open(page, '/', era)
+    const endless = await page.evaluate(() => document.getAnimations().filter(a => Number(a.effect!.getComputedTiming().endTime) > 5000).length)
+    expect(endless, era).toBe(era === '1997' ? 1 : 0)
+  }
+  await open(page, '/', '1997')
+  const sign = page.getByAltText('Under construction')
+  await expect(sign).toHaveAttribute('src', /construction\.gif/)
+  await page.getByRole('button', { name: 'Make it stop' }).click()
+  await expect(sign).toHaveAttribute('src', /still\.gif/)
+  expect(await page.evaluate(() => document.getAnimations().length)).toBe(0)
+  await expect(page.getByText('Best viewed in Netscape')).toBeInViewport()
+})
+
+test('with reduced motion, nothing moves in any era', async ({ browser }) => {
+  const page = await (await browser.newContext({ reducedMotion: 'reduce' })).newPage()
+  for (const era of ['today', ...ERAS.filter(e => e !== 'today')]) {
+    await open(page, '/', era)
+    expect(await page.evaluate(() => document.getAnimations().length), era).toBe(0)
+  }
+  await open(page, '/', '1997')
+  expect(await page.getByAltText('Under construction').evaluate(img => (img as HTMLImageElement).currentSrc)).toContain('still')
+})
+
+test('eras without pictures link to them and say what they show', async ({ page, request }) => {
+  for (const era of ['1989', '1992']) {
+    await open(page, '/projects/dddnd', era)
+    await expect(page.locator('main img:visible')).toHaveCount(0)
+    await expect(page.locator('.r-file')).toContainText('gold castle emblem')
+    expect((await request.get((await page.getByRole('link', { name: 'Picture' }).getAttribute('href'))!)).ok()).toBe(true)
+  }
+})
+
+test('the Flash intro can be skipped', async ({ page }) => {
+  await open(page, '/', '2000')
+  await page.getByRole('button', { name: /Skip intro/ }).click()
+  await expect(page.getByText('Loading Flash intro')).toHaveCount(0)
+  await expect(page.locator('main')).toBeFocused()
+})
+
+for (const path of ['/', '/projects', '/projects/dddnd', '/talks', '/speaking']) {
+  test(`changing era on ${path} is instant: no blank page, no content database`, async ({ page }) => {
+    const heavy: string[] = []
+    page.on('request', (r) => { if (/sql_dump|sqlite|\.wasm/.test(r.url())) heavy.push(r.url()) })
+    await open(page, path)
+    // Watches every frame for a page without a heading.
+    await page.evaluate(() => {
+      (window as any).blank = 0
+      const look = () => { if (!document.querySelector('main h1')) (window as any).blank++; requestAnimationFrame(look) }
+      look()
+    })
+    await slider(page).focus()
+    for (const [key, era] of [['Home', '1989'], ['End', 'future'], ['ArrowLeft', 'today'], ['ArrowLeft', '2012']] as const) {
+      await page.keyboard.press(key)
+      await expect(page.locator(`[data-era="${era}"]`)).toBeVisible()
+    }
+    expect(await page.evaluate(() => (window as any).blank)).toBe(0)
+    await page.getByRole('link', { name: 'About', exact: true }).first().click()
+    await expect(page.locator('main h1')).toHaveText('Hi, I\'m Moriel')
+    expect(heavy).toEqual([])
+  })
+}

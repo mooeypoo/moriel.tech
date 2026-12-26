@@ -7,7 +7,7 @@
     Times,
     serif;
   text-align: center;
-  padding-bottom: 4rem;
+  padding-bottom: 110px;
 }
 .e1997 .r-lens {
   background: #ff0;
@@ -61,14 +61,20 @@
   }
 }
 .e1997 nav {
+  width: min(900px, calc(100% - 16px));
+  margin: auto;
   font-size: 1.15rem;
   padding: 0 12px;
   line-height: 1.9;
+  background: #000;
+  border: 4px ridge #c0c0c0;
 }
 .e1997 main {
-  max-width: 900px;
-  margin: auto;
-  padding: 0 12px;
+  width: min(900px, calc(100% - 16px));
+  margin: 1.2rem auto;
+  padding: 0 14px 14px;
+  background: #000038;
+  border: 7px ridge #c0c0c0;
 }
 .e1997 h1 {
   color: #0f0;
@@ -77,8 +83,10 @@
 }
 .e1997 h2 {
   color: #0ff;
-  font-size: 1.5rem;
-  margin: 0.4rem 0 0.6rem;
+  font-size: 1.4rem;
+  margin: 0 0 0.6rem;
+  padding: 0.25rem 0.5rem;
+  background: #606;
 }
 .e1997 main table {
   width: 100%;
@@ -97,15 +105,6 @@
 .e1997 main th {
   background: #606;
   color: #ff0;
-}
-.e1997 .r-layout {
-  table-layout: fixed;
-}
-.e1997 .r-layout > tbody > tr > td {
-  text-align: left;
-}
-.e1997 .r-layout section {
-  margin-bottom: 1.6rem;
 }
 .e1997 li img,
 .e1997 .r-spot img,
@@ -157,15 +156,6 @@
   padding: 0.4rem 1rem;
   margin: 1.5rem 0;
 }
-@media (max-width: 640px) {
-  .e1997 .r-layout,
-  .e1997 .r-layout > tbody,
-  .e1997 .r-layout > tbody > tr,
-  .e1997 .r-layout > tbody > tr > td {
-    display: block;
-    width: auto;
-  }
-}
 @media (prefers-reduced-motion: reduce) {
   .e1997 .r-marquee {
     white-space: normal;
@@ -211,4 +201,110 @@
 
 .e1997 .photos {
   justify-content: center;
+}
+
+/* Links at the end sit on black, not on stars. */
+.e1997 .r-end,
+.e1997 > footer {
+  width: min(900px, calc(100% - 16px));
+  margin: 0 auto;
+  padding: 0.2rem 12px 0.8rem;
+  background: #000;
+  border: 4px ridge #c0c0c0;
+}
+.e1997 > footer {
+  margin-top: 1.2rem;
+  padding-bottom: 0.8rem !important;
+}
+.e1997 .r-stop {
+  margin: 0 0 0.9rem;
+}
+.e1997 .r-stop button {
+  font: inherit;
+  background: #c0c0c0;
+  color: #000;
+  border: 3px outset #eee;
+}
+.e1997 .stopped .r-marquee {
+  white-space: normal;
+  padding-inline: 12px;
+}
+.e1997 .stopped .r-marquee span {
+  padding: 0;
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .e1997 .r-stop {
+    display: none;
+  }
+}
+
+/* A rainbow divider under every page title and the homepage opening */
+.e1997 h1::after,
+.e1997 .r-hero::after {
+  content: "";
+  display: block;
+  height: 5px;
+  margin-top: 0.7rem;
+  background: linear-gradient(90deg, #f00, #f90, #ff0, #0f0, #0ff, #00f, #f0f);
+}
+.e1997 .r-hero h1::after {
+  content: none;
+}
+
+/* Every section is a table cell */
+.e1997 main section section,
+.e1997 .r-hero ~ section,
+.e1997 .speaking > section,
+.e1997 .about > section {
+  border: 3px ridge #c0c0c0;
+  background: #000;
+  padding: 6px;
+  margin: 12px 0 0;
+}
+.e1997 section .r-act {
+  text-align: center;
+}
+.e1997 .r-projects ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.e1997 .r-projects li {
+  margin: 0;
+  border: 2px ridge #c0c0c0;
+  background: #006;
+  padding: 0.6rem;
+  text-align: center;
+}
+.e1997 .r-projects li img {
+  margin: 0 auto 0.5rem;
+}
+.e1997 .r-projects li:last-child:nth-child(odd) {
+  grid-column: 1/-1;
+}
+.e1997 .r-spot img {
+  margin: 0.5rem auto;
+}
+.e1997 table.r-ring {
+  margin: 0 auto;
+  border: 4px outset #c0c0c0;
+  background: #006;
+}
+.e1997 .r-ring td {
+  padding: 0.6rem 1.4rem;
+}
+.e1997 .r-ring b {
+  color: #ff0;
+}
+.e1997 .photos figcaption {
+  text-align: center;
+}
+@media (max-width: 640px) {
+  .e1997 .r-projects ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

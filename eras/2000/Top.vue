@@ -3,10 +3,20 @@ import type { Site } from '~/utils/site'
 import RetroNav from '../RetroNav.vue'
 
 defineProps<{ site: Site }>()
+const route = useRoute()
+const skipped = ref(false)
+function skip() {
+  skipped.value = true
+  document.getElementById('main')?.focus({ preventScroll: true })
+}
 </script>
 
 <template>
-  <header class="r-banner"><img src="/img/clipart-notebookpencil.png" alt="" width="84"><b>Moriel does tech</b></header>
+  <header class="r-banner"><img src="/img/clipart-notebookpencil.png" alt="" width="84" height="84"><b>Moriel does tech</b></header>
+  <div v-if="route.path === '/' && !skipped" class="r-intro" role="region" aria-label="Flash intro">
+    <p>Loading Flash intro... 99%</p><span class="r-load" aria-hidden="true"><i /></span>
+    <button type="button" @click="skip">Skip intro &gt;&gt;</button>
+  </div>
   <nav aria-label="Main">
     <h2>Menu</h2>
     <RetroNav :site="site" />

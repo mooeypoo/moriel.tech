@@ -113,12 +113,13 @@ A throwaway Nuxt 4.7.1 project with real markdown files, a `site.yml`, seven pla
 - Shared `?era=1997` links, reloads, and moving between pages all kept the era.
 - No page downloaded the in-browser database.
 
-It also exposed three mistakes to avoid in the real build:
+It also exposed mistakes to avoid. The database one was found later, in the real site:
 
 | Mistake | What happened | Rule |
 |---|---|---|
 | Changing era on `app:mounted` | 1997 content inside today's page | Wait for `app:suspense:resolve` |
 | Updating the URL before reading it | A shared `?era=` link opened as today | Read the era once, first |
+| Reading content with plain `useAsyncData` | Nuxt forgot the content on an era change, and downloaded the whole database to get it back | Use `useContent` |
 | A label that changes width beside the slider | The slider moved under the pointer, so a drag to 1989 stopped at 1992 | Give the era label a fixed width |
 
 Each one has a test in `tests/eras.spec.ts`.

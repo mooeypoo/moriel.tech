@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const { data } = await useAsyncData('now', () => queryCollection('pages').path('/pages/now').first())
+const { data } = await useContent('now', () => queryCollection('pages').path('/pages/now').first())
 const now = data.value!
 const { start, sections } = pageSections(now)
 const updated = new Date(`${now.updated}T12:00:00Z`).toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' })

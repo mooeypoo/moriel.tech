@@ -100,6 +100,15 @@ You can send people straight to one kind of request, for example `moriel.tech/sp
 
 They are plain text files: `content/pages/about.md` and `content/pages/now.md`. Each `##` heading becomes a section on the page. On the Now page, change `updated:` when you edit it.
 
+## Change an era
+
+Every era shows the same content, so you never add anything twice. What is special to an era is in its own folder, like `eras/1997/`:
+
+- `Top.vue` and `Bottom.vue` hold the words and jokes around the page. 1992 has only a top, and so does the future.
+- `skin.css` is how it looks.
+
+If something moves for more than five seconds, give people a way to stop it, like "Make it stop" in 1997. The tests check this.
+
 ## If something is wrong
 
 The build stops and says which file to fix, for example:

@@ -7,7 +7,7 @@ const go = (to: number) => setEra(ERAS[Math.min(ERAS.length - 1, Math.max(0, to)
 </script>
 
 <template>
-  <div class="dial" role="group" aria-label="Time travel">
+  <div class="dial" role="region" aria-label="Time travel">
     <button type="button" aria-label="Go to an earlier web" :aria-disabled="index === 0" @click="go(index - 1)">‹</button>
     <div class="middle">
       <!-- The label has a fixed width. If it grew and shrank, the slider would move under the pointer. -->

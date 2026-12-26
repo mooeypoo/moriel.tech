@@ -1,7 +1,7 @@
 <script setup lang="ts">
 const { isToday } = useEra()
 const site = await useSite()
-const { data } = await useAsyncData('speaker', () => queryCollection('speaker').first())
+const { data } = await useContent('speaker', () => queryCollection('speaker').first())
 const speaker = data.value!
 const { star, given } = pickTalks(await useTalks(site), site)
 const card = talkCard(star)

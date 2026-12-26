@@ -23,7 +23,7 @@ const made = pickProjects(projects, site).slice(0, site.home.projects.count)
   </section>
   <section class="r-spot">
     <h2>{{ site.promoted.fullTitle ?? site.promoted.title }}</h2>
-    <img v-if="site.promoted.cover" :src="site.promoted.cover" :alt="site.promoted.coverAlt" width="360" height="189">
+    <EraPicture v-if="site.promoted.cover" :src="site.promoted.cover" :alt="site.promoted.coverAlt" width="360" height="189" />
     <div>
       <p>{{ site.promoted.tagline }} {{ site.promoted.promo.pitch }}</p>
       <p class="r-act"><a class="k-btn" :href="site.promoted.url">{{ site.promoted.promo.button }}</a> <NuxtLink :to="site.promoted.path">Read the story</NuxtLink></p>
