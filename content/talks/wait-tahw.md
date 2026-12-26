@@ -28,4 +28,16 @@ related:
   - { type: project, ref: rtl-wtf }
 ---
 
-<!-- TODO(Moriel): the abstract and context are drafted in M7. -->
+## What it's about
+
+Supporting right-to-left languages isn't just translation and fonts. It makes you rethink where almost everything goes on the screen.
+
+That's hard, and it's also useful. When you have to reconsider your design for people who read in the other direction, you start to notice problems that were hurting everyone all along. Fix those, and you get stronger code and a smoother experience in every language.
+
+## Three times, three versions
+
+- **Strange Loop** is about design: how right-to-left support exposes decisions that weren't great to begin with, and how to fix them.
+- **linux.conf.au** goes deeper into the technical side: how a cursor should move through mixed text, file names in a terminal, and the hidden characters that hold a sentence together.
+- **Women in Localization** got the lightning version, "BiDi WAT??": a quick look at the more mind-boggling effects of bad support.
+
+You can play with the examples yourself at [rtl.wtf](/projects/rtl-wtf).

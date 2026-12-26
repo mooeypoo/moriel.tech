@@ -368,7 +368,7 @@ See [milestones.md](milestones.md).
 | Right-to-Left (RTL) Support for Websites | Learn with Jason, 2021 (livestream) | codetv.dev/series/learn-with-jason/s4/right-to-left-rtl-support-for-websites |
 | It's All Backwards: How the Human Element Makes Supporting BiDi Difficult | Internationalization & Unicode Conference 43, Oct 2019, Santa Clara | program PDF only: unicodeconference.org/iuc43/Conference_Program.pdf |
 | How We Let Our Users Translate Wikipedia's Interfaces for more than 400 Languages and Locales | IUC 42, Sep 2018, Santa Clara | program PDF only: unicodeconference.org/iuc42/Conference_Program.pdf |
-| Weaving Books into the Web, Starting with Wikipedia | Internet Archive, Oct 29 2019 | blog.archive.org/2019/10/29/weaving-books-into-the-web-starting-with-wikipedia/ |
+| Weaving Books into the Web, Starting with Wikipedia | Internet Archive, Oct 23 2019 (announced on its blog Oct 29) | blog.archive.org/2019/10/29/weaving-books-into-the-web-starting-with-wikipedia/ |
 | When knowledge is free but the infrastructure isn't | Adventures in DevOps ep. 280, Jul 24 2026 (podcast) | adventuresindevops.com/episodes/280-knowledge-is-free-infrastructure-is-not (transcript available) |
 | The Challenges of Modernizing MediaWiki's Monolith | Maintainable Software Podcast EP-188, Oct 22 2024 (podcast, 46 min) | maintainable.fm/episodes/moriel-schottlender-the-challenges-of-modernizing-mediawikis-monolith |
 

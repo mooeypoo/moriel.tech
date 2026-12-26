@@ -10,4 +10,8 @@ deliveries:
     format: talk
 ---
 
-<!-- TODO(Moriel): the abstract and context are drafted in M7. -->
+## What it's about
+
+Working remotely and internationally means working with people from all over the world. Localization usually comes up when we talk about products. This talk is about the workplace: we want people to feel like it was meant for them.
+
+<!-- TODO(Moriel): there's no recording or abstract online, so this comes from the old site's description and one slide. What were the main points? Do you still have the slides? -->

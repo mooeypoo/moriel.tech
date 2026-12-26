@@ -19,4 +19,4 @@ license: GPL-3.0
 
 A test suite for right-to-left support on the web.
 
-<!-- TODO(Moriel): the full write-up is drafted in M7. -->
+<!-- TODO(Moriel): write this when the site works again. See docs/todo.md. -->
