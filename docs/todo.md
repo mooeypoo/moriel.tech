@@ -14,6 +14,8 @@ Moriel's list. It isn't on the site, but the repo is public, so anyone who opens
 
 ## Content
 
+- [ ] **Edit the write-up drafts** for projects and talks. Each one was drafted only from public pages, so questions only you can answer are marked `TODO(Moriel)`. Add `reviewed: true` when you're happy with one. To list what's left: `grep -L "reviewed: true" content/{projects,talks}/*.md`
+- [ ] **Add these older talks?** They turned up while drafting: the Wikimedia tech talk [Nothing Left but Always Right](https://www.youtube.com/watch?v=qmLdHuFRGgM), "BiDi in the Wild" at the Unicode Conference, and a talk about open source at She Codes in Tel Aviv.
 - [ ] **Look for more talks and podcasts** that aren't listed yet. [What to collect](adding-content.md#when-youre-hunting-for-old-talks)
 - [ ] **What you need from a venue** (microphone, HDMI, sound): `avNeeds` in [speaker.yml](../content/speaker.yml). Optional.
 - [ ] **My story on the About page:** how I got from physics to software and to Wikimedia. The spot is marked in [about.md](../content/pages/about.md).

@@ -26,6 +26,26 @@ promo:
 
 ## What it is
 
-A quiet place to write your story. Put your ideas on cards, and move them until the order feels right. Your book lives on your computer, in a folder you can open.
+A quiet place to write your story. Your ideas, your plan and your chapters stay together, on your own computer.
 
-<!-- TODO(Moriel): the full write-up is drafted in M7. These lines are from plotdevice.app. -->
+## From loose notes to a finished book
+
+Put your ideas on cards, and move them until the order feels right. Then open a chapter and write, with the plan waiting beside the page.
+
+Give each character and place a page of its own. Type @ and the start of a name to link to it, so you don't have to hold it all in your head. Who was Aunt Bea again?
+
+Already started in Word? Bring the file in, and Plot Device finds the chapters. You can save the book as a Word file again whenever you like.
+
+## Your book stays at home
+
+It lives on your computer, in a folder you can open. There's no account, Plot Device never sends your writing anywhere, and there's no AI in it.
+
+It saves a moment after you stop typing, and keeps earlier versions of every chapter in case you regret a change.
+
+## In your own language
+
+You can write left to right, right to left, or both on the same page. The app itself is in English and Hebrew, with more languages on the way.
+
+It runs on Windows and Linux, with a test version for Mac.
+
+<!-- TODO(Moriel): you write fiction too. Did you build this for your own stories? -->

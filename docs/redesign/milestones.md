@@ -10,8 +10,8 @@ The new site is built on the `redesign` branch, one pull request per milestone. 
 | **M3** | The rest of the homepage, featured projects, and the promotion popup | Done |
 | **M4** | Speaking, About and Now pages, speaker kit, and the full booking form | Done |
 | **M5** | Each retro era in full detail, and an accessibility pass | Done |
-| **M6** | Automatic posts and videos, the Videos page, and rebuilds when the blog publishes | In review |
-| **M7** | Write-up drafts for every project and talk, for Moriel to edit | |
+| **M6** | Automatic posts and videos, the Videos page, and rebuilds when the blog publishes | Done |
+| **M7** | Write-up drafts for every project and talk, for Moriel to edit | In review |
 | **M8** | Search and sharing details, link checks, and final speed and accessibility reports | |
 
 ## Before launch
@@ -20,6 +20,15 @@ The new site is built on the `redesign` branch, one pull request per milestone. 
 - Every `TODO(Moriel)` is answered or removed.
 - Point the blog's build hook at `main` instead of `redesign`, and turn on the daily check. [How](../automatic-updates.md#at-launch)
 - Keep `public/sw.js` for about a year. It removes the old site's offline cache from returning visitors' browsers.
+
+## After launch: keeping the site fresh with less work
+
+A brainstorm with Moriel first. Nothing here is decided. The goal: publishing a video or a post should never mean updating several sites by hand. Posts belong on the blog and videos on the channel. This site points to them and adds what they don't have.
+
+- **How much of the blog and the channel should this site show?** It now copies titles, dates and pictures from their feeds by itself. Is that right, or is a link to the newest of each enough? Should the Videos page stay?
+- **What still has to be typed by hand?** The Now page names the latest post, essay and video. The feeds could fill those in, or the page could leave them out.
+- **What else could read a feed?** Projects from GitHub, talks from one list, the other sites from this one.
+- **Where should each fact live?** Bios, links and project descriptions are repeated across sites. Which one is the original?
 
 ## After launch: the next version of the era slider
 
