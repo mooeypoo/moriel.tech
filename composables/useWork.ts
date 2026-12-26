@@ -3,7 +3,7 @@ import type { Site } from '~/utils/site'
 
 /** Every project: featured ones first, then newest first. */
 export async function useProjects(site: Site) {
-  const { data } = await useAsyncData('projects', () => queryCollection('projects')
+  const { data } = await useContent('projects', () => queryCollection('projects')
     .select('path', 'title', 'tagline', 'group', 'status', 'url', 'detail', 'added', 'cover', 'coverAlt', 'coverTall', 'themes')
     .where('draft', '=', false).order('added', 'DESC').all())
   return featuredFirst(data.value ?? [], site.home.projects.featured)
@@ -11,7 +11,7 @@ export async function useProjects(site: Site) {
 
 /** Every talk: featured ones first, then the most recently given. */
 export async function useTalks(site: Site) {
-  const { data } = await useAsyncData('talks', () => queryCollection('talks')
+  const { data } = await useContent('talks', () => queryCollection('talks')
     .select('path', 'title', 'description', 'deliveries', 'cover', 'coverAlt', 'coverTall', 'themes').where('draft', '=', false).all())
   const latest = (t: { deliveries: { date: string }[] }) => t.deliveries.map(d => d.date).sort().at(-1)!
   return featuredFirst([...data.value ?? []].sort((a, b) => latest(b).localeCompare(latest(a))), site.home.talks.featured)
@@ -50,7 +50,7 @@ export const talkCard = (t: Talk): Card => {
 
 /** Finds the title and address of everything a talk or project is related to. */
 export function useRelated(key: string, related: { type: 'project' | 'talk' | 'post' | 'video', ref: string, label?: string }[]) {
-  return useAsyncData(`related-${key}`, async () => {
+  return useContent(`related-${key}`, async () => {
     const found = await Promise.all(related.map(async ({ type, ref, label }) => {
       if (type === 'post' || type === 'video') return { type, to: ref, title: label ?? ref }
       const item = type === 'project'
@@ -95,7 +95,7 @@ export function pickProjects(projects: Project[], site: Site) {
 
 /** What I work on, each theme with a few examples. */
 export async function useThemes(talks: Talk[], projects: Project[], site: Site) {
-  const { data } = await useAsyncData('themes', () => queryCollection('themes').select('path', 'title', 'blurb', 'order').order('order', 'ASC').all())
+  const { data } = await useContent('themes', () => queryCollection('themes').select('path', 'title', 'blurb', 'order').order('order', 'ASC').all())
   const used = new Set<string>() // an example appears under one theme only
   return (data.value ?? []).map(({ path, title, blurb }) => {
     const slug = path.split('/').pop()!

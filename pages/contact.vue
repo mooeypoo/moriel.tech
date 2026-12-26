@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const { data: speaker } = await useAsyncData('speaker', () => queryCollection('speaker').first())
+const { data: speaker } = await useContent('speaker', () => queryCollection('speaker').first())
 useWorkMeta('Contact me', 'Send a message to Moriel Schottlender.')
 </script>
 

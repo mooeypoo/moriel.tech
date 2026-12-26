@@ -42,9 +42,27 @@
 }
 .e1989 nav {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(15ch, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(13ch, 1fr));
   gap: 0.4rem;
-  margin-bottom: 1.5rem;
+  margin: 1.4rem 0;
+  border: 4px double #0ff;
+  padding: 0 2ch 0.9rem;
+}
+.e1989 nav p {
+  grid-column: 1/-1;
+  justify-self: start;
+  margin: -0.85rem 0 0.2rem;
+  padding: 0 1ch;
+  background: #000;
+  color: #ff0;
+  text-transform: uppercase;
+}
+.e1989 nav a::before,
+.e1989 nav a::after {
+  color: #ff0;
+}
+.e1989 nav a[aria-current="page"] {
+  color: #fff;
 }
 .e1989 img {
   display: none;
@@ -59,7 +77,10 @@
   margin: 2rem 0 0.6rem;
 }
 .e1989 h1 {
-  color: #fff;
+  display: inline-block;
+  background: #0ff;
+  color: #000;
+  padding: 0 1ch;
 }
 .e1989 h2::before {
   content: "-== ";
@@ -129,4 +150,63 @@
 /* Keep a heading on the same line as its bullet. */
 .e1989 li > h3 {
   display: inline;
+}
+
+.e1989 .r-dial {
+  color: #fff;
+}
+.e1989 .r-welcome {
+  color: #ff0;
+}
+.e1989 .r-board {
+  overflow: hidden;
+  white-space: nowrap;
+  color: #0ff;
+  font-weight: 700;
+}
+.e1989 .r-board span {
+  color: #ff5fc0;
+  font-weight: 400;
+}
+.e1989 section,
+.e1989 .r-detail aside {
+  border-top: 1px dashed #3f3;
+  margin-top: 1.8rem;
+}
+.e1989 section > h2 {
+  margin-top: 1.2rem;
+}
+.e1989 .r-talks table {
+  border: 4px double #0ff;
+  width: 100%;
+}
+.e1989 .r-talks th {
+  background: #0ff;
+  color: #000;
+}
+.e1989 .r-talks th,
+.e1989 .r-talks td {
+  padding-left: 1ch;
+}
+.e1989 fieldset {
+  border: 1px solid #3f3;
+}
+.e1989 legend {
+  color: #ff0;
+}
+.e1989 .r-status {
+  background: #0ff;
+  color: #000;
+  padding: 0 1ch;
+}
+.e1989 .r-cursor {
+  animation: cursor 1s steps(2, jump-none) 5;
+}
+@keyframes cursor {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
 }

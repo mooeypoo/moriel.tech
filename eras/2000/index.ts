@@ -1,5 +1,6 @@
 import '../shared.css'
 import './skin.css'
 import top from './Top.vue'
+import bottom from './Bottom.vue'
 
-export default { top }
+export default { top, bottom }

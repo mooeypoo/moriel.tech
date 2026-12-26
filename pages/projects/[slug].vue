@@ -2,7 +2,7 @@
 const { isToday } = useEra()
 const path = `/projects/${useRoute().params.slug}`
 const site = await useSite()
-const { data } = await useAsyncData(path, () => queryCollection('projects').path(path).where('draft', '=', false).first())
+const { data } = await useContent(path, () => queryCollection('projects').path(path).where('draft', '=', false).first())
 if (!data.value) throw createError({ statusCode: 404, statusMessage: 'Page not found', fatal: true })
 const project = data.value
 const { data: related } = await useRelated(path, project.related)
@@ -53,7 +53,7 @@ useWorkMeta(project.title, project.tagline, project.cover)
       <article>
         <h1>{{ project.title }}</h1>
         <p><strong>{{ project.tagline }}</strong></p>
-        <img v-if="project.cover" :src="project.cover" :alt="project.coverAlt" :width="project.coverTall ? 240 : 480">
+        <EraPicture v-if="project.cover" :src="project.cover" :alt="project.coverAlt" :width="project.coverTall ? 240 : 480" />
         <p><a class="k-btn" :href="project.url">{{ visit }}</a></p>
         <ContentRenderer :value="project" />
       </article>

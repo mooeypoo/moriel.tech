@@ -1,18 +1,23 @@
-/* 1992: a document, not a page */
+/* 1992: a document in a window, in the first web browser, on a gray NeXT desktop */
 .e1992 {
-  background: #fff;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 180px minmax(0, 900px) minmax(0, 1fr);
+  align-content: start;
+  column-gap: 28px;
+  background: #5b5b5b;
   color: #000;
   font:
     400 1rem/1.35 "Times New Roman",
     Times,
     serif;
-  padding: 0 8px 4rem;
+  padding: 0 20px 110px;
 }
 .e1992 .r-lens {
   font: inherit;
-  text-align: left;
-  padding: 0.4rem 0;
-  border-bottom: 1px solid #000;
+  grid-column: 1/-1;
+  margin: 0 -20px 24px;
+  background: #aaa;
+  border-bottom: 2px solid #000;
 }
 .e1992 a {
   color: #00e;
@@ -65,4 +70,123 @@
 }
 .e1992 .popup-title {
   font-weight: 700;
+}
+
+/* The menu: a stack of raised gray buttons under a black title */
+.e1992 > nav {
+  grid-column: 2;
+  grid-row: 2 / span 3;
+  align-self: start;
+  border: 1px solid #000;
+  background: #aaa;
+}
+.e1992 > nav p {
+  margin: 0;
+  padding: 0.35rem 0.6rem;
+  background: #000;
+  color: #fff;
+  font-weight: 700;
+}
+.e1992 > nav a {
+  display: block;
+  padding: 0.35rem 0.6rem;
+  background: #aaa;
+  border: 2px solid;
+  border-color: #eee #555 #555 #eee;
+  color: #000;
+  font:
+    400 0.95rem/1.3 Helvetica,
+    Arial,
+    sans-serif;
+  text-decoration: none;
+}
+.e1992 > nav a:visited {
+  color: #000;
+}
+.e1992 > nav a:hover,
+.e1992 > nav a[aria-current="page"] {
+  background: #fff;
+}
+
+/* The window */
+.e1992 .r-window {
+  grid-column: 3;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 6px;
+  background: #000;
+  color: #fff;
+  border: 1px solid #000;
+}
+.e1992 .r-window p {
+  flex: 1;
+  margin: 0;
+  overflow-wrap: anywhere;
+  text-align: center;
+  font-weight: 700;
+}
+.e1992 .r-window i {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  background: #aaa;
+  border: 2px solid;
+  border-color: #eee #555 #555 #eee;
+}
+.e1992 .r-window .x {
+  background: linear-gradient(45deg, #0000 45%, #000 45% 55%, #0000 55%), linear-gradient(-45deg, #aaa 45%, #000 45% 55%, #aaa 55%);
+}
+.e1992 > main,
+.e1992 > footer {
+  grid-column: 3;
+  background: #fff;
+  border: 1px solid #000;
+  border-top: 0;
+  padding: 0.2rem 22px 1.2rem;
+}
+.e1992 > main {
+  border-bottom: 0;
+}
+.e1992 > footer {
+  padding-bottom: 1.4rem !important;
+  border-bottom: 10px solid #aaa;
+  box-shadow: 0 1px 0 #000;
+}
+.e1992 > main:focus {
+  outline: 0;
+}
+.e1992 .r-hero + section,
+.e1992 section {
+  margin-top: 1.4rem;
+}
+.e1992 fieldset {
+  border: 1px solid #555;
+}
+@media (max-width: 700px) {
+  .e1992 {
+    grid-template-columns: minmax(0, 1fr);
+    padding-inline: 10px;
+  }
+  .e1992 .r-lens {
+    margin-inline: -10px;
+  }
+  .e1992 > nav {
+    grid-area: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin-bottom: 16px;
+  }
+  .e1992 > nav p {
+    grid-column: 1/-1;
+  }
+  .e1992 > main,
+  .e1992 > footer,
+  .e1992 .r-window {
+    grid-column: 1;
+  }
+  .e1992 > main,
+  .e1992 > footer {
+    padding-inline: 12px;
+  }
 }

@@ -2,7 +2,7 @@
 import type { Site } from '~/utils/site'
 
 defineProps<{ site: Site }>()
-const { data: formats } = await useAsyncData('formats', async () => (await queryCollection('speaker').first())?.formats.map(f => f.title))
+const { data: formats } = await useContent('formats', async () => (await queryCollection('speaker').first())?.formats.map(f => f.title))
 /** "Keynotes and talks, panels, podcasts." Names like DDDnD keep their capitals. */
 const offer = computed(() => `${formats.value?.map((f, i) => i && !/^.[A-Z]/.test(f) ? f[0]!.toLowerCase() + f.slice(1) : f).join(', ')}.`)
 </script>

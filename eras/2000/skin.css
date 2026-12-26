@@ -276,3 +276,100 @@
 .e2000 .popup-title {
   font-weight: 700;
 }
+
+/* The Flash intro nobody ever watched */
+.e2000 .r-intro {
+  grid-column: 2/4;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem 1.2rem;
+  margin-top: 18px;
+  padding: 0.9rem;
+  background: #1b0a2e;
+  color: #fff;
+  border: 1px solid #57153d;
+}
+.e2000 .r-intro p {
+  margin: 0;
+}
+.e2000 .r-load {
+  width: 200px;
+  height: 12px;
+  border: 1px solid #fff;
+  padding: 1px;
+}
+.e2000 .r-load i {
+  display: block;
+  width: 99%;
+  height: 100%;
+  background: #ff9be0;
+}
+.e2000 .r-intro button {
+  font: inherit;
+  font-weight: 700;
+  background: none;
+  color: #ffd1f1;
+  border: 0;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 0.3rem;
+}
+.e2000 .r-end {
+  grid-column: 2/4;
+  background: #57153d;
+  color: #fff;
+  text-align: center;
+  font-size: 0.85rem;
+}
+.e2000 .r-end p {
+  margin: 0.6rem;
+}
+@media (max-width: 640px) {
+  .e2000 .r-intro,
+  .e2000 .r-end {
+    grid-column: 1;
+  }
+}
+
+/* Paper out of a ring binder: punched holes and a red margin line */
+.e2000 .r-hero,
+.e2000 main > section,
+.e2000 main > div > section,
+.e2000 .r-detail {
+  padding-left: 58px;
+  background:
+    radial-gradient(circle at 20px 22px, #8f80b5 7px, #cfc6e4 7px 8px, #0000 8px) 0 0/40px 64px repeat-y,
+    linear-gradient(90deg, #0000 43px, #e58aa8 43px 45px, #0000 45px),
+    #f7f3ff;
+}
+.e2000 main > section > h2,
+.e2000 main > div > section > h2 {
+  margin-left: -58px;
+  padding-left: 58px;
+}
+.e2000 .r-crumb {
+  display: inline-block;
+  background: #f7f3ff;
+  border: 1px solid #57153d;
+  margin: 0 0 10px;
+  padding: 0.3rem 0.8rem;
+}
+.e2000 h1 {
+  text-shadow: 2px 2px 0 #d9c4f2;
+}
+@media (max-width: 640px) {
+  .e2000 .r-hero,
+  .e2000 main > section,
+  .e2000 main > div > section,
+  .e2000 .r-detail {
+    padding-left: 1rem;
+    background: #f7f3ff;
+  }
+  .e2000 main > section > h2,
+  .e2000 main > div > section > h2 {
+    margin-left: -1rem;
+    padding-left: 0.8rem;
+  }
+}

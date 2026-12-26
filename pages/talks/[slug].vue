@@ -1,7 +1,7 @@
 <script setup lang="ts">
 const { isToday } = useEra()
 const path = `/talks/${useRoute().params.slug}`
-const { data } = await useAsyncData(path, () => queryCollection('talks').path(path).where('draft', '=', false).first())
+const { data } = await useContent(path, () => queryCollection('talks').path(path).where('draft', '=', false).first())
 if (!data.value) throw createError({ statusCode: 404, statusMessage: 'Page not found', fatal: true })
 const talk = data.value
 const { data: related } = await useRelated(path, talk.related)
@@ -44,7 +44,7 @@ useWorkMeta(talk.title, talk.description, talk.cover)
       <article>
         <h1>{{ talk.title }}</h1>
         <p>{{ talk.description }}</p>
-        <img v-if="talk.cover" :src="talk.cover" :alt="talk.coverAlt" width="480">
+        <EraPicture v-if="talk.cover" :src="talk.cover" :alt="talk.coverAlt" width="480" />
         <ContentRenderer :value="talk" />
       </article>
       <aside>

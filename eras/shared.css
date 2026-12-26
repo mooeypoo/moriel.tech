@@ -113,3 +113,12 @@
   object-fit: cover;
   object-position: top;
 }
+
+.retro header picture img {
+  height: auto;
+}
+
+/* A mark for the page you're on. */
+.retro nav a[aria-current="page"] {
+  font-weight: 700;
+}

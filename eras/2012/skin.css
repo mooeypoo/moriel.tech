@@ -253,3 +253,94 @@
 .e2012 section h1 {
   padding-top: 1.2rem;
 }
+
+/* Leather, with stitching */
+.e2012 .r-hero {
+  position: relative;
+  background: linear-gradient(#ffffff26, #0000 45%), #6b3a21 repeating-radial-gradient(circle at 30% 20%, #0000 0 3px, #00000012 3px 4px);
+  color: #fff;
+  border: 1px solid #3d1e0f;
+  box-shadow:
+    inset 0 1px 0 #ffffff50,
+    0 2px 6px #0007;
+}
+.e2012 .r-hero::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 2px dashed #e0b98f;
+  border-radius: 6px;
+  pointer-events: none;
+}
+.e2012 .r-hero h1 {
+  text-shadow: 0 -1px 0 #000;
+}
+.e2012 main .r-hero p a:not(.k-btn) {
+  color: #ffe2bd;
+}
+.e2012 .r-hero .r-me {
+  transform: rotate(3deg);
+  border-radius: 2px;
+  border-bottom-width: 24px;
+}
+
+/* Glass buttons: a hard shine across the top half */
+.e2012 .k-btn {
+  background: linear-gradient(#1b71ab, #0b66a5 50%, #00508c 50%, #004478);
+}
+.e2012 .r-navbar {
+  position: relative;
+}
+.e2012 .r-navbar nav a:hover,
+.e2012 .r-navbar nav a[aria-current="page"] {
+  background: #111;
+  color: #fff;
+  box-shadow: inset 0 2px 6px #000;
+  text-decoration: none;
+}
+.e2012 .r-fork {
+  display: none;
+}
+@media (min-width: 1240px) {
+  .e2012 .r-fork {
+    display: block;
+    position: absolute;
+    z-index: 2;
+    top: 42px;
+    right: -52px;
+    width: 230px;
+    padding: 5px 0;
+    transform: rotate(45deg);
+    background: #a00;
+    color: #fff;
+    border-block: 1px solid #fff;
+    box-shadow:
+      0 0 0 3px #a00,
+      0 2px 8px #000a;
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-align: center;
+  }
+}
+.e2012 .r-crumb {
+  margin: 0 0 16px;
+  padding: 0.5rem 14px;
+  background: linear-gradient(#fff, #f5f5f5);
+  border: 1px solid #ddd;
+  border-radius: 3px;
+}
+.e2012 .r-end {
+  text-align: center;
+  color: #444;
+}
+.e2012 fieldset {
+  border: 1px solid #ddd;
+  border-radius: 6px;
+}
+.e2012 input:not([type="range"], [type="radio"]),
+.e2012 select,
+.e2012 textarea {
+  border: 1px solid #767676;
+  border-radius: 4px;
+  box-shadow: inset 0 1px 2px #0003;
+}

@@ -35,6 +35,9 @@ export default defineNuxtConfig({
     },
   },
 
+  // Keep loaded content when the era changes. See composables/useContent.ts
+  experimental: { purgeCachedData: false },
+
   content: {
     experimental: { sqliteConnector: 'native' },
     renderer: { anchorLinks: false },
