@@ -74,12 +74,36 @@
   display: block;
   margin: 1rem 0 0.3rem;
 }
-.retro input:not([type="range"]),
+.retro input:not([type="range"], [type="radio"]),
+.retro select,
 .retro textarea {
   width: 100%;
   max-width: 36rem;
   font: inherit;
   padding: 0.4rem;
+}
+
+.retro fieldset {
+  min-width: 0;
+  margin: 1.2rem 0;
+}
+.retro .choice label {
+  display: inline-block;
+  margin: 0.3rem 1.2rem 0.3rem 0;
+}
+.retro .choice input {
+  margin: 0 0.4rem 0 0;
+}
+.retro .photos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.retro .photos figure {
+  margin: 0;
+}
+.retro .photos img {
+  width: 200px;
 }
 
 /* Pictures in lists stay small, except where a skin says otherwise. */

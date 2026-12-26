@@ -100,7 +100,8 @@
 .e1989 footer li::before {
   content: none;
 }
-.e1989 input:not([type="range"]),
+.e1989 input:not([type="range"], [type="radio"]),
+.e1989 select,
 .e1989 textarea {
   background: #000;
   color: #3f3;
@@ -123,4 +124,9 @@
 }
 .e1989 .popup-title {
   font-weight: 700;
+}
+
+/* Keep a heading on the same line as its bullet. */
+.e1989 li > h3 {
+  display: inline;
 }

@@ -45,9 +45,9 @@ const singleton = <T extends z.ZodType>(file: string, schema: T) => check(file, 
 const projects = collection('projects', projectSchema)
 const talks = collection('talks', talkSchema)
 const themes = collection('themes', themeSchema)
-collection('pages', pageSchema)
+const pages = collection('pages', pageSchema)
 const site = singleton('site.yml', siteSchema)
-for (const { file } of singleton('speaker.yml', speakerSchema)?.headshots ?? []) checkPicture('speaker.yml', file)
+const speaker = singleton('speaker.yml', speakerSchema)
 
 // A file with its own problems is already reported. Don't also claim it doesn't exist.
 const exists = (folder: string, slug: string) => existsSync(join(root, 'content', folder, `${slug}.md`))
@@ -65,6 +65,17 @@ function luminance(hex: string) {
 const contrast = (a: string, b: string) => {
   const [dark, light] = [luminance(a), luminance(b)].sort((x, y) => x - y)
   return (light! + 0.05) / (dark! + 0.05)
+}
+
+for (const { file } of speaker?.headshots ?? []) checkPicture('speaker.yml', file)
+for (const { title, link } of speaker?.topics ?? []) {
+  const [, folder, slug] = /^\/(projects|talks)\/([^/]+)$/.exec(link?.url ?? '') ?? []
+  if (link && !(folder ? exists(folder, slug!) : /^https?:\/\//.test(link.url))) report('speaker.yml', `topics: "${title}" links to ${link.url}, which doesn't exist. Use a full address, or one like /talks/name`)
+}
+for (const [slug, { photo, photoAlt, updated }] of pages) {
+  if (photo) checkPicture(`pages/${slug}.md`, photo)
+  if (photo && !photoAlt) report(`pages/${slug}.md`, 'photoAlt: is missing. Describe the photo for people who can\'t see it')
+  if (slug === 'now' && !updated) report('pages/now.md', 'updated: is missing. Write the date you changed it, like "2026-12-26"')
 }
 
 for (const [folder, items] of [['projects', projects], ['talks', talks]] as const) {

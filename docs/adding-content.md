@@ -77,6 +77,29 @@ A project can have different words for each era, under `popupEras:`. DDDnD does.
 
 The popup comes once per visit, after about nine seconds. It waits while it would cover a button or the promotion itself, and it never appears on the contact or speaking pages.
 
+## Change the Speaking page
+
+Everything on it is in `content/speaker.yml`.
+
+- **Topics** need a `title`. A `blurb`, an `audience` and a `link` are optional. Topics are also the choices in the form.
+- **Formats** open the form when clicked. `type` is what the form chooses: `speaking`, `workshop`, `comedy`, `podcast` or `other`.
+- **Testimonials** appear once there is one:
+
+  ```yaml
+  testimonials:
+    - quote: What they said.
+      name: Their name
+      role: Organizer, Some Conference
+  ```
+
+- **`avNeeds`** appears under the photos once you fill it in.
+
+You can send people straight to one kind of request, for example `moriel.tech/speaking?type=podcast#invite`.
+
+## Change the About and Now pages
+
+They are plain text files: `content/pages/about.md` and `content/pages/now.md`. Each `##` heading becomes a section on the page. On the Now page, change `updated:` when you edit it.
+
 ## If something is wrong
 
 The build stops and says which file to fix, for example:

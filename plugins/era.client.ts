@@ -19,5 +19,6 @@ export default defineNuxtPlugin((nuxtApp) => {
     await nextTick()
     delete document.documentElement.dataset.booting
   })
-  nuxtApp.hook('page:finish', () => { if (ready) writeEraToUrl(era.value) })
+  // Every move, including jumps within a page, writes a fresh address without the era.
+  useRouter().afterEach(() => { if (ready) writeEraToUrl(era.value) })
 })

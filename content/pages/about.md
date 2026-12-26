@@ -1,9 +1,39 @@
 ---
 title: About
+heading: Hi, I'm Moriel
 description: Who Moriel Schottlender is, other writing, and thanks.
+photo: /img/speaker/moriel-smiling.jpg
+photoAlt: Moriel Schottlender smiling, with short dark curly hair, colorful glasses and a striped shirt
+reviewed: false
 ---
 
-<!-- TODO(Moriel): the story and "other hats" are drafted in M4. -->
+I'm a physicist turned software engineer turned systems architect.
+
+These days I'm a Principal Software Engineer at the Wikimedia Foundation, where I work on the architecture behind Wikipedia, a platform that serves readers in more than 300 languages.
+
+Before there was software, there was physics. I studied it, I still love it, and I can't seem to stop bringing it up. I make [The Physics of Software](https://www.youtube.com/playlist?list=PLPFBrKa08O-8), a series that takes a real law of physics and asks what it says about your codebase.
+
+After about 20 years of building for the web, I focus on human-centered engineering: the assumptions, tradeoffs and human consequences built into the systems we ship, whether a person or an AI agent writes the code. Sometimes I explore that with an experiment, like [testing what AI coding agents assume about users](/projects/what-ai-assumes). Sometimes it's [a satirical card game](/projects/dddnd).
+
+I'm also an open source enthusiast, an evangelist for localization and right-to-left languages, and a general domain hoarder.
+
+<!-- TODO(Moriel): how did you get from physics to software, and to Wikimedia? Only you can tell that part. -->
+
+When I'm not writing (code or otherwise), I'm probably reading or watching sci-fi, listening to an audiobook, rambling, debating, philosophizing, or generally dorking out about something.
+
+## Other hats
+
+### Fiction
+
+Stories, flash fiction, and the occasional poem. They live at [Imaginary Parts](https://fiction.moriel.tech), named after the part of a complex number that supposedly doesn't exist and quietly does a lot of the work.
+
+### Science
+
+[SmarterThanThat](http://www.smarterthanthat.com/) is my science site. It has the physics of Minecraft, and the thermodynamics of vampires.
+
+### Comedy
+
+I do standup about working in tech, working with tech, and working on tech. See [technically.lol](https://technically.lol), or [invite me to do a set](/speaking?type=comedy#invite).
 
 ## Other writing
 

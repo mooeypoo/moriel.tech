@@ -248,3 +248,8 @@
 .e2012 .popup-title {
   font-weight: 700;
 }
+
+/* A heading inside a panel. */
+.e2012 section h1 {
+  padding-top: 1.2rem;
+}
