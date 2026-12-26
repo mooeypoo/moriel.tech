@@ -21,6 +21,7 @@ Everything you'd normally change is in `content/`. You can edit it on GitHub, an
 | **Add a talk or podcast** | Run `npm run new talk "My talk"`, or copy `content/talks/_template.md` |
 | **Add another time I gave a talk** | Add an entry under `deliveries:` in that talk's file |
 | **Choose what's featured on the homepage** | Edit the `featured:` lists in `content/site.yml`, in the order you want |
+| **Turn the promotion popup on or off** | Change `promotePopup:` in `content/site.yml` to `true` or `false` |
 | **Change the popup text** | Edit `popup:` in the project's file, for example `content/projects/plotdevice.md` |
 | **Hide something** | Add `draft: true` to its file |
 | **Edit my bios, topics, photos or testimonials** | Edit `content/speaker.yml`. It fills the Speaking page and the form |

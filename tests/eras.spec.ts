@@ -144,7 +144,28 @@ test('the posters move with the buttons and stop at both ends', async ({ page })
   }).toBe(true)
 })
 
+/** Turns the popup on, or off, in the pages this test opens, whatever site.yml says. So it stays tested while it's off. */
+async function setPopup(page: Page, on: boolean) {
+  await page.route('**/_payload.json*', async (route) => {
+    // Nuxt's format: one long list, where objects hold the places of their values.
+    const data = await (await route.fetch()).json() as any[]
+    for (const item of data) if (item?.promotePopup !== undefined) item.promotePopup = data.length
+    await route.fulfill({ json: [...data, on] })
+  })
+}
+
+test('the popup stays away while it is turned off', async ({ page }) => {
+  await setPopup(page, false)
+  await page.clock.install()
+  for (const era of ['today', '1997', 'future']) {
+    await open(page, '/talks/wait-tahw', era)
+    await page.clock.runFor(30000)
+    await expect(page.locator('.popup'), era).toHaveCount(0)
+  }
+})
+
 test('the popup comes once per visit, in the words of the era, and closes', async ({ page }) => {
+  await setPopup(page, true)
   await page.clock.install()
   await open(page, '/talks/wait-tahw', '1989')
   const popup = page.locator('.popup')
@@ -163,6 +184,7 @@ test('the popup comes once per visit, in the words of the era, and closes', asyn
 })
 
 test('the popup never covers a button, the promotion or the contact form', async ({ page }) => {
+  await setPopup(page, true)
   await page.setViewportSize({ width: 390, height: 844 })
   await page.clock.install()
   await open(page, '/contact')
