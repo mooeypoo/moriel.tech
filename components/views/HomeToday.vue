@@ -29,6 +29,7 @@ const offer = computed(() => `${formats.value?.map((f, i) => i && !/^.[A-Z]/.tes
   <HomeTalks :site="site" />
   <HomeSeries v-if="site.series.length" :site="site" />
   <HomeProjects :site="site" />
+  <HomeLatest />
   <InviteBand title="Bring me to your event, team or podcast" :text="offer" />
 </template>
 

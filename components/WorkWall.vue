@@ -2,14 +2,14 @@
 import type { Card } from '~/utils/work'
 
 /** Cards that always fill whole rows: rows of two and three take turns. */
-const props = withDefaults(defineProps<{ cards: Card[], heading?: 'h2' | 'h3' }>(), { heading: 'h2' })
+const props = withDefaults(defineProps<{ cards: Card[], heading?: 'h2' | 'h3', lazy?: boolean }>(), { heading: 'h2' })
 const large = computed(() => largeCards(props.cards.length))
 </script>
 
 <template>
   <ul class="wall" :class="{ single: cards.length === 1, odd: cards.length % 2 }">
     <li v-for="(c, i) in cards" :key="c.to" :class="{ large: large[i] }">
-      <WorkPicture v-bind="c" :eager="i < 2" />
+      <WorkPicture v-bind="c" :eager="!lazy && i < 2" />
       <div>
         <component :is="heading"><NuxtLink :to="c.to">{{ c.title }}</NuxtLink></component>
         <p v-if="c.text">{{ c.text }}</p>

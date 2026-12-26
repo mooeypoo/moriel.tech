@@ -4,6 +4,7 @@ import type { Site } from '~/utils/site'
 const { site } = defineProps<{ site: Site }>()
 const { era } = useEra()
 const [talks, projects] = await Promise.all([useTalks(site), useProjects(site)])
+const { mixed, isVideo, newestIn } = await useLatest()
 const themes = await useThemes(talks, projects, site)
 const { star, others } = pickTalks(talks, site)
 const made = pickProjects(projects, site).slice(0, site.home.projects.count)
@@ -40,10 +41,17 @@ const made = pickProjects(projects, site).slice(0, site.home.projects.count)
     </ul>
     <p><NuxtLink to="/talks">See all {{ talks.length }} talks and podcasts</NuxtLink></p>
   </section>
+  <section class="r-latest">
+    <h2>New posts and videos</h2>
+    <ul v-if="mixed.length">
+      <li v-for="i in mixed" :key="i.url"><div><a :href="i.url">{{ i.title }}</a> ({{ isVideo(i) ? 'video' : 'blog post' }}, {{ longDate(i.date) }})</div></li>
+    </ul>
+    <p><NuxtLink to="/videos">All videos</NuxtLink>, <a href="https://blog.moriel.tech">read the blog</a></p>
+  </section>
   <section v-if="site.series.length" class="r-series">
     <h2>Series</h2>
     <ul>
-      <li v-for="s in site.series" :key="s.title"><div><a :href="s.links[0]!.url">{{ s.title }}</a>: {{ s.blurb }}</div></li>
+      <li v-for="s in site.series" :key="s.title"><div><a :href="s.links[0]!.url">{{ s.title }}</a>: {{ s.blurb }} <template v-if="newestIn(s.title)">Newest: <a :href="newestIn(s.title)!.url">{{ newestIn(s.title)!.title }}</a></template></div></li>
     </ul>
   </section>
   <section class="r-projects">

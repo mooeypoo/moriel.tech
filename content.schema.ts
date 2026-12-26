@@ -97,6 +97,10 @@ export const pageSchema = z.object({
   reviewed: z.boolean().default(false),
 })
 
+const latestItem = z.object({ title: z.string(), date: z.string(), url, series: z.array(z.string()), image: z.string().optional() })
+/** Written by scripts/fetch-latest.ts before every build. */
+export const latestSchema = z.object({ videos: z.array(latestItem), posts: z.array(latestItem) })
+
 const menuLink = z.object({ label: z.string(), url: z.string() })
 
 export const siteSchema = z.object({
