@@ -3,6 +3,16 @@
 # Try: plotdevice
 promote: dddnd
 
+# What the homepage shows. Names are file names, in the order you want them.
+# The promoted project is left out of the list by itself, so it never appears twice.
+home:
+  projects:
+    mode: chosen # chosen (the list below) | latest | random
+    count: 8
+    featured: [dddnd, wikirealms, what-ai-assumes, rtl-wtf, plotdevice, neutrality-wtf, 33-seconds, outrage-as-a-service]
+  talks:
+    featured: [evolving-wikipedia, when-knowledge-is-free, modernizing-mediawikis-monolith, wait-tahw]
+
 hero:
   headline: Software is human.
   lead: >-

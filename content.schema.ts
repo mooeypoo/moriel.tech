@@ -1,0 +1,117 @@
+// The shape of every content file. The site and `scripts/validate-content.ts` both use it.
+import { z } from 'zod'
+
+const url = z.string().regex(/^https?:\/\/\S+$/, 'must be a full address, starting with https://')
+const image = z.string().regex(/^\/img\/\S+$/, 'must be a file in public/, written like /img/projects/name.webp')
+const date = z.string({ error: 'must be a date in quotes, like "2026-12-26", "2026-12" or "2026"' })
+  .regex(/^\d{4}(-\d{2}(-\d{2})?)?$/, 'must look like "2026-12-26", "2026-12" or "2026"')
+const slugs = z.array(z.string()).default([])
+
+const related = z.array(z.object({
+  type: z.enum(['project', 'talk', 'post', 'video']),
+  /** A file name for a project or talk, a full address for a post or video. */
+  ref: z.string(),
+  label: z.string().optional(),
+})).default([])
+
+const promo = z.object({
+  button: z.string().max(16, 'must be 16 characters or less, to fit a phone'),
+  action: z.string(),
+  color: z.string().regex(/^#[0-9a-f]{6}$/i, 'must look like "#ffc83d"'),
+  pitch: z.string(),
+  art: z.array(image).min(1),
+  artAlt: z.string().optional(),
+  popup: z.object({ title: z.string(), text: z.string(), icon: image }),
+  popupEras: z.record(z.string(), z.object({ title: z.string(), text: z.string() })).optional(),
+})
+
+const shared = {
+  title: z.string(),
+  themes: slugs,
+  cover: image.optional(),
+  coverAlt: z.string().optional(),
+  related,
+  /** true hides it from the site. */
+  draft: z.boolean().default(false),
+  /** true once Moriel has edited the write-up. */
+  reviewed: z.boolean().default(false),
+}
+
+export const projectSchema = z.object({
+  ...shared,
+  fullTitle: z.string().optional(),
+  tagline: z.string().max(120, 'must be 120 characters or less'),
+  group: z.enum(['games', 'experiments', 'tools', 'products', 'playground', 'archive']),
+  status: z.enum(['live', 'beta', 'soon', 'archived']),
+  url,
+  added: date,
+  license: z.string().optional(),
+  links: z.array(z.object({
+    label: z.string(),
+    url,
+    kind: z.enum(['play', 'visit', 'source', 'docs', 'download', 'video', 'post', 'other']),
+  })).default([]),
+  /** false makes the card link straight to `url`. */
+  detail: z.boolean().default(true),
+  promo: promo.optional(),
+})
+
+export const talkSchema = z.object({
+  ...shared,
+  description: z.string(),
+  deliveries: z.array(z.object({
+    event: z.string(),
+    date,
+    format: z.enum(['keynote', 'talk', 'workshop', 'lightning', 'livestream', 'podcast', 'panel', 'comedy']),
+    /** What it was called there, when that differs from the title. */
+    titleThere: z.string().optional(),
+    city: z.string().optional(),
+    eventUrl: url.optional(),
+    video: url.optional(),
+    audio: url.optional(),
+    slides: url.optional(),
+    transcript: url.optional(),
+  })).min(1),
+})
+
+export const themeSchema = z.object({ title: z.string(), shortTitle: z.string(), blurb: z.string(), order: z.number() })
+
+export const pageSchema = z.object({ title: z.string(), description: z.string(), updated: date.optional() })
+
+const menuLink = z.object({ label: z.string(), url: z.string() })
+
+export const siteSchema = z.object({
+  promote: z.string(),
+  home: z.object({
+    projects: z.object({
+      mode: z.enum(['chosen', 'latest', 'random']),
+      count: z.number().int().positive(),
+      featured: z.array(z.string()),
+    }),
+    talks: z.object({ featured: z.array(z.string()) }),
+  }),
+  hero: z.object({ headline: z.string(), lead: z.string(), method: z.string(), credibility: z.string() }),
+  seenAt: z.array(z.string()),
+  nav: z.array(menuLink),
+  socials: z.array(menuLink.extend({ me: z.boolean().optional() })),
+  signoff: z.string(),
+})
+
+export const speakerSchema = z.object({
+  name: z.string(),
+  title: z.string(),
+  employer: z.string(),
+  pronouns: z.string(),
+  pronunciation: z.string(),
+  location: z.string(),
+  bios: z.object({ short: z.string(), medium: z.string(), long: z.string() }),
+  disclaimer: z.object({ text: z.string(), optional: z.boolean(), note: z.string() }),
+  introScript: z.string(),
+  oneLiner: z.string(),
+  avNeeds: z.string(),
+  headshots: z.array(z.object({ file: image, alt: z.string() })),
+  testimonials: z.array(z.object({ quote: z.string(), name: z.string(), role: z.string().optional() })),
+  availability: z.string(),
+  topics: z.array(z.object({ title: z.string(), blurb: z.string().optional(), audience: z.string().optional() })),
+  formats: z.array(z.string()),
+})

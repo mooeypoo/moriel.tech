@@ -251,3 +251,17 @@
     grid-column: 1;
   }
 }
+
+/* Only items with a picture sit side by side. Text with links flows as text. */
+.e2000 li:not(:has(> img)) {
+  display: block;
+}
+.e2000 li:not(:has(> img))::before {
+  margin-right: 0.5rem;
+}
+.e2000 li > div {
+  display: inline;
+}
+.e2000 li:has(> img) > div {
+  display: block;
+}

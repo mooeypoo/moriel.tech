@@ -4,9 +4,8 @@ export async function useSite() {
     const site = await queryCollection('site').first()
     if (!site) throw createError('content/site.yml is missing')
     const project = await queryCollection('projects').path(`/projects/${site.promote}`).first()
-    if (!project?.promo) {
-      throw createError(`content/site.yml promotes "${site.promote}", but content/projects/${site.promote}.md doesn't exist or has no "promo" block`)
-    }
+    // The validator has already checked this, with a friendlier message.
+    if (!project?.promo) throw createError(`"${site.promote}" can't be promoted`)
     const { path, title, fullTitle, tagline, url, cover, coverAlt, promo } = project
     return { ...site, promoted: { path, title, fullTitle, tagline, url, cover, coverAlt, promo } }
   })

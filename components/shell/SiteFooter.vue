@@ -10,7 +10,7 @@ const { isToday } = useEra()
     <p class="sign">{{ site.signoff }}</p>
     <ul>
       <li v-for="s in site.socials" :key="s.url"><a :href="s.url" :rel="s.me ? 'me' : undefined">{{ s.label }}</a></li>
-      <li><NuxtLink to="/about#credits">Credits and thanks</NuxtLink></li>
+      <li><NuxtLink to="/about#credits-and-thanks">Credits and thanks</NuxtLink></li>
     </ul>
   </footer>
 </template>

@@ -4,23 +4,15 @@ The new site is built on the `redesign` branch, one pull request per milestone. 
 
 | | What it adds | Status |
 |---|---|---|
-| **M0** | Design, colors, header, era slider, footer, homepage opening, promotion setting, browser tests | In review |
-| **M1** | All content as files: talks, projects, themes, speaker details. The content validator and templates | Next |
-| **M2** | Projects and talks: lists, filters, and a page for each | |
+| **M0** | Design, colors, header, era slider, footer, homepage opening, promotion setting, browser tests | Done |
+| **M1** | All content as files: talks, projects, themes, speaker details. The content validator and templates | In review |
+| **M2** | Projects and talks: lists, filters, and a page for each | Next |
 | **M3** | The rest of the homepage, featured projects, and the promotion popup | |
 | **M4** | Speaking, About and Now pages, speaker kit, and the full booking form | |
 | **M5** | Each retro era in full detail, and an accessibility pass | |
 | **M6** | Automatic posts and videos, the Videos page, and rebuilds when the blog publishes | |
 | **M7** | Write-up drafts for every project and talk, for Moriel to edit | |
 | **M8** | Search and sharing details, link checks, and final speed and accessibility reports | |
-
-## M1 in detail
-
-1. Move everything from the old site: 10 talks given 12 times, all projects in PRD Appendix B, 4 themes. The old data is in `stores/era.ts` and `content/` on `main`.
-2. Grow `scripts/check-promotion.mjs` into the validator described in ADR 0002, with tests that feed it broken files.
-3. Add `_template.md` files and `npm run new`.
-
-**Done when:** a missing field or an unknown name fails the build and names the file. The pull request accounts for every item from the old site.
 
 ## Before launch
 

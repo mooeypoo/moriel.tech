@@ -12,12 +12,17 @@ Everything you'd normally change is in `content/`. You can edit it on GitHub, an
 | **Change the homepage opening** | Edit `hero:` in `content/site.yml` |
 | **Change the menu, social links or "As seen at"** | Edit the lists in `content/site.yml` |
 | **Edit a project** | Edit its file in `content/projects/` |
-| **Add a project** | Copy a file in `content/projects/`. The file name becomes its address |
+| **Add a project** | Run `npm run new project "My project"`, or copy `content/projects/_template.md`. The file name becomes its address |
+| **Add a talk or podcast** | Run `npm run new talk "My talk"`, or copy `content/talks/_template.md` |
+| **Add another time I gave a talk** | Add an entry under `deliveries:` in that talk's file |
+| **Choose what's featured on the homepage** | Edit the `featured:` lists in `content/site.yml`, in the order you want |
+| **Hide something** | Add `draft: true` to its file |
+| **Edit my bios and speaking topics** | Edit `content/speaker.yml` |
 | **Change the colors** | Edit the list at the top of `assets/css/base.css` |
 
 A project can be promoted once its file has a `promo:` block, with its own button, text, color and pictures. `content/projects/plotdevice.md` is a good one to copy. Use a light color, because dark text goes on top of it.
 
-If `promote:` has a typo, the build stops and lists the names that work. The live site stays as it was.
+If something is missing or misspelled, the build stops and says which file and what to fix. The live site stays as it was. To check it yourself, run `npm run validate`.
 
 ## Work on it locally
 
@@ -36,6 +41,7 @@ npm test           # lint, types, and browser tests against the build
 | | |
 |---|---|
 | `content/` | All text and settings |
+| `content.schema.ts` | Every field a content file can have |
 | `pages/`, `components/` | Pages, and the pieces they use |
 | `eras/` | One folder per retro era: its frame and its styles |
 | `composables/useEra.ts` | Which era is showing |

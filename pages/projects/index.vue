@@ -1,6 +1,5 @@
 <template>
-  <PlainPage title="Projects">
-    <p>This page isn't built yet. It arrives in milestone M2.</p>
+  <PlainPage title="Projects" description="Games, experiments, tools and playthings by Moriel Schottlender.">
     <ProjectList />
   </PlainPage>
 </template>

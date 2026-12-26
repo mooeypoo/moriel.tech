@@ -1,8 +1,9 @@
+import { readdirSync } from 'node:fs'
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
 
 const ERAS = ['1989', '1992', '1997', '2000', '2012', 'today', 'future']
-const PAGES = ['/', '/projects', '/projects/dddnd', '/contact', '/about']
+const PAGES = ['/', '/projects', '/projects/dddnd', '/talks', '/talks/wait-tahw', '/contact', '/about']
 
 const onScreen = (page: Page) => page.locator('[data-era]').getAttribute('data-era')
 const slider = (page: Page) => page.getByRole('slider')
@@ -33,6 +34,23 @@ for (const path of PAGES) {
       await page.keyboard.press('ArrowRight')
     }
     expect(problems).toEqual([])
+  })
+}
+
+const LISTS = [
+  ['/projects', 'main li a', readdirSync('content/projects').filter(f => !f.startsWith('_')).length],
+  ['/talks', 'main tbody a', 12],
+] as const
+for (const [path, links, total] of LISTS) {
+  test(`${path} lists everything in every era`, async ({ page }) => {
+    await open(page, path)
+    await slider(page).focus()
+    await page.keyboard.press('Home')
+    for (const era of ERAS) {
+      await expect(page.locator(`[data-era="${era}"]`)).toBeVisible()
+      await expect(page.locator(links)).toHaveCount(total)
+      await page.keyboard.press('ArrowRight')
+    }
   })
 }
 
@@ -80,7 +98,7 @@ for (const width of [1440, 390, 320]) {
     test(`${era} at ${width}px: accessible, and no sideways scrolling`, async ({ browser }) => {
       const context = await browser.newContext({ viewport: { width, height: 844 }, reducedMotion: 'reduce' })
       const page = await context.newPage()
-      for (const path of ['/', '/contact', '/projects/plotdevice']) {
+      for (const path of ['/', '/contact', '/projects/plotdevice', '/projects', '/talks', '/talks/wait-tahw', '/about']) {
         await open(page, path, era)
         expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `${path} overflows`).toBeLessThanOrEqual(0)
         const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze()
@@ -90,6 +108,12 @@ for (const width of [1440, 390, 320]) {
     })
   }
 }
+
+test('the credits link lands on the credits', async ({ page }) => {
+  await open(page, '/')
+  await page.getByRole('link', { name: 'Credits and thanks' }).click()
+  await expect(page.locator('#credits-and-thanks')).toBeInViewport()
+})
 
 test('the contact form reaches Netlify complete, without scripts', async ({ request }) => {
   const html = await (await request.get('/contact')).text()
