@@ -10,7 +10,7 @@ const still = '/img/under-construction-still.gif'
 
 <template>
   <header class="r-top" :class="{ stopped }">
-    <p class="r-title">Moriel's Home Page</p>
+    <p class="r-title"><NuxtLink to="/">Moriel's Home Page</NuxtLink></p>
     <template v-if="route.path === '/'">
       <!-- 150 pixels, stretched, as was the custom. -->
       <img class="r-me" src="/img/moriel-150px.jpg" width="200" height="200" alt="Moriel Schottlender">

@@ -652,6 +652,19 @@ test('1989 explains that the web isn\'t there yet', async ({ page }) => {
   await expect(page.locator('.dial')).toContainText('The web of 1992')
 })
 
+// 1992 has a window instead of a title. 1989 puts every link in brackets.
+const TITLES = { 1989: 'MORIEL\'S BOARD', 1992: '', 1997: 'Moriel\'s Home Page', 2000: 'Moriel does tech', 2012: 'Moriel Schottlender', 2018: 'moriel', today: 'Moriel Schottlender, home', future: 'Welcome to the future' }
+for (const [era, title] of Object.entries(TITLES)) {
+  test(`${era} has a way back to the main page`, async ({ page }) => {
+    for (const name of [era === 'today' ? '' : 'Home', title].filter(Boolean)) {
+      await open(page, '/talks/wait-tahw', era)
+      await page.locator('[data-era]').getByRole('link', { name: era === '1989' ? `[${name}]` : name, exact: true }).click()
+      await expect(page.locator('main h1')).toHaveText('Software is human.', { ignoreCase: true })
+      await expect(page).toHaveURL(era === 'today' ? /:\d+\/$/ : new RegExp(`/\\?era=${era}$`))
+    }
+  })
+}
+
 test('my photo has the quality of its year', async ({ page }) => {
   for (const [era, width] of [['1992', 50], ['1997', 150], ['2012', 0], ['future', 0]] as const) {
     await open(page, '/', era)
