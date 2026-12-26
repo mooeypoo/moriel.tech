@@ -110,7 +110,7 @@ Every era shows the same content, so you never add anything twice. What is speci
 
 The future is a parody of AI, so it also has a pretend assistant. Its jokes are all in `eras/future/remarks.ts`. The assistant looks at the headings, lists, tables and pictures of whatever page it's on, so new pages get remarks by themselves. It never changes the page's own words, and it never adds anything to a message that somebody sends you.
 
-If something moves for more than five seconds, give people a way to stop it, like "Make it stop" in 1997 or "Stop" in 1992. The tests check this.
+If something moves for more than five seconds, give people a way to stop it, like "Make it stop" in 1997. The tests check this.
 
 ## If something is wrong
 

@@ -384,6 +384,7 @@ test('nothing keeps moving for more than five seconds, unless there is a way to 
   for (const era of ['today', ...ERAS.filter(e => e !== 'today')]) {
     await open(page, '/', era)
     const endless = await page.evaluate(() => document.getAnimations().filter(a => Number(a.effect!.getComputedTiming().endTime) > 5000).length)
+    // The slow photo of 1992 has no button, on purpose: it takes ten seconds, once.
     expect(endless, era).toBe(era === '1997' || era === '1992' ? 1 : 0)
   }
   await open(page, '/', '1997')
@@ -591,7 +592,7 @@ test('1989 explains that the web isn\'t there yet', async ({ page }) => {
   await expect(page.locator('.dial')).toContainText('The web of 1992')
 })
 
-test('the picture of 1992 takes ten seconds, gets stuck, and can be stopped', async ({ page }) => {
+test('the picture of 1992 takes ten seconds, gets stuck, and finishes', async ({ page }) => {
   await open(page, '/', '1992')
   const picture = page.getByAltText('Moriel Schottlender')
   // Moves the animation to a moment, instead of waiting for it. Says how much of the picture is still missing.
@@ -600,15 +601,13 @@ test('the picture of 1992 takes ten seconds, gets stuck, and can be stopped', as
     return Math.round(Number(/([\d.]+)%/.exec(getComputedStyle(img).clipPath)?.[1] ?? 0))
   }, ms)
   const top = (await page.locator('main h1').boundingBox())!.y
-  await page.getByRole('button', { name: 'Stop' }).click()
-  expect(await picture.evaluate(img => img.getAnimations()[0]!.playState)).toBe('paused')
+  await expect(page.getByText('Loading image…')).toBeVisible()
   expect(await missingAt(0)).toBe(100)
   expect(await missingAt(4500)).toBe(48)
   expect(await missingAt(6500)).toBe(48)
   expect(await missingAt(9000)).toBeLessThan(20)
   await missingAt(9950)
-  await page.getByRole('button', { name: 'Keep loading' }).click()
-  await expect(page.locator('.r-slow p')).toHaveCount(0)
+  await expect(page.getByText('Loading image…')).toHaveCount(0)
   expect(await picture.evaluate(img => img.getAnimations().length)).toBe(0)
   expect((await page.locator('main h1').boundingBox())!.y).toBe(top)
 })
