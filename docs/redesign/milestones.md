@@ -12,7 +12,9 @@ The new site is built on the `redesign` branch, one pull request per milestone. 
 | **M5** | Each retro era in full detail, and an accessibility pass | Done |
 | **M6** | Automatic posts and videos, the Videos page, and rebuilds when the blog publishes | Done |
 | **M7** | Write-up drafts for every project and talk, for Moriel to edit | Done |
-| **M8** | Search and sharing details, link checks, and final speed and accessibility reports | In review |
+| **M8** | Search and sharing details, link checks, and final speed and accessibility reports | Done |
+| **M9** | The future becomes a parody of AI, with its own contact page | In review |
+| **M10** | A new era, 2018, plus touches to 1989 and 2012 | Next |
 
 ## Before launch
 
@@ -31,10 +33,14 @@ A brainstorm with Moriel first. Nothing here is decided. The goal: publishing a 
 - **What else could read a feed?** Projects from GitHub, talks from one list, the other sites from this one.
 - **Where should each fact live?** Bios, links and project descriptions are repeated across sites. Which one is the original?
 
-## After launch: the next version of the era slider
+## The next version of the era slider
 
-A brainstorm with Moriel first. Nothing here is decided.
+Decided with Moriel before launch:
 
-- **Do the current eras hold up?** Does each still look like the web of its year beside the new design? What happens to "today" when it's old enough to be an era of its own? Is something missing between 2012 and today?
-- **Which eras are worth adding?** How many stops can the slider hold before it's hard to use on a phone?
-- **Should "the future" become "AI"?** The jokes would be about how AI builds things, or will build them. They need Moriel's voice. Old `?era=future` links must keep working.
+- **The future is a parody of AI.** An assistant interrupts every page. It must be obvious that this isn't the real site, there is always a way back, and the real content is never changed or covered. Old `?era=future` links keep working.
+- **2018 is added**, between 2012 and today: cookie banner, notification request, "We've updated our privacy policy", flat illustration, buzzwords, and reading times. All of it is for show, and the site still sets no cookies.
+- **2012** gets share buttons that load nothing, a pointless QR code, and "This site is responsive!".
+- **1989** says that there's no web yet, and what a BBS is.
+- Eight stops is the most the slider should hold on a phone.
+
+Still open, for after launch: what happens to "today" when it's old enough to be an era of its own?

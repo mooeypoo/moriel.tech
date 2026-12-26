@@ -252,7 +252,7 @@ Each page lists its **content and order** (required) and acceptance criteria.
 
 ## 8. Era system (signature feature)
 **Required (what the slider must do):**
-- Eras: 1989 · 1992 · 1997 · 2000 · 2012 · today · future (the same set as today).
+- Eras: 1989 · 1992 · 1997 · 2000 · 2012 · 2018 · today · future.
 - The slider stays, and it is **reachable from every page** on every screen size (D2).
 - **Each era must unmistakably read as the web of its year.** A visitor who lived through it should recognize it at a glance, and someone who didn't should feel the joke. Its typography, layout conventions, colors and decorations should be faithful to that era's web, not a generic "retro" filter.
 - **All eras render the same content model.** Adding a content file makes it appear in all 7 eras with no other change. **No era may hide content**: an era can restyle, rearrange or decorate, but every item and every booking path stays reachable.
@@ -267,7 +267,7 @@ Each page lists its **content and order** (required) and acceptance criteria.
 - **1997:** Geocities/Netscape. Tables for layout, tiled or starfield backgrounds, an "under construction" banner, a marquee, a visitor counter, a guestbook, "best viewed in Netscape".
 - **2000:** early-2000s personal sites. Clip art, notebook/paper textures, Flash-intro energy, splash pages, web buttons (88×31).
 - **2012:** skeuomorphism and Web 2.0. Glossy buttons, gradients, drop shadows, leather or linen textures, rounded "badge" corners.
-- **Future:** the existing "Consciousness Chip" loading joke, *followed by the content*.
+- **Future:** a parody of AI. A pretend assistant interrupts every page, and never changes or covers the content. It says that it's a parody, and there is always a way back.
 
 ## 9. Visual design
 **Required:** the colors in §9.1, the contrast targets in §9.2, and the promoted project's own color wherever it is promoted. DDDnD's is gold, `#FFC83D`.
