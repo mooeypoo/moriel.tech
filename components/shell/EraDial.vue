@@ -11,7 +11,7 @@ const go = (to: number) => setEra(ERAS[Math.min(ERAS.length - 1, Math.max(0, to)
     <button type="button" aria-label="Go to an earlier web" :aria-disabled="index === 0" @click="go(index - 1)">‹</button>
     <div class="middle">
       <!-- The label has a fixed width. If it grew and shrank, the slider would move under the pointer. -->
-      <p aria-hidden="true">The web of <b>{{ eraLabel(wanted) }}</b></p>
+      <p aria-hidden="true">{{ wanted === '1989' ? 'No web yet:' : 'The web of' }} <b>{{ eraLabel(wanted) }}</b></p>
       <input
         type="range" min="0" :max="ERAS.length - 1" step="1" :value="index"
         aria-label="View this site as the web of…" :aria-valuetext="eraLabel(wanted)"

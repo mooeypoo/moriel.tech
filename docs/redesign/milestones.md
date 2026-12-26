@@ -13,8 +13,8 @@ The new site is built on the `redesign` branch, one pull request per milestone. 
 | **M6** | Automatic posts and videos, the Videos page, and rebuilds when the blog publishes | Done |
 | **M7** | Write-up drafts for every project and talk, for Moriel to edit | Done |
 | **M8** | Search and sharing details, link checks, and final speed and accessibility reports | Done |
-| **M9** | The future becomes a parody of AI, with its own contact page | In review |
-| **M10** | A new era, 2018, plus touches to 1989 and 2012 | Next |
+| **M9** | The future becomes a parody of AI, with its own contact page | Done |
+| **M10** | A new era, 2018, plus touches to 1989 and 2012 | In review |
 
 ## Before launch
 
@@ -40,6 +40,7 @@ Decided with Moriel before launch:
 - **The future is a parody of AI.** An assistant interrupts every page. It must be obvious that this isn't the real site, there is always a way back, and the real content is never changed or covered. Old `?era=future` links keep working.
 - **2018 is added**, between 2012 and today: cookie banner, notification request, "We've updated our privacy policy", flat illustration, buzzwords, and reading times. All of it is for show, and the site still sets no cookies.
 - **2012** gets share buttons that load nothing, a pointless QR code, and "This site is responsive!".
+- **1992** gets back the photo that takes forever to load, from the old site.
 - **1989** says that there's no web yet, and what a BBS is.
 - Eight stops is the most the slider should hold on a phone.
 

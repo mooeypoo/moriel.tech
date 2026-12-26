@@ -33,8 +33,50 @@
   font-size: 1.5rem;
   margin: 1.4rem 0 0.5rem;
 }
-.e1992 img {
+.e1992 img:not(.r-me) {
   display: none;
+}
+
+/* My photo, arriving a few lines at a time over a slow connection */
+.e1992 .r-slow {
+  min-height: 236px;
+  margin-top: 1.2rem;
+}
+.e1992 .r-frame {
+  width: 202px;
+  height: 202px;
+  border: 1px solid #000;
+}
+.e1992 .r-me {
+  display: block;
+  animation: arrive 10s;
+}
+.e1992 .r-slow p {
+  margin: 0.4rem 0 0;
+}
+@keyframes arrive {
+  0% {
+    clip-path: inset(0 0 100%);
+    animation-timing-function: steps(11);
+  }
+
+  /* Stuck. */
+  42%,
+  66% {
+    clip-path: inset(0 0 48%);
+    animation-timing-function: steps(12);
+  }
+  100% {
+    clip-path: inset(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .e1992 .r-me {
+    animation: none;
+  }
+  .e1992 .r-slow p {
+    display: none;
+  }
 }
 .e1992 .r-cred,
 .e1992 .r-lead {
