@@ -652,6 +652,16 @@ test('1989 explains that the web isn\'t there yet', async ({ page }) => {
   await expect(page.locator('.dial')).toContainText('The web of 1992')
 })
 
+test('my photo has the quality of its year', async ({ page }) => {
+  for (const [era, width] of [['1992', 50], ['1997', 150], ['2012', 0], ['future', 0]] as const) {
+    await open(page, '/', era)
+    const photo = page.getByAltText('Moriel Schottlender')
+    await expect(photo).toBeVisible()
+    await expect.poll(() => photo.evaluate(img => (img as HTMLImageElement).naturalWidth), era).toBeGreaterThan(0)
+    if (width) expect(await photo.evaluate(img => (img as HTMLImageElement).naturalWidth), era).toBe(width)
+  }
+})
+
 test('the picture of 1992 takes ten seconds, gets stuck, and finishes', async ({ page }) => {
   await open(page, '/', '1992')
   const picture = page.getByAltText('Moriel Schottlender')

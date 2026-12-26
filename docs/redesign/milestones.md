@@ -14,7 +14,7 @@ The new site is built on the `redesign` branch, one pull request per milestone. 
 | **M7** | Write-up drafts for every project and talk, for Moriel to edit | Done |
 | **M8** | Search and sharing details, link checks, and final speed and accessibility reports | Done |
 | **M9** | The future becomes a parody of AI, with its own contact page | Done |
-| **M10** | A new era, 2018, plus touches to 1989 and 2012 | In review |
+| **M10** | A new era, 2018, plus touches to the older ones | Done |
 
 ## Before launch
 
