@@ -2,7 +2,7 @@
 import type { Site } from '~/utils/site'
 
 const { site } = defineProps<{ site: Site }>()
-const { era } = useEra()
+const { era, skin } = useEra()
 const [talks, projects] = await Promise.all([useTalks(site), useProjects(site)])
 const { mixed, isVideo, newestIn } = await useLatest()
 const themes = await useThemes(talks, projects, site)
@@ -12,7 +12,8 @@ const made = pickProjects(projects, site).slice(0, site.home.projects.count)
 
 <template>
   <div class="r-hero">
-    <img v-if="era === '2012' || era === 'future'" class="r-me" src="/img/moriel.webp" width="200" height="200" alt="Moriel Schottlender">
+    <component :is="skin.picture" v-if="skin?.picture" />
+    <img v-else-if="era === '2012' || era === 'future'" class="r-me" src="/img/moriel.webp" width="200" height="200" alt="Moriel Schottlender">
     <h1>{{ site.hero.headline }}</h1>
     <p class="r-lead">{{ site.hero.lead }} {{ site.hero.method }}</p>
     <p class="r-cred">I'm Moriel Schottlender. {{ site.hero.credibility }}</p>

@@ -33,8 +33,65 @@
   font-size: 1.5rem;
   margin: 1.4rem 0 0.5rem;
 }
-.e1992 img {
+.e1992 img:not(.r-me) {
   display: none;
+}
+
+/* My photo, arriving a few lines at a time over a slow connection */
+.e1992 .r-slow {
+  min-height: 250px;
+  margin-top: 1.2rem;
+}
+.e1992 .r-frame {
+  width: 202px;
+  height: 202px;
+  border: 1px solid #000;
+}
+.e1992 .r-me {
+  display: block;
+  animation: arrive 10s;
+}
+.e1992 .stopped .r-me {
+  animation-play-state: paused;
+}
+.e1992 .r-slow p {
+  margin: 0.4rem 0 0;
+}
+.e1992 .r-slow button {
+  padding: 0.15rem 0.7rem;
+  background: #aaa;
+  border: 2px solid;
+  border-color: #eee #555 #555 #eee;
+  color: #000;
+  font:
+    400 0.95rem/1.3 Helvetica,
+    Arial,
+    sans-serif;
+  cursor: pointer;
+}
+@keyframes arrive {
+  0% {
+    clip-path: inset(0 0 100%);
+    animation-timing-function: steps(11);
+  }
+
+  /* Stuck. */
+  42%,
+  66% {
+    clip-path: inset(0 0 48%);
+    animation-timing-function: steps(12);
+  }
+  100% {
+    clip-path: inset(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .e1992 .r-me {
+    animation: none;
+  }
+  .e1992 .r-slow p {
+    display: none;
+  }
 }
 .e1992 .r-cred,
 .e1992 .r-lead {
