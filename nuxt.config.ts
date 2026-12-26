@@ -21,13 +21,14 @@ export default defineNuxtConfig({
       titleTemplate: '%s · moriel.tech',
       meta: [
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-        { property: 'og:image', content: 'https://moriel.tech/moriel.jpg' },
-        { property: 'og:image:alt', content: 'Moriel Schottlender' },
-        { name: 'twitter:card', content: 'summary' },
+        { property: 'og:type', content: 'website' },
+        { property: 'og:site_name', content: 'Moriel Schottlender' },
+        { name: 'twitter:card', content: 'summary_large_image' },
         ...(isPreview ? [{ name: 'robots', content: 'noindex, nofollow' }] : []),
       ],
       link: [
         { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
+        { rel: 'alternate', type: 'application/rss+xml', title: 'Moriel Writes Tech', href: 'https://blog.moriel.tech/rss.xml' },
         { rel: 'preload', as: 'font', type: 'font/woff2', href: '/fonts/Anybody.woff2', crossorigin: '' },
         { rel: 'preload', as: 'font', type: 'font/woff2', href: '/fonts/FamiljenGrotesk.woff2', crossorigin: '' },
       ],
@@ -45,6 +46,7 @@ export default defineNuxtConfig({
 
   nitro: {
     preset: 'static',
-    prerender: { crawlLinks: true, failOnError: true, routes: ['/', '/thanks', '/404.html'] },
+    // /talks.html instead of /talks/index.html, so opening /talks doesn't need a redirect.
+    prerender: { autoSubfolderIndex: false, crawlLinks: true, failOnError: true, routes: ['/', '/thanks', '/404.html'] },
   },
 })

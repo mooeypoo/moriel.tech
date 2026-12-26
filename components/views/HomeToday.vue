@@ -9,7 +9,7 @@ const offer = computed(() => `${formats.value?.map((f, i) => i && !/^.[A-Z]/.tes
 
 <template>
   <section class="hero">
-    <img class="face" src="/img/onstage.webp" alt="Moriel Schottlender on stage, smiling and holding a microphone" width="1400" height="669" fetchpriority="high">
+    <img class="face" src="/img/onstage.webp" v-bind="choices('/img/onstage.webp', '(max-width: 800px) 500px, 1400px')" alt="Moriel Schottlender on stage, smiling and holding a microphone" width="1400" height="669" fetchpriority="high">
     <h1>{{ site.hero.headline }}</h1>
     <p class="lead">{{ site.hero.lead }}</p>
     <p class="actions">

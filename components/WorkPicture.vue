@@ -4,8 +4,8 @@ defineProps<{ cover?: string, coverAlt?: string, coverTall?: boolean, tile: stri
 </script>
 
 <template>
-  <span class="pic" :class="{ tall: cover && coverTall, words: !cover }" :style="{ '--tone': color }">
-    <img v-if="cover" :src="cover" :alt="coverAlt" :loading="eager ? 'eager' : 'lazy'">
+  <span class="pic" :class="{ tall: cover && coverTall, words: !cover, long: tile.length > 78 }" :style="{ '--tone': color }">
+    <img v-if="cover" :src="cover" v-bind="coverTall ? {} : choices(cover)" :alt="coverAlt" :loading="eager ? 'eager' : 'lazy'" :fetchpriority="eager ? 'high' : undefined">
     <span v-else>{{ tile }}</span>
   </span>
 </template>
@@ -17,4 +17,5 @@ defineProps<{ cover?: string, coverAlt?: string, coverTall?: boolean, tile: stri
 .tall img { width: min(44%, 345px); height: auto; margin: 7% auto 0; border-radius: 14px 14px 0 0; outline: 2px solid var(--on-fill); }
 .words { display: flex; align-items: flex-end; }
 .words span { padding: 6cqi; font: 800 clamp(1.3rem, 8.2cqi, 4.4rem)/1 var(--font-display); font-stretch: 88%; letter-spacing: -.01em; }
+.long span { font-size: clamp(1rem, 6.2cqi, 3.4rem); }
 </style>

@@ -2,12 +2,8 @@
 const site = await useSite()
 const { isToday } = useEra()
 
-useSeoMeta({
-  title: site.hero.headline.replace(/\.$/, ''),
-  ogTitle: 'Moriel Schottlender: software is human',
-  description: site.hero.lead,
-  ogDescription: site.hero.lead,
-})
+useWorkMeta('Moriel Schottlender: software is human', site.hero.lead)
+await usePerson(site)
 </script>
 
 <template>

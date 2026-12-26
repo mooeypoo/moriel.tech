@@ -50,6 +50,7 @@ The `/projects` page arranges its cards so every row is full. You never have to 
    ```
 
 - JPG, PNG and WebP all work. About 1200 pixels wide is plenty, and the file must be under 500 KB.
+- Each build makes a smaller copy for phones, and one for links shared on social sites. You only add one picture.
 - For a YouTube video, the picture is at `https://i.ytimg.com/vi/VIDEO_ID/maxresdefault.jpg`. `VIDEO_ID` is the part after `v=` in its address.
 - For a phone screenshot, add `coverTall: true`. It then stands on a colored tile instead of being cropped.
 - Without a picture, the site makes a colored tile with words. Nothing looks broken.
@@ -119,6 +120,8 @@ content/talks/my-talk.md
 ```
 
 The live site stays as it was. To check before you commit, run `npm run validate`.
+
+"Broken links" means that a page here links to something that doesn't exist on the site. The message says which link, and which page it's on. Broken links to other sites don't stop anything. To look for them, run `npm run links:outside` after a build.
 
 ## When you're hunting for old talks
 

@@ -38,5 +38,8 @@ jobs:
       - name: Build 🏗
         run: npm run build
 
+      - name: Check links to other sites 🔗
+        run: npm run links:outside
+
       - name: Test in a browser 🧪
         run: npx playwright install --with-deps chromium && npm run test:e2e

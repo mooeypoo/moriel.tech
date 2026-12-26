@@ -5,6 +5,7 @@ Moriel's list. It isn't on the site, but the repo is public, so anyone who opens
 ## Projects
 
 - [ ] **rtl.works:** it doesn't work. Look at it again and redo it. Its page is ready and hidden: when it works, remove `draft: true` from [rtl-works.md](../content/projects/rtl-works.md). If the new site has https, update `url` too.
+- [ ] **human-centered-skills:** still a draft. Its page is written and hidden: when it's ready, remove `draft: true` from [human-centered-skills.md](../content/projects/human-centered-skills.md).
 
 ## Pictures
 

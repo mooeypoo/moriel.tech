@@ -15,21 +15,35 @@ You don't add these by hand. Every build reads the blog's feed and your YouTube 
 - **A new post:** the blog tells Netlify to rebuild this site.
 - **A new video:** once a day, this site checks both feeds, and rebuilds only if something is new. This also catches posts that the first way missed. It works only on the live site, after launch.
 
-For something you want up right away, go to **Deploys → Trigger deploy** in Netlify.
+For something you want up right away, open **Deploys** in the `morieltech` project on Netlify, and select **Trigger deploy**. It builds the live site, so it's only useful after launch.
 
 ## Set it up in Netlify
 
 The hook's address is a password: anyone who has it can start builds. Don't put it in the repo.
 
-1. In **this site's** settings, go to **Build & deploy → Build hooks** and add one. Call it `New post or video`, and choose the branch `redesign`. Copy its address.
-2. In **the blog's** settings, go to **Notifications → Deploy notifications**, and add an **HTTP POST request**. The event is **Deploy succeeded**, and the URL is the address you copied.
-3. To test it, redeploy the blog. A new `redesign` deploy should start in this site's deploy list.
+**Part 1: make the hook, in this site's project**
+
+1. Open the [build hooks of the `morieltech` project](https://app.netlify.com/projects/morieltech/configuration/developer-settings#build-hooks). By hand: open the project, then **Project configuration → Developer settings → Continuous deployment → Build hooks**.
+2. Select **Add build hook**. Name it `New post or video`, choose the branch `redesign`, and save.
+3. Copy the address it gives you. It starts with `https://api.netlify.com/build_hooks/`.
+
+**Part 2: use the hook, in the blog's project**
+
+1. Open the blog's project, then **Project configuration → Notifications → Deploy notifications**.
+2. Select **Add notification**, then **HTTP Post Request**.
+3. For the event, choose the one for a deploy that succeeded. For the URL, paste the address from part 1. Leave the JWS secret empty, and save.
+
+**Part 3: test it**
+
+1. In the blog's project, open **Deploys**, and select **Trigger deploy** at the top of the list.
+2. When it's done, open **Deploys** in the `morieltech` project. A new deploy of `redesign` should be there.
 
 ## At launch
 
-1. Edit the build hook so that it builds `main`.
-2. In this site's **Environment variables**, add `BUILD_HOOK` with the hook's address, and mark it as secret.
-3. Deploy once more. Then go to **Functions → daily-check** and choose **Run now**. Its log should say "Nothing new."
+1. In the [build hooks](https://app.netlify.com/projects/morieltech/configuration/developer-settings#build-hooks), change the hook's branch to `main`. If you can't edit it, add a new hook for `main`, put its address in the blog's notification, and delete the old one.
+2. In **Project configuration → [Environment variables](https://app.netlify.com/projects/morieltech/configuration/env)**, add `BUILD_HOOK` with the hook's address. Mark it as **Contains secret values**.
+3. Open **Deploys** and select **Trigger deploy**, so the site picks up the new variable.
+4. Open the project's **Functions** page, select **daily-check**, and select **Run now**. Its log should say "Nothing new."
 
 ## If something is wrong
 

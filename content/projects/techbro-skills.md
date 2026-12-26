@@ -1,11 +1,10 @@
 ---
 title: techbro-skills
-tagline: A satirical set of skills for AI agents, inspired by software developer culture.
-group: experiments
+tagline: A parody set of skills for AI agents, inspired by software developer culture.
+group: playground
 status: live
 url: https://github.com/mooeypoo/techbro-skills
 added: "2026-05-26"
-themes: [ai]
 license: MIT
 ---
 
