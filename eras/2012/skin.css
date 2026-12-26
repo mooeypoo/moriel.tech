@@ -1,0 +1,234 @@
+/* 2012: Bootstrap 2, linen and gloss */
+.e2012 {
+  background:
+    #e6e4df repeating-linear-gradient(45deg, #0000 0 2px, #ffffff70 2px 3px),
+    #e6e4df;
+  color: #333;
+  font:
+    400 0.95rem/1.5 "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+  padding-bottom: 4rem;
+}
+.e2012 .r-lens {
+  background: #fcf8e3;
+  color: #6b4e1f;
+  border-bottom: 1px solid #fbeed5;
+  font-family: inherit;
+}
+.e2012 a {
+  color: #0369a8;
+  text-decoration: none;
+}
+.e2012 a:hover {
+  text-decoration: underline;
+}
+.e2012 .r-navbar {
+  background: linear-gradient(#444, #1b1b1b);
+  box-shadow:
+    0 1px 3px #0006,
+    inset 0 1px 0 #666;
+}
+.e2012 .r-navbar > div {
+  max-width: 1000px;
+  margin: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 0 12px;
+}
+.e2012 .r-brand {
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: 300;
+  padding: 0.7rem 1.2rem 0.7rem 0;
+  text-shadow: 0 -1px 0 #000;
+}
+.e2012 .r-navbar nav {
+  display: flex;
+  flex-wrap: wrap;
+}
+.e2012 .r-navbar nav a {
+  color: #ddd;
+  padding: 0.7rem 0.75rem;
+  text-shadow: 0 -1px 0 #000;
+}
+.e2012 main {
+  max-width: 1000px;
+  margin: 20px auto;
+  padding: 0 12px;
+}
+.e2012 .r-hero {
+  background: linear-gradient(#fff, #ececec);
+  border-radius: 8px;
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 1px 4px #0004;
+  padding: 36px;
+  overflow: hidden;
+  margin-bottom: 22px;
+}
+.e2012 .r-hero .r-me {
+  float: right;
+  border-radius: 10px;
+  border: 6px solid #fff;
+  box-shadow: 0 2px 8px #0007;
+  margin: 0 0 16px 24px;
+}
+.e2012 h1 {
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  margin: 0 0 0.7rem;
+  text-shadow: 0 1px 0 #fff;
+}
+.e2012 .r-hero .r-lead {
+  font-size: 1.15rem;
+}
+.e2012 .k-btn {
+  display: inline-block;
+  color: #fff;
+  background: linear-gradient(#0074b8, #004a94);
+  border: 1px solid #00376e;
+  border-radius: 6px;
+  box-shadow:
+    inset 0 1px 0 #ffffff50,
+    0 1px 2px #0005;
+  text-shadow: 0 -1px 0 #0006;
+  font-weight: 700;
+  padding: 0.6rem 1.1rem;
+  margin-right: 0.6rem;
+}
+.e2012 section,
+.e2012 .r-detail {
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  box-shadow: 0 1px 3px #0003;
+  padding: 0 18px 14px;
+  margin-bottom: 22px;
+}
+.e2012 section > h2 {
+  font-size: 1.15rem;
+  margin: 0 -18px 14px;
+  padding: 0.6rem 18px;
+  background: linear-gradient(#fdfdfd, #e8e8e8);
+  border-bottom: 1px solid #ccc;
+  border-radius: 6px 6px 0 0;
+  text-shadow: 0 1px 0 #fff;
+}
+.e2012 .r-spot {
+  background: linear-gradient(color-mix(in srgb, var(--promo) 20%, #120d08), #17130c);
+  color: #f6f0e4;
+  border-color: color-mix(in srgb, var(--promo) 55%, #222);
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 0 20px;
+}
+.e2012 .r-spot > h2 {
+  grid-column: 1/-1;
+  background: linear-gradient(color-mix(in srgb, var(--promo) 70%, #fff), var(--promo));
+  color: #1c1600;
+  text-shadow: 0 1px 0 #ffffff80;
+  border-color: color-mix(in srgb, var(--promo) 55%, #222);
+}
+.e2012 .r-spot img {
+  border-radius: 6px;
+}
+.e2012 .r-spot a:not(.k-btn) {
+  color: var(--promo);
+}
+.e2012 .r-themes dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 24px;
+  margin: 0;
+}
+.e2012 dt {
+  font-weight: 700;
+}
+.e2012 dd {
+  margin: 0;
+}
+.e2012 ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.e2012 .r-projects ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 16px;
+}
+.e2012 .r-projects li {
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 6px 6px 10px;
+  box-shadow: 0 1px 3px #0002;
+}
+.e2012 .r-projects img {
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 4px;
+  margin-bottom: 8px;
+}
+.e2012 .r-latest li,
+.e2012 .r-series li,
+.e2012 aside li {
+  padding: 0.55rem 0;
+  border-top: 1px solid #e4e4e4;
+}
+.e2012 main table {
+  width: 100%;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+.e2012 td,
+.e2012 th {
+  padding: 0.5rem;
+  text-align: left;
+  border-top: 1px solid #ddd;
+  vertical-align: top;
+}
+.e2012 tbody tr:nth-child(odd) {
+  background: #f5f5f5;
+}
+.e2012 footer {
+  text-align: center;
+}
+.e2012 .r-detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 270px;
+  gap: 28px;
+  padding: 20px;
+}
+.e2012 article img {
+  border-radius: 6px;
+  margin: 14px 0;
+}
+@media (max-width: 700px) {
+  .e2012 .r-spot,
+  .e2012 .r-themes dl,
+  .e2012 .r-detail {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .e2012 .r-hero {
+    padding: 20px;
+  }
+  .e2012 .r-hero .r-me {
+    width: 110px;
+    height: 110px;
+  }
+  .e2012 .r-spot {
+    gap: 14px;
+  }
+}
+.e2012 .r-crumb a {
+  text-decoration: underline;
+}
+.e2012 footer ul {
+  justify-content: center;
+}

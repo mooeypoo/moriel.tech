@@ -1,0 +1,73 @@
+/* Colors, fonts and shared pieces. The palette is PRD §9.1, "Magenta night". Change it here only. */
+@font-face { font-family: Anybody; font-weight: 100 900; font-stretch: 50% 150%; font-display: swap; src: url("/fonts/Anybody.woff2") format("woff2"); }
+@font-face { font-family: "Familjen Grotesk"; font-weight: 400 700; font-display: swap; src: url("/fonts/FamiljenGrotesk.woff2") format("woff2"); }
+
+:root {
+  --bg: #1c0a20;
+  --bg-2: #2a0f31;
+  --card: #2e1336;
+  --card-2: #22102a;
+  --deep: #170818;
+  --tint-1: #3d1746;
+  --tint-2: #341440;
+  --tint-3: #43194d;
+  --line: #52265c; /* decoration only: too faint to outline a control */
+  --line-strong: #9466a0;
+  --ink: #fbf2fb;
+  --soft: #ecd9ef;
+  --mute: #cdb1d2;
+  --primary: #ff5fa8;
+  --secondary: #ffc83d;
+  --accent: #7fd8ff;
+  --on-fill: #111;
+  --promo: #ffc83d; /* replaced by the promoted project's own color */
+  --font-display: anybody, system-ui, sans-serif;
+  --font-text: "Familjen Grotesk", system-ui, sans-serif;
+  --pad: clamp(20px, 4.4vw, 72px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); }
+img { display: block; max-width: 100%; height: auto; }
+main:focus { outline: 0; }
+
+/* Another era is on its way: hide today's page until it arrives. See utils/eras.ts */
+html[data-booting] body { visibility: hidden; }
+
+.skip { position: absolute; z-index: 99; left: -999px; top: 0; padding: .75rem 1rem; background: var(--secondary); color: var(--on-fill); font: 600 1rem/1 var(--font-text); }
+.skip:focus { left: 0; }
+
+/* Today. Everything is scoped, so nothing reaches the retro eras. */
+.today { display: flex; flex-direction: column; min-height: 100vh; background: var(--bg); color: var(--ink); font: 400 1.125rem/1.55 var(--font-text); }
+.today > main { flex: 1; }
+.today :focus-visible { outline: 3px solid var(--secondary); outline-offset: 3px; }
+.today :where(h1, h2, h3) { margin: 0; font-family: var(--font-display); font-stretch: 88%; font-weight: 800; line-height: .98; letter-spacing: -.01em; text-wrap: balance; }
+.today :where(a) { color: var(--primary); text-underline-offset: .18em; }
+
+.today .btn { display: inline-flex; align-items: center; min-height: 46px; padding: 0 1.15rem; border: 2px solid; border-radius: 99px; background: none; font: 700 1.05rem/1.1 var(--font-text); text-decoration: none; white-space: nowrap; cursor: pointer; transition: transform .15s; }
+.today .btn:hover { transform: translateY(-2px); }
+.today .btn.big { min-height: 60px; padding: 0 1.8rem; font-size: 1.25rem; }
+.today .btn.fill { background: var(--primary); border-color: var(--primary); color: var(--on-fill); }
+.today .btn.line { border-color: var(--line-strong); color: var(--ink); }
+.today .btn.dark { background: var(--on-fill); border-color: var(--on-fill); color: #fff; }
+.today .btn.dark-line { border-color: var(--on-fill); color: var(--on-fill); }
+.today .actions { display: flex; flex-wrap: wrap; gap: 14px; margin: 1.8rem 0 0; }
+
+/* A plain page: one heading, one column. */
+.today .page { width: 100%; max-width: 72rem; padding: clamp(56px, 8vw, 120px) var(--pad); }
+.today .page > h1 { font-size: clamp(3rem, 9vw, 7rem); margin-bottom: .4em; }
+.today .page h2 { font-size: clamp(1.6rem, 3vw, 2.4rem); margin: 1.6em 0 .5em; }
+.today .page > :where(p, ul, form, div) { max-width: 40em; }
+.today label { display: block; margin: 1.4rem 0 .4rem; font-weight: 700; }
+.today form :where(input, textarea) { width: 100%; padding: .8rem 1rem; background: var(--card-2); color: var(--ink); border: 2px solid var(--line-strong); border-radius: 12px; font: inherit; }
+
+@media (max-width: 800px) {
+  .today .actions { gap: 10px; }
+  .today .btn.big { min-height: 52px; padding: 0 1.1rem; font-size: 1.05rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

@@ -1,0 +1,55 @@
+/* 1992: a document, not a page */
+.e1992 {
+  background: #fff;
+  color: #000;
+  font:
+    400 1rem/1.35 "Times New Roman",
+    Times,
+    serif;
+  padding: 0 8px 4rem;
+}
+.e1992 .r-lens {
+  font: inherit;
+  text-align: left;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid #000;
+}
+.e1992 a {
+  color: #00e;
+}
+.e1992 a:visited {
+  color: #551a8b;
+}
+.e1992 h1 {
+  font-size: 2rem;
+  margin: 1.2rem 0 0.6rem;
+}
+.e1992 h2 {
+  font-size: 1.5rem;
+  margin: 1.4rem 0 0.5rem;
+}
+.e1992 img {
+  display: none;
+}
+.e1992 .r-cred,
+.e1992 .r-lead {
+  max-width: none;
+}
+.e1992 section {
+  border-top: 1px solid #888;
+}
+.e1992 li {
+  margin: 0.3rem 0;
+}
+.e1992 dt {
+  font-weight: 700;
+}
+.e1992 dd {
+  margin: 0 0 0.6rem 2.5rem;
+}
+.e1992 td,
+.e1992 th {
+  padding: 0 1rem 0.2rem 0;
+  text-align: left;
+  vertical-align: top;
+}

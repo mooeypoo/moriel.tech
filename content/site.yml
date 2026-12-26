@@ -1,0 +1,44 @@
+# The project promoted across the site: menu button and homepage band, in every era.
+# It must be the file name of a project in content/projects/ that has a "promo" block.
+# Try: plotdevice
+promote: dddnd
+
+hero:
+  headline: Software is human.
+  lead: >-
+    It's built by people, for people, and it's full of assumptions about both. I help teams see
+    the assumptions, tradeoffs and human consequences hiding in their software.
+  method: I use real experiments, a physicist's toolkit, and a bit of humor.
+  credibility: >-
+    Principal Software Engineer at the Wikimedia Foundation, with about 20 years in software and a
+    physics degree.
+
+seenAt:
+  - DDD Europe
+  - Strange Loop
+  - linux.conf.au
+  - Unicode Conference
+  - Jamstack Conf
+  - Learn with Jason
+  - Internet Archive
+  - Maintainable
+  - Adventures in DevOps
+
+nav:
+  - { label: Talks, url: /talks }
+  - { label: Projects, url: /projects }
+  - { label: Videos, url: /videos }
+  - { label: About, url: /about }
+  - { label: Now, url: /now }
+
+# "me: true" adds rel="me", which proves to Mastodon and Bluesky that the account is yours.
+socials:
+  - { label: YouTube, url: https://www.youtube.com/@MorielTech }
+  - { label: LinkedIn, url: https://www.linkedin.com/in/moriel/ }
+  - { label: Bluesky, url: https://bsky.app/profile/moriel.tech, me: true }
+  - { label: Mastodon, url: https://notacult.social/@mooeypoo, me: true }
+  - { label: GitHub, url: https://github.com/mooeypoo }
+  - { label: X, url: https://x.com/mooeypoo }
+  - { label: RSS, url: https://blog.moriel.tech/rss.xml }
+
+signoff: Physics is awesome, software is human.

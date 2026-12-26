@@ -1,0 +1,116 @@
+/* 1989: a board you dialled into */
+.e1989 {
+  background: #000;
+  color: #3f3;
+  font:
+    400 1.06rem/1.55 "Courier New",
+    Courier,
+    monospace;
+  padding: 0 max(16px, calc(50vw - 420px)) 5rem;
+}
+.e1989 .r-lens {
+  font: inherit;
+  border-bottom: 1px dashed #3f3;
+  margin-bottom: 1.5rem;
+}
+.e1989 .r-ansi {
+  color: #0ff;
+  font-size: clamp(0.5rem, 1.75vw, 1rem);
+  line-height: 1.05;
+  font-weight: 700;
+}
+.e1989 .r-cat {
+  color: #ff5fc0;
+  margin: 0.8rem 0;
+}
+.e1989 a {
+  color: #0ff;
+  text-decoration: none;
+  font-weight: 700;
+}
+.e1989 a::before {
+  content: "[";
+}
+.e1989 a::after {
+  content: "]";
+}
+.e1989 a:hover,
+.e1989 a:focus-visible {
+  background: #0ff;
+  color: #000;
+  outline: 0;
+}
+.e1989 nav {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15ch, 1fr));
+  gap: 0.4rem;
+  margin-bottom: 1.5rem;
+}
+.e1989 img {
+  display: none;
+}
+.e1989 h1,
+.e1989 h2,
+.e1989 h3 {
+  font: inherit;
+  font-weight: 700;
+  color: #ff5fc0;
+  text-transform: uppercase;
+  margin: 2rem 0 0.6rem;
+}
+.e1989 h1 {
+  color: #fff;
+}
+.e1989 h2::before {
+  content: "-== ";
+}
+.e1989 h2::after {
+  content: " ==-";
+}
+.e1989 ul {
+  list-style: none;
+  padding: 0;
+}
+.e1989 li {
+  margin: 0.8rem 0 0.8rem 2ch;
+  text-indent: -2ch;
+}
+.e1989 li::before {
+  content: "* ";
+}
+.e1989 li div {
+  display: inline;
+}
+.e1989 dt {
+  color: #fff;
+}
+.e1989 dd {
+  margin: 0 0 1rem 2ch;
+}
+.e1989 td,
+.e1989 th {
+  padding: 0.2rem 1.5ch 0.2rem 0;
+  text-align: left;
+  vertical-align: top;
+}
+.e1989 footer li {
+  margin: 0;
+  text-indent: 0;
+}
+.e1989 footer li::before {
+  content: none;
+}
+.e1989 input:not([type="range"]),
+.e1989 textarea {
+  background: #000;
+  color: #3f3;
+  border: 1px solid #3f3;
+}
+.e1989 button.k-btn {
+  font: inherit;
+  font-weight: 700;
+  background: #000;
+  color: #0ff;
+  border: 1px solid #0ff;
+  padding: 0.2rem 1ch;
+}
