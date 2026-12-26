@@ -281,6 +281,44 @@ for (const folder of ['talks', 'projects']) {
   })
 }
 
+/** Links that open in the wrong place. */
+const wrongTabs = (page: Page) => page.evaluate(() => [...document.querySelectorAll('a')]
+  .filter(a => (/^http/.test(a.protocol) && a.host !== location.host) !== (a.target === '_blank' && a.getAttribute('aria-describedby') === 'new-tab')).map(a => a.href))
+
+test('links to other sites open in a new tab, on every page', async ({ page, request }) => {
+  const sitemap = await (await request.get('/sitemap.xml')).text()
+  for (const [, path] of sitemap.matchAll(/<loc>https:\/\/moriel\.tech(.*?)<\/loc>/g)) {
+    await open(page, path || '/')
+    expect(await wrongTabs(page), path).toEqual([])
+  }
+})
+
+for (const path of ['/', '/projects/dddnd', '/talks', '/videos', '/about']) {
+  test(`links to other sites on ${path} open in a new tab, in every era`, async ({ page }) => {
+    await open(page, path)
+    await slider(page).focus()
+    await page.keyboard.press('Home')
+    for (const era of ERAS) {
+      await expect(page.locator(`[data-era="${era}"]`)).toBeVisible()
+      await expect.poll(() => wrongTabs(page), era).toEqual([])
+      await page.keyboard.press('ArrowRight')
+    }
+  })
+}
+
+test('a link to another site opens beside this one, and a link inside the site doesn\'t', async ({ page, context }) => {
+  await context.route(url => url.hostname !== 'localhost', route => route.fulfill({ contentType: 'text/html', body: 'another site' }))
+  await open(page, '/projects')
+  await page.getByRole('link', { name: 'About', exact: true }).first().click()
+  await expect(page).toHaveURL(/\/about$/)
+  const link = page.locator('main a[href^="https://"]').first()
+  await expect(link).toHaveAccessibleDescription('Opens in a new tab')
+  const [other] = await Promise.all([context.waitForEvent('page'), link.click()])
+  await expect(other.locator('body')).toHaveText('another site')
+  await expect(page).toHaveURL(/\/about$/)
+  expect(context.pages()).toHaveLength(2)
+})
+
 test('the credits link lands on the credits', async ({ page }) => {
   await open(page, '/')
   await page.getByRole('link', { name: 'Credits and thanks' }).click()
@@ -544,42 +582,4 @@ test('the site sets no cookies and talks to no other site, in any era', async ({
   expect(await page.evaluate(() => document.cookie)).toBe('')
   expect(setting).toEqual([])
   expect([...elsewhere]).toEqual([])
-})
-
-/** Links that open in the wrong place. */
-const wrongTabs = (page: Page) => page.evaluate(() => [...document.querySelectorAll('a')]
-  .filter(a => (/^http/.test(a.protocol) && a.host !== location.host) !== (a.target === '_blank' && a.getAttribute('aria-describedby') === 'new-tab')).map(a => a.href))
-
-test('links to other sites open in a new tab, on every page', async ({ page, request }) => {
-  const sitemap = await (await request.get('/sitemap.xml')).text()
-  for (const [, path] of sitemap.matchAll(/<loc>https:\/\/moriel\.tech(.*?)<\/loc>/g)) {
-    await open(page, path || '/')
-    expect(await wrongTabs(page), path).toEqual([])
-  }
-})
-
-for (const path of ['/', '/projects/dddnd', '/talks', '/videos', '/about']) {
-  test(`links to other sites on ${path} open in a new tab, in every era`, async ({ page }) => {
-    await open(page, path)
-    await slider(page).focus()
-    await page.keyboard.press('Home')
-    for (const era of ERAS) {
-      await expect(page.locator(`[data-era="${era}"]`)).toBeVisible()
-      await expect.poll(() => wrongTabs(page), era).toEqual([])
-      await page.keyboard.press('ArrowRight')
-    }
-  })
-}
-
-test('a link to another site opens beside this one, and a link inside the site doesn\'t', async ({ page, context }) => {
-  await context.route(url => url.hostname !== 'localhost', route => route.fulfill({ contentType: 'text/html', body: 'another site' }))
-  await open(page, '/projects')
-  await page.getByRole('link', { name: 'About', exact: true }).first().click()
-  await expect(page).toHaveURL(/\/about$/)
-  const link = page.locator('main a[href^="https://"]').first()
-  await expect(link).toHaveAccessibleDescription('Opens in a new tab')
-  const [other] = await Promise.all([context.waitForEvent('page'), link.click()])
-  await expect(other.locator('body')).toHaveText('another site')
-  await expect(page).toHaveURL(/\/about$/)
-  expect(context.pages()).toHaveLength(2)
 })
