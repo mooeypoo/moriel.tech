@@ -1,24 +1,38 @@
 <script setup lang="ts">
 import type { Site } from '~/utils/site'
 import RetroNav from '../RetroNav.vue'
+import Helper from './Helper.vue'
+import { QUESTIONS } from './remarks'
 
 defineProps<{ site: Site }>()
 const route = useRoute()
-const page = computed(() => route.path.replace(/(.)\/$/, '$1'))
-const STEPS = ['Uploading information', 'Extracting to gray matter', 'Applying synthetic reasoning', 'Moving to long-term storage']
-const run = ref(0)
+const isHome = computed(() => route.path === '/')
+const answer = ref('')
+const quiet = ref(false)
+const given = ref(0)
+try { quiet.value = sessionStorage.getItem('quiet') === 'yes' }
+catch { /* storage is blocked */ }
+
+function toggle() {
+  quiet.value = !quiet.value
+  try { sessionStorage.setItem('quiet', quiet.value ? 'yes' : 'no') }
+  catch { /* it lasts until the page is reloaded */ }
+}
 </script>
 
 <template>
-  <header class="r-chip">
-    <p v-if="page === '/thanks'">Please note that message receipt does not indicate message processing. Your message may still need further processing on the target side.</p>
-    <template v-else>
-      <p>Loading into your <b>Consciousness Chip&trade;</b></p>
-      <!-- The bars are only for show: they finish in under five seconds, and the page below never waits for them. -->
-      <ol v-if="page === '/'" :key="run"><li v-for="(step, i) in STEPS" :key="step" :style="{ '--i': i }">{{ step }} <span class="r-bar"><i /></span></li></ol>
-      <p :key="`done-${run}`" class="r-done">Upload successful. If your chip has overloaded, use the obsolete <b>Analog Mode</b>: read the page below with your eyes. Your eyes must be open and directed at the screen.</p>
-      <p v-if="page === '/'" class="r-again"><button class="k-btn" type="button" @click="run++">Restart upload</button></p>
-    </template>
+  <header class="f-top">
+    <div class="f-sign">
+      <p class="f-title">Welcome to the future</p>
+      <p>Written by a human. Interrupted by AI.<br>Help given on this page: {{ quiet ? 0 : given }}. Help asked for: 0.</p>
+      <button type="button" :aria-pressed="quiet" @click="toggle">{{ quiet ? 'Help me again' : 'Stop helping me' }}</button>
+    </div>
+    <div v-if="isHome && !quiet" class="f-chat">
+      <p>I'm your assistant! I thought for 4 seconds about whether you're human. Result: probably. To save you from thinking, here are some questions for you to have:</p>
+      <p class="f-ask"><button v-for="q in QUESTIONS" :key="q.ask" type="button" class="help-star" @click="answer = q.answer">{{ q.ask }}</button></p>
+      <p role="status" class="f-answer">{{ answer }}</p>
+    </div>
   </header>
   <nav aria-label="Main"><RetroNav :site="site" /></nav>
+  <Helper :quiet="quiet" @helped="given = $event" />
 </template>

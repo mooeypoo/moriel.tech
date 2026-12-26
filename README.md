@@ -59,7 +59,7 @@ npm test           # lint, types, and browser tests against the build
 | `scripts/check-links.ts` | Stops the build when a link inside the site is broken |
 | `netlify/functions/` | The daily check for new posts and videos |
 | `composables/useEra.ts` | Which era is showing |
-| `tests/` | Every page in every era, accessibility, and the slider |
+| `tests/` | Every page in every era, accessibility, the slider, and that the site sets no cookies |
 
 To learn why it's built this way, read [the requirements](docs/redesign/PRD.md), [the stack decision](docs/adr/0001-stack.md) and [the content and promotion decision](docs/adr/0002-content-and-promotion.md). The redesign's progress is in [milestones](docs/redesign/milestones.md).
 

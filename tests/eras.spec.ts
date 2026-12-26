@@ -443,3 +443,104 @@ for (const path of ['/', '/projects', '/projects/dddnd', '/talks', '/speaking', 
     expect(heavy).toEqual([])
   })
 }
+
+/** The page's own words, without the assistant's boxes. */
+const ownWords = (page: Page) => page.locator('main').evaluate((main) => {
+  const copy = main.cloneNode(true) as HTMLElement
+  copy.querySelectorAll('[class^="help-"]').forEach(el => el.remove())
+  return copy.textContent
+})
+
+for (const path of [...PAGES, '/thanks']) {
+  test(`the assistant of the future helps on ${path}, without touching what is there`, async ({ page }) => {
+    await open(page, path, 'future')
+    const bubbles = page.locator('main .help-bubble')
+    await expect(bubbles.first()).toBeVisible()
+    await expect(page.getByText('This is a parody:')).toBeInViewport()
+    await expect(page.getByRole('button', { name: 'Go to the real site' })).toBeVisible()
+    const helped = await ownWords(page)
+    // The bubbles never lie on top of anything.
+    const covered = await page.locator('main').evaluate((main) => {
+      const boxes = [...main.querySelectorAll('.help-bubble')].map(b => b.getBoundingClientRect())
+      return [...main.querySelectorAll('h1, h2, h3, p, li, img, td, input, textarea, .k-btn')].filter(el => !el.closest('[class^="help-"]')).filter((el) => {
+        const r = el.getBoundingClientRect()
+        // A tilted corner may stick out a little.
+        return r.width > 0 && boxes.some(b => r.left < b.right - 9 && r.right > b.left + 9 && r.top < b.bottom - 9 && r.bottom > b.top + 9)
+      }).map(el => el.textContent!.slice(0, 40))
+    })
+    expect(covered).toEqual([])
+    await page.getByRole('button', { name: 'Stop helping me' }).click()
+    await expect(bubbles).toHaveCount(0)
+    expect(await ownWords(page)).toBe(helped)
+    await page.reload()
+    await expect(page.getByRole('button', { name: 'Help me again' })).toBeVisible()
+    await expect(bubbles).toHaveCount(0)
+  })
+}
+
+test('the assistant has something to say about content that is new', async ({ page }) => {
+  await open(page, '/thanks', 'future')
+  await expect(page.locator('main .help-bubble')).toHaveCount(1)
+  await page.locator('main').evaluate(main => main.insertAdjacentHTML('beforeend', '<section><h2>Brand new</h2><ul><li>One</li><li>Two</li><li>Three</li></ul></section>'))
+  await expect(page.locator('main')).toContainText('“Brand new”: 3 things.')
+  await page.getByRole('link', { name: 'Talks', exact: true }).click()
+  await expect(page.locator('main')).toContainText('“Talks and podcasts, but with AI.”')
+  await page.getByRole('button', { name: 'Accept' }).click()
+  await expect(page.getByText('I\'ve ignored it.')).toBeFocused()
+})
+
+test('the form of the future sends only your own words', async ({ page }) => {
+  const sent = await catchForm(page)
+  await open(page, '/contact', 'future')
+  await page.getByLabel('Your name').fill('Test')
+  await page.getByLabel('Your email').fill('test@example.com')
+  await page.getByLabel('Your message').fill('Can you speak at our event?')
+  await page.getByRole('button', { name: 'Improve my message' }).click()
+  await expect(page.locator('.help-improve')).toContainText('“Can you speak at our event?”')
+  const { violations } = await new AxeBuilder({ page }).analyze()
+  expect(violations.map(v => v.id)).toEqual([])
+  await page.getByRole('button', { name: 'Send' }).click()
+  await expect.poll(() => sent.length).toBe(1)
+  expect(Object.fromEntries(sent[0]!)).toMatchObject({ era: 'future', message: 'Can you speak at our event?', fullname: 'Test' })
+  expect([...sent[0]!.keys()].every(k => FIELDS.includes(k))).toBe(true)
+})
+
+for (const path of ['/contact', '/speaking']) {
+  test(`the sensible form on ${path} is one click away, and keeps what was typed`, async ({ page }) => {
+    await open(page, path, 'future')
+    await page.getByLabel('Your name').fill('Test')
+    await page.getByRole('radio', { name: 'Podcast or interview' }).check()
+    await page.getByLabel('Show name').fill('A show')
+    await page.getByRole('button', { name: 'Use the sensible form' }).click()
+    await expect(page.locator('[data-era="today"]')).toBeVisible()
+    await expect(page.getByLabel('Your name')).toHaveValue('Test')
+    await expect(page.getByLabel('Show name')).toHaveValue('A show')
+    await expect(page.getByRole('radio', { name: 'Podcast or interview' })).toBeFocused()
+    await expect(page.getByRole('radio', { name: 'Podcast or interview' })).toBeInViewport()
+    await expect(page.locator('[class^="help-"]')).toHaveCount(0)
+  })
+}
+
+test('the future leads back to simpler times', async ({ page }) => {
+  await open(page, '/about', 'future')
+  await page.getByRole('button', { name: '1997', exact: true }).click()
+  await expect(page.locator('[data-era="1997"]')).toBeVisible()
+  await expect(page.getByText('This is Moriel\'s site through the lens of 1997.')).toBeInViewport()
+})
+
+test('the site sets no cookies and talks to no other site, in any era', async ({ page, context, request }) => {
+  test.slow()
+  const elsewhere = new Set<string>()
+  const setting: string[] = []
+  page.on('request', (r) => { if (!/^(http:\/\/(localhost|127\.0\.0\.1)|data:|blob:)/.test(r.url())) elsewhere.add(new URL(r.url()).host) })
+  page.on('response', async (r) => { if ((await r.allHeaders().catch(() => ({} as Record<string, string>)))['set-cookie']) setting.push(r.url()) })
+  const sitemap = await (await request.get('/sitemap.xml')).text()
+  const all = [...sitemap.matchAll(/<loc>https:\/\/moriel\.tech(.*?)<\/loc>/g)].map(m => m[1] || '/')
+  expect(all.length).toBeGreaterThan(15)
+  for (const path of [...all, '/thanks']) await open(page, path)
+  for (const era of ERAS.filter(e => e !== 'today')) for (const path of ['/', '/contact', '/videos']) await open(page, path, era)
+  expect(await context.cookies()).toEqual([])
+  expect(await page.evaluate(() => document.cookie)).toBe('')
+  expect(setting).toEqual([])
+  expect([...elsewhere]).toEqual([])
+})

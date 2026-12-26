@@ -3,8 +3,10 @@ const { era, setEra } = useEra()
 </script>
 
 <template>
+  <!-- People also arrive here from a shared link, so this has to say that it isn't the usual site. -->
   <div class="r-lens" role="region" aria-label="Era notice">
-    You are viewing this page through the lens of {{ era === 'future' ? 'the future' : era }}.
-    <button type="button" @click="setEra('today')">Back to today</button>
+    <template v-if="era === 'future'"><strong>This is a parody:</strong> Moriel's site, in a future where AI helps with everything.</template>
+    <template v-else>This is Moriel's site through the lens of {{ era }}.</template>
+    {{ ' ' }}<button type="button" @click="setEra('today')">Back to today{{ era === 'future' ? '\'s real site' : '' }}</button>
   </div>
 </template>
