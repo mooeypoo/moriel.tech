@@ -71,6 +71,7 @@ typings/
 # Nuxt generate
 dist
 .output
+.data
 
 # vuepress build output
 .vuepress/dist
@@ -83,6 +84,11 @@ dist
 
 # Service worker
 sw.*
+!public/sw.js
+
+# Tests
+test-results/
+playwright-report/
 
 # macOS
 .DS_Store

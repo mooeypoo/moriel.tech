@@ -1,0 +1,138 @@
+/* future: the Consciousness Chip */
+.efuture .r-detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 270px;
+  gap: 28px;
+  padding: 20px;
+}
+@media (max-width: 700px) {
+  .efuture .r-detail {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.efuture {
+  background: #020812 linear-gradient(90deg, #0a2236 1px, #0000 1px) 0 0/56px 56px;
+  color: #daf7ff;
+  font:
+    300 1.05rem/1.6 "Segoe UI",
+    system-ui,
+    sans-serif;
+  padding-bottom: 4rem;
+}
+.efuture .r-lens {
+  background: #04202f;
+}
+.efuture a {
+  color: #6ee3ff;
+}
+.efuture .r-chip,
+.efuture main,
+.efuture > nav,
+.efuture footer {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 16px;
+}
+.efuture .r-chip {
+  text-align: center;
+}
+.efuture .r-chip b {
+  color: #6ee3ff;
+}
+.efuture .r-bar {
+  height: 14px;
+  border: 1px solid #5aa9ff;
+  border-radius: 9px;
+  padding: 2px;
+  margin: 12px auto;
+  max-width: 520px;
+}
+.efuture .r-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 6px;
+  background: #6ee3ff;
+  animation: up 2.4s steps(9);
+}
+@keyframes up {
+  from {
+    width: 0;
+  }
+}
+.efuture > nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  justify-content: center;
+}
+.efuture h1 {
+  font-weight: 200;
+  font-size: clamp(2.2rem, 7vw, 4.4rem);
+  letter-spacing: 0.06em;
+  margin: 0.4rem 0;
+}
+.efuture h2 {
+  font-weight: 300;
+  color: #6ee3ff;
+  letter-spacing: 0.05em;
+}
+.efuture section,
+.efuture .r-detail {
+  border: 1px solid #2d6f93;
+  border-radius: 18px 2px 18px 2px;
+  background: #05162599;
+  padding: 6px 22px 16px;
+  margin: 18px 0;
+}
+.efuture .r-detail {
+  padding: 22px;
+}
+.efuture .r-hero .r-me {
+  border-radius: 50%;
+  filter: grayscale(1) sepia(1) hue-rotate(150deg) saturate(2.4);
+  width: 130px;
+  height: 130px;
+  float: right;
+  margin-left: 18px;
+}
+.efuture li {
+  margin: 0.6rem 0;
+}
+.efuture ul {
+  padding-left: 1.1rem;
+}
+.efuture dd {
+  margin: 0 0 0.8rem;
+}
+.efuture dt {
+  font-weight: 600;
+}
+.efuture li img {
+  display: none;
+}
+.efuture td,
+.efuture th {
+  text-align: left;
+  padding: 0.35rem 0.8rem 0.35rem 0;
+  vertical-align: top;
+}
+.efuture .k-btn {
+  display: inline-block;
+  padding: 0.45rem 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  margin-right: 0.6rem;
+}
+.efuture .k-btn {
+  border: 1px solid #6ee3ff;
+  border-radius: 12px 2px;
+}
+.efuture footer li {
+  margin: 0;
+}
+.efuture button.k-btn {
+  font: inherit;
+  font-weight: 700;
+  background: none;
+  color: #6ee3ff;
+}

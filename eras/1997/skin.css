@@ -1,0 +1,196 @@
+/* 1997: somebody's home page */
+.e1997 {
+  background: #000 url("/img/starfield.jpg");
+  color: #fff;
+  font:
+    400 1.06rem/1.4 "Times New Roman",
+    Times,
+    serif;
+  text-align: center;
+  padding-bottom: 4rem;
+}
+.e1997 .r-lens {
+  background: #ff0;
+  color: #000;
+  font-family: inherit;
+}
+.e1997 .r-lens button {
+  color: #00c;
+}
+.e1997 a {
+  color: #6cf;
+}
+.e1997 a:visited {
+  color: #f9f;
+}
+.e1997 .r-spot img {
+  margin: 0.4rem auto;
+}
+.e1997 .r-title {
+  font:
+    italic 700 clamp(2rem, 6vw, 3.4rem)/1.1 "Comic Sans MS",
+    "Comic Neue",
+    cursive;
+  color: #ff0;
+  text-shadow: 3px 3px #f0f;
+  margin: 1.4rem 0 1rem;
+}
+.e1997 .r-top img {
+  margin: 0 auto 0.8rem;
+}
+.e1997 .r-me {
+  border: 5px ridge #ccc;
+}
+.e1997 .r-marquee {
+  background: #00f;
+  color: #fff;
+  font-weight: 700;
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 0.3rem 0;
+  margin: 0.6rem 0 1rem;
+}
+.e1997 .r-marquee span {
+  display: inline-block;
+  padding-left: 100%;
+  animation: mq 22s linear infinite;
+}
+@keyframes mq {
+  to {
+    transform: translateX(-100%);
+  }
+}
+.e1997 nav {
+  font-size: 1.15rem;
+  padding: 0 12px;
+  line-height: 1.9;
+}
+.e1997 main {
+  max-width: 900px;
+  margin: auto;
+  padding: 0 12px;
+}
+.e1997 h1 {
+  color: #0f0;
+  font-size: 2.4rem;
+  margin: 1.4rem 0 0.6rem;
+}
+.e1997 h2 {
+  color: #0ff;
+  font-size: 1.5rem;
+  margin: 0.4rem 0 0.6rem;
+}
+.e1997 main table {
+  width: 100%;
+  border: 4px ridge #ccc;
+  border-collapse: separate;
+  border-spacing: 3px;
+  background: #006;
+  margin: 1.2rem 0;
+}
+.e1997 main td,
+.e1997 main th {
+  border: 2px ridge #ccc;
+  padding: 0.6rem;
+  vertical-align: top;
+}
+.e1997 main th {
+  background: #606;
+  color: #ff0;
+}
+.e1997 .r-layout {
+  table-layout: fixed;
+}
+.e1997 .r-layout > tbody > tr > td {
+  text-align: left;
+}
+.e1997 .r-layout section {
+  margin-bottom: 1.6rem;
+}
+.e1997 li img,
+.e1997 .r-spot img,
+.e1997 article img {
+  border: 3px ridge #ccc;
+  margin: 0.4rem 0;
+  max-width: 100%;
+}
+.e1997 ul {
+  padding-left: 1.3rem;
+  text-align: left;
+}
+.e1997 li {
+  margin: 0.6rem 0;
+}
+.e1997 dt {
+  color: #ff0;
+  font-weight: 700;
+}
+.e1997 dd {
+  margin: 0 0 0.8rem;
+}
+.e1997 a.k-btn {
+  display: inline-block;
+  background: #c0c0c0;
+  color: #000;
+  border: 3px outset #eee;
+  padding: 0.35rem 0.8rem;
+  text-decoration: none;
+  font-weight: 700;
+}
+.e1997 .r-count {
+  background: #000;
+  color: #f33;
+  border: 3px inset #999;
+  font:
+    700 1.3rem/1 "Courier New",
+    monospace;
+  padding: 0.2rem 0.4rem;
+  letter-spacing: 0.2em;
+}
+.e1997 article {
+  text-align: left;
+}
+.e1997 aside {
+  text-align: left;
+  border: 4px ridge #ccc;
+  background: #006;
+  padding: 0.4rem 1rem;
+  margin: 1.5rem 0;
+}
+@media (max-width: 640px) {
+  .e1997 .r-layout,
+  .e1997 .r-layout > tbody,
+  .e1997 .r-layout > tbody > tr,
+  .e1997 .r-layout > tbody > tr > td {
+    display: block;
+    width: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .e1997 .r-marquee {
+    white-space: normal;
+    padding: 0.3rem 12px;
+  }
+  .e1997 .r-marquee span {
+    padding: 0;
+  }
+}
+.e1997 footer ul {
+  justify-content: center;
+}
+.e1997 footer li {
+  margin: 0;
+}
+.e1997 form {
+  text-align: left;
+  max-width: 36rem;
+  margin: auto;
+}
+.e1997 button.k-btn {
+  font: inherit;
+  font-weight: 700;
+  background: #c0c0c0;
+  color: #000;
+  border: 3px outset #eee;
+  padding: 0.35rem 0.8rem;
+}

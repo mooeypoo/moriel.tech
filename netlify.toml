@@ -4,3 +4,15 @@
 
 [build.environment]
   NODE_VERSION = "24"
+
+# The old credits page now lives on the About page.
+[[redirects]]
+  from = "/credits"
+  to = "/about#credits"
+  status = 301
+
+# Browsers must always check for the newest copy of the file that removes the old offline cache.
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"

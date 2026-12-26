@@ -3,6 +3,11 @@ module.exports = {
     'stylelint-config-standard'
   ],
   rules: {
+    'declaration-block-single-line-max-declarations': null,
+    // The retro skins override their own general rules, grouped by part of the page.
+    'no-descending-specificity': null,
+    'no-duplicate-selectors': null,
+    'at-rule-empty-line-before': null,
     'selector-class-pattern': null,
     'rule-empty-line-before': null,
     'property-no-vendor-prefix': null,
@@ -21,13 +26,6 @@ module.exports = {
     {
       files: ['**/*.vue'],
       customSyntax: 'postcss-html',
-    },
-    {
-      files: ['**/*.scss'],
-      customSyntax: 'postcss-scss',
-      rules: {
-        'no-invalid-double-slash-comments': null,
-      },
     },
   ],
 }
