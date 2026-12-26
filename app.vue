@@ -17,4 +17,6 @@ const { era, isToday, skin } = useEra()
     <PromoPopup :site="site" />
   </div>
   <EraDial />
+  <!-- Links to other sites point here. See plugins/new-tabs.client.ts -->
+  <p id="new-tab" hidden>Opens in a new tab</p>
 </template>
