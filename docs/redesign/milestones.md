@@ -11,14 +11,15 @@ The new site is built on the `redesign` branch, one pull request per milestone. 
 | **M4** | Speaking, About and Now pages, speaker kit, and the full booking form | Done |
 | **M5** | Each retro era in full detail, and an accessibility pass | Done |
 | **M6** | Automatic posts and videos, the Videos page, and rebuilds when the blog publishes | Done |
-| **M7** | Write-up drafts for every project and talk, for Moriel to edit | In review |
-| **M8** | Search and sharing details, link checks, and final speed and accessibility reports | |
+| **M7** | Write-up drafts for every project and talk, for Moriel to edit | Done |
+| **M8** | Search and sharing details, link checks, and final speed and accessibility reports | In review |
 
 ## Before launch
 
 - No page says "This page isn't built yet".
 - Every `TODO(Moriel)` is answered or removed.
 - Point the blog's build hook at `main` instead of `redesign`, and turn on the daily check. [How](../automatic-updates.md#at-launch)
+- After launch, add moriel.tech to [Google Search Console](https://search.google.com/search-console) and give it `https://moriel.tech/sitemap.xml`. Optional, but it shows how people find the site.
 - Keep `public/sw.js` for about a year. It removes the old site's offline cache from returning visitors' browsers.
 
 ## After launch: keeping the site fresh with less work

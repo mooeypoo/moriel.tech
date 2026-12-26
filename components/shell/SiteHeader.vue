@@ -9,7 +9,7 @@ watch(() => useRoute().path, () => menu.value?.removeAttribute('open'))
 <template>
   <header class="site">
     <NuxtLink class="me" to="/" aria-label="Moriel Schottlender, home">
-      <img src="/img/moriel.webp" alt="" width="40" height="40"><span>Moriel Schottlender</span>
+      <img :src="smallCopy('/img/moriel.webp')" alt="" width="40" height="40"><span>Moriel Schottlender</span>
     </NuxtLink>
     <nav class="wide" aria-label="Main">
       <NuxtLink v-for="item in site.nav" :key="item.url" :to="item.url">{{ item.label }}</NuxtLink>

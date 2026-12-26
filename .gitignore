@@ -100,3 +100,7 @@ playwright-report/
 /content/latest.json
 /public/latest.json
 /public/img/latest/
+
+# Copies of pictures, made before every build
+/public/img/small/
+/public/img/share/

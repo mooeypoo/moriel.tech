@@ -14,7 +14,7 @@ const facts = { Kind: GROUPS[project.group].label, Status: { live: 'Live', beta:
 /** Three more: the same group first. */
 const more = projects.filter(p => p.path !== path && p.group !== 'archive')
   .sort((a, b) => Number(b.group === project.group) - Number(a.group === project.group)).slice(0, 3).map(projectCard)
-useWorkMeta(project.title, project.tagline, project.cover)
+useWorkMeta(project.title, project.tagline, project.cover, project.coverAlt)
 </script>
 
 <template>
@@ -25,7 +25,7 @@ useWorkMeta(project.title, project.tagline, project.cover)
         <p class="tagline">{{ project.tagline }}</p>
         <p class="actions"><a class="btn dark big" :href="project.url">{{ visit }}</a></p>
       </div>
-      <img v-if="project.cover" :class="{ phone: project.coverTall }" :src="project.cover" :alt="project.coverAlt">
+      <img v-if="project.cover" :class="{ phone: project.coverTall }" :src="project.cover" v-bind="project.coverTall ? {} : choices(project.cover)" :alt="project.coverAlt" fetchpriority="high">
     </div>
     <div class="body">
       <div class="prose"><DraftNote :reviewed="project.reviewed" /><ContentRenderer :value="project" /></div>
@@ -74,10 +74,10 @@ useWorkMeta(project.title, project.tagline, project.cover)
 .band h1 { font-size: clamp(2.9rem, 5.6vw, 6rem); line-height: .92; overflow-wrap: break-word; }
 .plain h1 { font-size: clamp(2.9rem, 9vw, 9.6rem); }
 .tagline { max-width: 26em; margin: 1.2rem 0 0; font-size: clamp(1.3rem, 1.9vw, 1.75rem); font-weight: 600; line-height: 1.32; }
-.band img { width: 100%; border-radius: 20px; }
+.band img { width: 100%; aspect-ratio: 1200 / 630; object-fit: cover; border-radius: 20px; }
 
 /* A phone screenshot runs off the bottom of the band. */
-.band .phone { align-self: start; justify-self: center; width: min(70%, 340px); max-height: none; margin-bottom: -9999px; border-radius: 20px; outline: 2px solid var(--on-fill); }
+.band .phone { align-self: start; justify-self: center; width: min(70%, 340px); aspect-ratio: 9 / 16; object-position: top; margin-bottom: -9999px; border-radius: 20px; outline: 2px solid var(--on-fill); }
 .body { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: clamp(28px, 5vw, 88px); padding: clamp(48px, 5vw, 80px) var(--pad); }
 .more { --ratio: 900 / 472; padding: clamp(48px, 5vw, 80px) var(--pad) clamp(80px, 9vw, 140px); background: var(--deep); }
 .body dl { display: grid; grid-template-columns: auto 1fr; gap: .5rem 1.6rem; margin: 0; }
@@ -88,6 +88,6 @@ useWorkMeta(project.title, project.tagline, project.cover)
 
 @media (max-width: 800px) {
   .band, .body { grid-template-columns: minmax(0, 1fr); }
-  .band .phone { height: 300px; margin-bottom: calc(-1 * clamp(40px, 5vw, 80px)); object-fit: cover; object-position: top; border-radius: 20px 20px 0 0; }
+  .band .phone { height: 300px; aspect-ratio: auto; margin-bottom: calc(-1 * clamp(40px, 5vw, 80px)); object-fit: cover; object-position: top; border-radius: 20px 20px 0 0; }
 }
 </style>

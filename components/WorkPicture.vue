@@ -5,7 +5,7 @@ defineProps<{ cover?: string, coverAlt?: string, coverTall?: boolean, tile: stri
 
 <template>
   <span class="pic" :class="{ tall: cover && coverTall, words: !cover }" :style="{ '--tone': color }">
-    <img v-if="cover" :src="cover" :alt="coverAlt" :loading="eager ? 'eager' : 'lazy'">
+    <img v-if="cover" :src="cover" v-bind="coverTall ? {} : choices(cover)" :alt="coverAlt" :loading="eager ? 'eager' : 'lazy'" :fetchpriority="eager ? 'high' : undefined">
     <span v-else>{{ tile }}</span>
   </span>
 </template>

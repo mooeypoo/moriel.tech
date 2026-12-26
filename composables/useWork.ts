@@ -68,11 +68,28 @@ export const listDeliveries = (talks: Talk[]) => talks
   .sort((a, b) => b.date.localeCompare(a.date))
 
 /** What search engines and shared links show. */
-export function useWorkMeta(title: string, description: string, cover?: string) {
+export function useWorkMeta(title: string, description: string, cover?: string, coverAlt = title) {
+  const url = pageAddress(useRoute().path)
   useSeoMeta({
-    title, ogTitle: title, description, ogDescription: description,
-    ...(cover && { ogImage: `https://moriel.tech${cover}`, ogImageAlt: title, twitterCard: 'summary_large_image' as const }),
+    title, ogTitle: title, description, ogDescription: description, ogUrl: url,
+    ogImage: HOME + (cover ? shareCopy(cover) : '/share.jpg'), ogImageAlt: cover ? coverAlt : 'Moriel Schottlender on stage, beside the words "Software is human"',
+    ogImageWidth: 1200, ogImageHeight: 630,
   })
+  // One address for each page, whatever era it's shown in.
+  useHead({ link: [{ rel: 'canonical', href: url }] })
+}
+
+/** Tells search engines who this site is about. */
+export async function usePerson(site: Site) {
+  const app = useNuxtApp()
+  const { data } = await useContent('person', () => queryCollection('speaker').select('name', 'title', 'employer', 'headshots').first())
+  const { name, title, employer, headshots } = data.value!
+  app.runWithContext(() => useHead({ script: [{ type: 'application/ld+json', innerHTML: JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'Person', name, 'url': `${HOME}/`, 'jobTitle': title,
+    'worksFor': { '@type': 'Organization', 'name': employer },
+    ...(headshots[0] && { image: HOME + headshots[0].file }),
+    'sameAs': site.socials.filter(s => s.label !== 'RSS').map(s => s.url),
+  }) }] }))
 }
 
 /** The featured talk to watch first, and the other featured ones. */

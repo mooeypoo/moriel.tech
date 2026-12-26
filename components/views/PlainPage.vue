@@ -1,8 +1,7 @@
 <script setup lang="ts">
 /** A page with a heading and one column. The era's skin styles it. */
-const props = defineProps<{ title: string, description?: string }>()
+defineProps<{ title: string }>()
 const { isToday } = useEra()
-useSeoMeta({ title: props.title, ogTitle: props.title, description: props.description, ogDescription: props.description })
 </script>
 
 <template>

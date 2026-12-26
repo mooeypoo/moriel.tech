@@ -11,7 +11,7 @@ const main = mainDelivery(talk.deliveries)
 const watch = youtubePlayer(main.video) ? main.video : undefined
 const best = mainLink(main)
 const isPodcast = main.format === 'podcast'
-useWorkMeta(talk.title, talk.description, talk.cover)
+useWorkMeta(talk.title, talk.description, talk.cover, talk.coverAlt)
 </script>
 
 <template>
