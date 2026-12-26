@@ -86,6 +86,7 @@ for (const [folder, items] of [['projects', projects], ['talks', talks]] as cons
 }
 
 if (site) {
+  for (const { title, themes: used } of site.series) for (const theme of used) if (!exists('themes', theme)) report('site.yml', `series: "${title}" uses the theme "${theme}", which doesn't exist. Choose from: ${[...themes.keys()].join(', ')}`)
   const promotable = [...projects].filter(([, p]) => p.promo && !p.draft).map(([slug]) => slug)
   if (!exists('projects', site.promote) || (projects.has(site.promote) && !promotable.includes(site.promote))) {
     report('site.yml', `promote: "${site.promote}" can't be promoted. Choose from: ${promotable.join(', ')}`)

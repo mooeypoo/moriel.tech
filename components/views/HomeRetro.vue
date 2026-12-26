@@ -1,8 +1,12 @@
 <script setup lang="ts">
 import type { Site } from '~/utils/site'
 
-defineProps<{ site: Site }>()
+const { site } = defineProps<{ site: Site }>()
 const { era } = useEra()
+const [talks, projects] = await Promise.all([useTalks(site), useProjects(site)])
+const themes = await useThemes(talks, projects, site)
+const { star, others } = pickTalks(talks, site)
+const made = pickProjects(projects, site).slice(0, site.home.projects.count)
 </script>
 
 <template>
@@ -24,5 +28,32 @@ const { era } = useEra()
       <p>{{ site.promoted.tagline }} {{ site.promoted.promo.pitch }}</p>
       <p class="r-act"><a class="k-btn" :href="site.promoted.url">{{ site.promoted.promo.button }}</a> <NuxtLink :to="site.promoted.path">Read the story</NuxtLink></p>
     </div>
+  </section>
+  <section class="r-themes">
+    <h2>What I work on</h2>
+    <dl><div v-for="t in themes" :key="t.title"><dt>{{ t.title }}</dt><dd>{{ t.blurb }}</dd></div></dl>
+  </section>
+  <section class="r-latest">
+    <h2>Watch and listen</h2>
+    <ul>
+      <li v-for="t in [star, ...others]" :key="t.path"><div><NuxtLink :to="t.path">{{ t.title }}</NuxtLink> ({{ mainDelivery(t.deliveries).event }}, {{ mainDelivery(t.deliveries).date.slice(0, 4) }})</div></li>
+    </ul>
+    <p><NuxtLink to="/talks">See all {{ talks.length }} talks and podcasts</NuxtLink></p>
+  </section>
+  <section v-if="site.series.length" class="r-series">
+    <h2>Series</h2>
+    <ul>
+      <li v-for="s in site.series" :key="s.title"><div><a :href="s.links[0]!.url">{{ s.title }}</a>: {{ s.blurb }}</div></li>
+    </ul>
+  </section>
+  <section class="r-projects">
+    <h2>Things I've made</h2>
+    <ul>
+      <li v-for="p in made" :key="p.path">
+        <img v-if="p.cover" :src="p.cover" :alt="p.coverAlt" loading="lazy">
+        <div><NuxtLink :to="p.detail ? p.path : p.url">{{ p.title }}</NuxtLink>: {{ p.tagline }}</div>
+      </li>
+    </ul>
+    <p><NuxtLink to="/projects">See all projects</NuxtLink></p>
   </section>
 </template>

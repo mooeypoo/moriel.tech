@@ -14,6 +14,7 @@ const { era, isToday, skin } = useEra()
     </main>
     <component :is="skin.bottom" v-if="!isToday && skin?.bottom" :site="site" />
     <SiteFooter :site="site" />
+    <PromoPopup :site="site" />
   </div>
   <EraDial />
 </template>

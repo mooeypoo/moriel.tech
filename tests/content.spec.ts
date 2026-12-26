@@ -44,6 +44,8 @@ const cases: [string, string, string | RegExp, string, string[]][] = [
   ['a featured project that doesn\'t exist', 'site.yml', 'rtl-wtf', 'rtl-wft', ['home.projects.featured: "rtl-wft" doesn\'t exist']],
   ['a promotion color that is too dark', 'projects/plotdevice.md', '#a9c4cd', '#33415c', ['promo.color', 'too dark']],
   ['a button too long for a phone', 'projects/plotdevice.md', 'button: Try Plot Device', 'button: Try Plot Device today', ['promo.button', '16 characters']],
+  ['a series with an unknown theme', 'site.yml', 'themes: [speed]', 'themes: [sped]', ['site.yml', '"sped"']],
+  ['an era that doesn\'t exist', 'projects/dddnd.md', 'era: "1997"', 'era: "1998"', ['projects/dddnd.md', 'popupEras', '1997']],
   ['broken YAML', 'site.yml', 'hero:', 'hero: [', ['site.yml', 'not valid YAML']],
 ]
 

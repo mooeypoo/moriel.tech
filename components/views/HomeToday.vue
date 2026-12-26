@@ -2,6 +2,9 @@
 import type { Site } from '~/utils/site'
 
 defineProps<{ site: Site }>()
+const { data: formats } = await useAsyncData('formats', async () => (await queryCollection('speaker').first())?.formats)
+/** "Keynotes and talks, panels, podcasts." Names like DDDnD keep their capitals. */
+const offer = computed(() => `${formats.value?.map((f, i) => i && !/^.[A-Z]/.test(f) ? f[0]!.toLowerCase() + f.slice(1) : f).join(', ')}.`)
 </script>
 
 <template>
@@ -21,7 +24,12 @@ defineProps<{ site: Site }>()
       <p>{{ site.seenAt.join(', ') }}</p>
     </div>
   </section>
+  <HomeThemes :site="site" />
   <PromoBand :project="site.promoted" />
+  <HomeTalks :site="site" />
+  <HomeSeries v-if="site.series.length" :site="site" />
+  <HomeProjects :site="site" />
+  <InviteBand title="Bring me to your event, team or podcast" :text="offer" />
 </template>
 
 <style scoped>

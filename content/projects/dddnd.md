@@ -29,11 +29,11 @@ promo:
     text: Your CTO looks concerned. Try my game, DDDnD.
     icon: /img/wizard-concerned.webp
   popupEras:
-    "1989": { title: BBS Quest, text: "MODEM READY. Try my game, DDDnD, to defend delivery." }
-    "1992": { title: SYSOP Notice, text: "Stakeholders are restless. My game, DDDnD, is open." }
-    "1997": { title: Under Construction, text: "While the web blinks, try my game DDDnD." }
-    "2000": { title: Quest Portal, text: "Patch, refactor, and survive stakeholder chaos in DDDnD." }
-    future: { title: Neural Alert, text: "Consciousness Chip requests my game: DDDnD." }
+    - { era: "1989", title: BBS Quest, text: "MODEM READY. Try my game, DDDnD, to defend delivery." }
+    - { era: "1992", title: SYSOP Notice, text: "Stakeholders are restless. My game, DDDnD, is open." }
+    - { era: "1997", title: Under Construction, text: "While the web blinks, try my game DDDnD." }
+    - { era: "2000", title: Quest Portal, text: "Patch, refactor, and survive stakeholder chaos in DDDnD." }
+    - { era: "future", title: Neural Alert, text: "Consciousness Chip requests my game: DDDnD." }
 ---
 
 ## What it is

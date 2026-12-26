@@ -236,3 +236,15 @@
 .e2012 main p a:not(.k-btn) {
   text-decoration: underline;
 }
+
+/* The promotion popup */
+.e2012 .popup {
+  background: linear-gradient(#fff, #ececec);
+  color: #333;
+  border: 1px solid #bbb;
+  border-radius: 6px;
+  box-shadow: 0 3px 12px #0006;
+}
+.e2012 .popup-title {
+  font-weight: 700;
+}

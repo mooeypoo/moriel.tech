@@ -53,3 +53,16 @@
   text-align: left;
   vertical-align: top;
 }
+
+/* The promotion popup */
+.e1992 .popup {
+  background: #fff;
+  color: #000;
+  border: 2px solid #000;
+}
+.e1992 .popup a {
+  color: #00c;
+}
+.e1992 .popup-title {
+  font-weight: 700;
+}

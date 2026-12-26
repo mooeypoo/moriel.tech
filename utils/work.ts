@@ -42,9 +42,9 @@ export function largeCards(count: number) {
   const choices = Array.from({ length: Math.floor(count / 2) + 1 }, (_, twos) => ({ twos, threes: (count - twos * 2) / 3 })).filter(c => Number.isInteger(c.threes))
   let { twos, threes } = choices.sort((a, b) => Math.abs(a.twos - a.threes) - Math.abs(b.twos - b.threes))[0] ?? { twos: 0, threes: 0 }
   const large: boolean[] = []
-  // Whichever kind has more rows left goes next. On a tie, the other kind from the last row.
+  // Start with a large row. Then whichever kind has more rows left goes next. On a tie, the other kind from the last row.
   while (twos + threes > 0) {
-    if (twos > threes || (twos === threes && !large.at(-1))) { large.push(true, true); twos-- }
+    if (twos && (!large.length || twos > threes || (twos === threes && !large.at(-1)))) { large.push(true, true); twos-- }
     else { large.push(false, false, false); threes-- }
   }
   return large

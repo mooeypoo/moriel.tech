@@ -14,7 +14,7 @@ defineProps<{ cover?: string, coverAlt?: string, coverTall?: boolean, tile: stri
 .pic { container-type: inline-size; display: block; width: 100%; aspect-ratio: var(--ratio, 16 / 9); overflow: hidden; border-radius: var(--radius, 20px); background: var(--card); }
 .pic img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
 .tall, .words { background: var(--tone); color: var(--on-fill); }
-.tall img { width: 44%; height: auto; margin: 7% auto 0; border-radius: 14px 14px 0 0; outline: 2px solid var(--on-fill); }
+.tall img { width: min(44%, 345px); height: auto; margin: 7% auto 0; border-radius: 14px 14px 0 0; outline: 2px solid var(--on-fill); }
 .words { display: flex; align-items: flex-end; }
 .words span { padding: 6cqi; font: 800 clamp(1.3rem, 8.2cqi, 4.4rem)/1 var(--font-display); font-stretch: 88%; letter-spacing: -.01em; }
 </style>

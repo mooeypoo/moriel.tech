@@ -73,7 +73,7 @@ promo:
     text: Got a story in you? Try my writing app, Plot Device.
     icon: plotdevice-mark.svg
   popupEras:                       # optional, a different joke per era
-    1997: { title: …, text: … }
+    - { era: "1997", title: …, text: … }
 ```
 
 ## What `promote` changes

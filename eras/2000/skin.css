@@ -265,3 +265,14 @@
 .e2000 li:has(> img) > div {
   display: block;
 }
+
+/* The promotion popup */
+.e2000 .popup {
+  background: #f7f3ff;
+  color: #222;
+  border: 2px solid #57153d;
+  box-shadow: 4px 4px 0 #8b7bb0;
+}
+.e2000 .popup-title {
+  font-weight: 700;
+}

@@ -114,3 +114,13 @@
   border: 1px solid #0ff;
   padding: 0.2rem 1ch;
 }
+
+/* The promotion popup */
+.e1989 .popup {
+  background: #000;
+  color: #0f0;
+  border: 3px double #0f0;
+}
+.e1989 .popup-title {
+  font-weight: 700;
+}

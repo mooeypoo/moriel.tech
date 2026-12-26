@@ -37,11 +37,12 @@ for (const path of PAGES) {
   })
 }
 
+const isDraft = (folder: string, f: string) => /^draft: true/m.test(readFileSync(`content/${folder}/${f}`, 'utf8'))
 const files = (folder: string) => readdirSync(`content/${folder}`).filter(f => !f.startsWith('_'))
 
 test('/projects links to every project in every era', async ({ page }) => {
   await open(page, '/projects')
-  const names = files('projects').map(f => /^title: "?(.*?)"?$/m.exec(readFileSync(`content/projects/${f}`, 'utf8'))![1]!)
+  const names = files('projects').filter(f => !isDraft('projects', f)).map(f => /^title: "?(.*?)"?$/m.exec(readFileSync(`content/projects/${f}`, 'utf8'))![1]!)
   await slider(page).focus()
   await page.keyboard.press('Home')
   for (const era of ERAS) {
@@ -96,6 +97,62 @@ test('project cards fill every row, whatever the filter', async ({ page }) => {
     })
     expect(gaps.every(g => Math.abs(g) <= 1), `${filter}: ${gaps}`).toBe(true)
   }
+})
+
+test('drafts are nowhere on the site', async ({ request }) => {
+  expect((await request.get('/projects/rtl-works')).status()).toBe(404)
+  for (const path of ['/', '/projects', '/projects/rtl-wtf']) expect(await (await request.get(path)).text(), path).not.toContain('/projects/rtl-works')
+})
+
+test('the posters move with the buttons and stop at both ends', async ({ page }) => {
+  await open(page, '/')
+  const next = page.getByRole('button', { name: 'Next project' })
+  const place = page.locator('.steps p')
+  const total = await page.locator('.posters li').count()
+  await expect(page.getByRole('button', { name: 'Previous project' })).toHaveAttribute('aria-disabled', 'true')
+  for (let i = 2; i <= total; i++) {
+    await next.click()
+    await expect(place).toHaveText(`${i} of ${total}`)
+  }
+  await expect(next).toHaveAttribute('aria-disabled', 'true')
+  await expect.poll(async () => {
+    const box = (await page.locator('.posters li').last().boundingBox())!
+    return box.x >= 0 && box.x + box.width <= page.viewportSize()!.width
+  }).toBe(true)
+})
+
+test('the popup comes once per visit, in the words of the era, and closes', async ({ page }) => {
+  await page.clock.install()
+  await open(page, '/talks/wait-tahw', '1989')
+  const popup = page.locator('.popup')
+  await page.clock.runFor(5000)
+  await expect(popup).toHaveCount(0)
+  await page.clock.runFor(8000)
+  await expect(popup).toContainText('BBS Quest')
+  await slider(page).focus()
+  await page.keyboard.press('End')
+  await expect(popup).toContainText('Neural Alert')
+  await page.keyboard.press('Escape')
+  await expect(popup).toHaveCount(0)
+  await page.goto('/talks/wait-tahw')
+  await page.clock.runFor(30000)
+  await expect(popup).toHaveCount(0)
+})
+
+test('the popup never covers a button, the promotion or the contact form', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.clock.install()
+  await open(page, '/contact')
+  await page.clock.runFor(30000)
+  await expect(page.locator('.popup')).toHaveCount(0)
+  await open(page, '/') // the "Invite me to speak" button is where the popup would be
+  await page.clock.runFor(30000)
+  await expect(page.locator('.popup')).toHaveCount(0)
+  await page.locator('.themes h3').nth(1).scrollIntoViewIfNeeded()
+  await page.clock.runFor(2000)
+  await expect(page.locator('.popup')).toContainText('Stakeholder Ping')
+  const { violations } = await new AxeBuilder({ page }).include('.popup').analyze()
+  expect(violations.map(v => v.id)).toEqual([])
 })
 
 test('a video loads from YouTube only when asked, and it is the one in the picture', async ({ page }) => {
@@ -166,7 +223,7 @@ for (const width of [1440, 390, 320]) {
 for (const folder of ['talks', 'projects']) {
   test(`every page in ${folder} fits a 320px phone`, async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 800 })
-    const own = files(folder).filter(f => !/^detail: false/m.test(readFileSync(`content/${folder}/${f}`, 'utf8')))
+    const own = files(folder).filter(f => !isDraft(folder, f) && !/^detail: false/m.test(readFileSync(`content/${folder}/${f}`, 'utf8')))
     for (const f of own) {
       await page.goto(`/${folder}/${f.slice(0, -3)}`)
       await page.evaluate(() => document.fonts.ready)

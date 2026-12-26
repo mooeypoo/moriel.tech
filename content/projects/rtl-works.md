@@ -3,6 +3,7 @@ title: rtl.works
 tagline: Test your website's right-to-left language support.
 group: tools
 status: live
+draft: true # hidden until it works again, see docs/todo.md
 url: http://rtl.works
 added: "2016-08-07"
 themes: [localization]
