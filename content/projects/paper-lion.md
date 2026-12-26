@@ -7,6 +7,8 @@ url: https://github.com/mooeypoo/paperl10n
 added: "2026-10-28"
 themes: [localization]
 license: GPL-3.0
+cover: /img/projects/paper-lion.webp
+coverAlt: Paper Lion showing English messages beside their Hebrew translations
 ---
 
 ## What it is

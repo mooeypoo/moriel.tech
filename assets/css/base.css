@@ -23,7 +23,7 @@
   --promo: #ffc83d; /* replaced by the promoted project's own color */
   --font-display: anybody, system-ui, sans-serif;
   --font-text: "Familjen Grotesk", system-ui, sans-serif;
-  --pad: clamp(20px, 4.4vw, 72px);
+  --pad: max(clamp(20px, 4.4vw, 72px), (100vw - 1640px) / 2); /* very wide screens: center everything */
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -55,10 +55,9 @@ html[data-booting] body { visibility: hidden; }
 .today .actions { display: flex; flex-wrap: wrap; gap: 14px; margin: 1.8rem 0 0; }
 
 /* A plain page: one heading, one column. */
-.today .page { width: 100%; max-width: 72rem; padding: clamp(56px, 8vw, 120px) var(--pad); }
-.today .page > h1 { font-size: clamp(3rem, 9vw, 7rem); margin-bottom: .4em; }
+.today .page { width: min(100%, 46rem + 40px); margin-inline: auto; padding: clamp(56px, 8vw, 120px) 20px; }
+.today .page > h1 { font-size: clamp(3rem, 9vw, 6.4rem); margin-bottom: .4em; }
 .today .page h2 { font-size: clamp(1.6rem, 3vw, 2.4rem); margin: 1.6em 0 .5em; }
-.today .page > :where(p, ul, form, div) { max-width: 40em; }
 .today .page h3 { font-size: 1.35rem; margin: 1.4em 0 .4em; }
 .today label { display: block; margin: 1.4rem 0 .4rem; font-weight: 700; }
 .today form :where(input, textarea) { width: 100%; padding: .8rem 1rem; background: var(--card-2); color: var(--ink); border: 2px solid var(--line-strong); border-radius: 12px; font: inherit; }
@@ -72,3 +71,14 @@ html[data-booting] body { visibility: hidden; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* The text and the side column on a talk's or project's own page. */
+.today .prose { max-width: 40em; font-size: 1.2rem; }
+.today .prose h2 { margin: 1.6em 0 .5em; font-size: clamp(1.6rem, 2.5vw, 2.4rem); }
+.today .prose > :first-child, .today .prose > div > :first-child { margin-top: 0; }
+.today .show .words { aspect-ratio: 5 / 2; }
+.today .show .prose { margin-top: 2.4rem; }
+.today aside h2 { margin: 0 0 .8rem; font-size: 1.5rem; }
+.today aside ul { display: grid; gap: .8rem; margin: 0 0 2.2rem; padding: 0; list-style: none; }
+.today aside strong { font-size: 1.2rem; }
+.today aside a { margin-right: .7rem; }

@@ -30,6 +30,8 @@ const shared = {
   themes: slugs,
   cover: image.optional(),
   coverAlt: z.string().optional(),
+  /** true for a phone screenshot: it stands on a colored tile instead of being cropped wide. */
+  coverTall: z.boolean().default(false),
   related,
   /** true hides it from the site. */
   draft: z.boolean().default(false),
@@ -63,6 +65,8 @@ export const talkSchema = z.object({
     event: z.string(),
     date,
     format: z.enum(['keynote', 'talk', 'workshop', 'lightning', 'livestream', 'podcast', 'panel', 'comedy']),
+    /** true for the time to show first: its video plays on the talk's page. Otherwise it's the newest with a video. */
+    main: z.boolean().optional(),
     /** What it was called there, when that differs from the title. */
     titleThere: z.string().optional(),
     city: z.string().optional(),

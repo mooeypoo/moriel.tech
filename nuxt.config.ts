@@ -11,6 +11,9 @@ export default defineNuxtConfig({
   css: ['~/assets/css/base.css'],
   components: [{ path: '~/components', pathPrefix: false }],
 
+  // Shows "draft" labels while you work and on previews, never on the live site.
+  runtimeConfig: { public: { showDrafts: isPreview || process.env.NODE_ENV === 'development' } },
+
   app: {
     head: {
       htmlAttrs: { lang: 'en' },

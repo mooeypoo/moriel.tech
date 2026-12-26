@@ -1,14 +1,16 @@
 <script setup lang="ts">
 import type { Site } from '~/utils/site'
 
-const props = defineProps<{ project: Site['promoted'] }>()
+/** The promoted project. `compact` is the card on /projects. */
+const props = defineProps<{ project: Site['promoted'], compact?: boolean }>()
 const isScreenshot = computed(() => props.project.promo.art.length === 1)
 </script>
 
 <template>
-  <section class="promo" aria-labelledby="promo-title">
-    <FitTitle id="promo-title" :text="project.title" />
+  <section class="promo" :class="{ compact }" aria-labelledby="promo-title">
+    <FitTitle v-if="!compact" id="promo-title" :text="project.title" />
     <div class="words">
+      <h2 v-if="compact" id="promo-title">{{ project.title }}</h2>
       <p class="tagline">{{ project.tagline }}</p>
       <p>{{ project.promo.pitch }}</p>
       <p class="actions">
@@ -28,6 +30,9 @@ const isScreenshot = computed(() => props.project.promo.art.length === 1)
 .words p { max-width: 36em; margin: 0; }
 .words .tagline { margin-bottom: .8rem; font-size: clamp(1.3rem, 2.1vw, 1.9rem); font-weight: 700; line-height: 1.3; }
 .words .actions { margin-top: 1.8rem; }
+.compact { padding: clamp(28px, 4vw, 64px) clamp(22px, 4vw, 64px) 0; border-radius: 28px; }
+.compact .words { padding: 0 0 clamp(28px, 4vw, 64px); }
+.compact h2 { margin-bottom: .18em; font-size: clamp(3.2rem, 7.4vw, 7.6rem); font-stretch: 100%; font-weight: 900; line-height: .88; }
 .party { display: flex; align-items: flex-end; justify-content: flex-end; gap: 12px; min-width: 0; }
 
 /* One height for all. If they do not fit, they shrink together. */

@@ -10,6 +10,7 @@ added: "DATE"
 # themes: [architecture] # architecture, ai, localization or speed
 # cover: /img/projects/name.webp # put the picture in public/img/projects/
 # coverAlt: What the picture shows
+# coverTall: true # only for a phone screenshot
 # license: GPL-3.0
 # links:
 #   - { label: Source code, url: https://github.com/mooeypoo/name, kind: source }

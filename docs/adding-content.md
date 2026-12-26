@@ -25,7 +25,7 @@ deliveries:
 ---
 ```
 
-**You gave the same talk again?** Don't make a new file. Add another entry under `deliveries:` in the talk's file. If it had another name there, add `titleThere:`.
+**You gave the same talk again?** Don't make a new file. Add another entry under `deliveries:` in the talk's file. If it had another name there, add `titleThere:`. To choose which time the page shows first, add `main: true` to it.
 
 **Links go inside the delivery they belong to:** `video`, `audio`, `slides`, `transcript` and `eventUrl`. With a YouTube `video`, people can watch on the talk's page.
 
@@ -36,6 +36,8 @@ deliveries:
 3. Write a paragraph under "What it is".
 
 If the project only needs a link and no page of its own, add `detail: false`.
+
+The `/projects` page arranges its cards so every row is full. You never have to adjust it.
 
 ## Add a picture
 
@@ -49,6 +51,7 @@ If the project only needs a link and no page of its own, add `detail: false`.
 
 - JPG, PNG and WebP all work. About 1200 pixels wide is plenty, and the file must be under 500 KB.
 - For a YouTube video, the picture is at `https://i.ytimg.com/vi/VIDEO_ID/maxresdefault.jpg`. `VIDEO_ID` is the part after `v=` in its address.
+- For a phone screenshot, add `coverTall: true`. It then stands on a colored tile instead of being cropped.
 - Without a picture, the site makes a colored tile with words. Nothing looks broken.
 
 ## Choose what stands out
@@ -56,7 +59,8 @@ If the project only needs a link and no page of its own, add `detail: false`.
 In [`content/site.yml`](../content/site.yml):
 
 - `promote:` is the one project promoted everywhere.
-- `home.projects.featured` and `home.talks.featured` are lists of file names. The order you write is the order you see.
+- `home.projects.featured` and `home.talks.featured` are lists of file names. The order you write is the order you see, and the rest follow, newest first.
+- On `/talks`, the first featured talk with a YouTube video is the big one at the top.
 
 ## Change the popup text
 
@@ -91,3 +95,7 @@ Collect these for each one, and leave out what you can't find:
 - One sentence about what it covered
 
 To add an unfinished one, set `draft: true`. It stays hidden until you remove that line.
+
+## "Draft text" notes on previews
+
+Until you've edited a write-up, previews show a note above it. Add `reviewed: true` to the file when you're happy with the text. Visitors to the live site never see these notes.

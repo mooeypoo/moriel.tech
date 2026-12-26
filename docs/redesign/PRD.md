@@ -189,7 +189,7 @@ Each page lists its **content and order** (required) and acceptance criteria.
 *Acceptance:* every section renders from content or config with no hard-coded items. Removing all `featured` flags degrades gracefully, for example to latest.
 
 ### 7.2 Projects index (`/projects`)
-- The promoted project at the top. Groups in order: Games · Experiments · Human-centered tools · Products · Playground · Archive (collapsed by default).
+- The promoted project at the top. Then one wall of cards: the `featured` list first, the rest newest first. Every row is full, whatever the number of cards. Archived projects are a short list at the end. The retro eras list projects by group.
 - Filter chips by group, with the URL hash reflecting the filter.
 - Each item shows its cover, title, status badge and tagline, with "Read more →" to its detail page (or straight out if `detail: false`).
 
@@ -204,7 +204,7 @@ Each page lists its **content and order** (required) and acceptance criteria.
 - *Acceptance:* a project with only the minimum fields renders a complete page.
 
 ### 7.4 Talks index (`/talks`)
-- Featured talks as cards, then the full archive **table, one row per delivery**: year · title · event · format · "Read more". Filter chips: All / Talks / Podcasts / Livestreams / Keynotes.
+- The first featured talk with a video, large and playable. Then the other featured talks as cards, then the full archive **table, one row per delivery**: year · title · event and format · best link. Filter chips for the kinds that exist. Ends with an invitation to book.
 
 ### 7.5 Talk detail (`/talks/[slug]`)
 - Write-up, a "Given at" table (date, event, city, links), a side panel (watch or listen, slides, related), and a "Want this talk? Invite me" CTA.

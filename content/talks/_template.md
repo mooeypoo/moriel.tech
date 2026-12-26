@@ -11,6 +11,7 @@ deliveries: # one for each time you gave it
     # video: https://www.youtube.com/watch?v=
     # slides: https://example.com
     # titleThere: What it was called there, if different
+    # main: true # show this time first, when you gave the talk more than once
 
 # themes: [architecture] # architecture, ai, localization or speed
 # cover: /img/talks/name.webp # put the picture in public/img/talks/

@@ -1,4 +1,4 @@
-import { readdirSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
 
@@ -37,27 +37,81 @@ for (const path of PAGES) {
   })
 }
 
-const LISTS = [
-  ['/projects', 'main li a', readdirSync('content/projects').filter(f => !f.startsWith('_')).length],
-  ['/talks', 'main tbody a', 12],
-] as const
-for (const [path, links, total] of LISTS) {
-  test(`${path} lists everything in every era`, async ({ page }) => {
-    await open(page, path)
-    await slider(page).focus()
-    await page.keyboard.press('Home')
-    for (const era of ERAS) {
-      await expect(page.locator(`[data-era="${era}"]`)).toBeVisible()
-      await expect(page.locator(links)).toHaveCount(total)
-      await page.keyboard.press('ArrowRight')
-    }
-  })
-}
+const files = (folder: string) => readdirSync(`content/${folder}`).filter(f => !f.startsWith('_'))
+
+test('/projects links to every project in every era', async ({ page }) => {
+  await open(page, '/projects')
+  const names = files('projects').map(f => /^title: "?(.*?)"?$/m.exec(readFileSync(`content/projects/${f}`, 'utf8'))![1]!)
+  await slider(page).focus()
+  await page.keyboard.press('Home')
+  for (const era of ERAS) {
+    await expect(page.locator(`[data-era="${era}"]`)).toBeVisible()
+    for (const name of names) await expect(page.locator('main').getByText(name, { exact: true }).first(), `${name} in ${era}`).toBeVisible()
+    await page.keyboard.press('ArrowRight')
+  }
+})
+
+test('/talks lists every time a talk was given, in every era', async ({ page }) => {
+  await open(page, '/talks')
+  const total = files('talks').reduce((sum, f) => sum + readFileSync(`content/talks/${f}`, 'utf8').match(/^ {2}- event:/gm)!.length, 0)
+  await slider(page).focus()
+  await page.keyboard.press('Home')
+  for (const era of ERAS) {
+    await expect(page.locator(`[data-era="${era}"]`)).toBeVisible()
+    await expect(page.locator('main tbody tr')).toHaveCount(total)
+    await page.keyboard.press('ArrowRight')
+  }
+})
+
+test('filters narrow the list, and the address remembers them', async ({ page }) => {
+  await open(page, '/talks')
+  await page.getByRole('button', { name: 'Podcasts' }).click()
+  await expect(page.locator('main tbody tr')).toHaveCount(2)
+  await expect(page).toHaveURL(/#podcasts$/)
+  await page.reload()
+  await expect(page.locator('main tbody tr')).toHaveCount(2)
+  await expect(page.getByRole('button', { name: 'Podcasts' })).toHaveAttribute('aria-pressed', 'true')
+
+  await open(page, '/projects')
+  await page.getByRole('button', { name: 'Games' }).click()
+  await expect(page.getByRole('heading', { name: 'DDDnD' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'WikiRealms' })).toHaveCount(0)
+  await page.getByRole('button', { name: 'All', exact: true }).click()
+  await expect(page.getByRole('heading', { name: 'WikiRealms' })).toBeVisible()
+  await expect(page).not.toHaveURL(/#/)
+})
+
+test('project cards fill every row, whatever the filter', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await open(page, '/projects')
+  for (const filter of ['All', 'Experiments', 'Human-centered tools', 'Products', 'Playground']) {
+    await page.getByRole('button', { name: filter, exact: true }).click()
+    const gaps = await page.locator('.wall').evaluate((wall) => {
+      const right = new Map<number, number>()
+      for (const li of wall.children) {
+        const box = li.getBoundingClientRect()
+        right.set(Math.round(box.top), Math.max(right.get(Math.round(box.top)) ?? 0, box.right))
+      }
+      return [...right.values()].map(r => Math.round(wall.getBoundingClientRect().right - r))
+    })
+    expect(gaps.every(g => Math.abs(g) <= 1), `${filter}: ${gaps}`).toBe(true)
+  }
+})
+
+test('a video loads from YouTube only when asked, and it is the one in the picture', async ({ page }) => {
+  const asked: string[] = []
+  await page.route(/youtube|ytimg/, (route) => { asked.push(route.request().url()); return route.fulfill({ contentType: 'text/html', body: 'video' }) })
+  await open(page, '/talks/wait-tahw')
+  expect(asked).toEqual([])
+  await page.getByRole('link', { name: /Watch Strange Loop, 2017$/ }).click()
+  await expect(page.locator('iframe')).toBeFocused()
+  expect(asked[0]).toContain('youtube-nocookie.com/embed/xpumLsaAWGw')
+})
 
 test('a shared link opens in its era, with one era on the page', async ({ page }) => {
   await open(page, '/projects/dddnd', '1997')
   await expect(page.locator('.r-title')).toBeVisible()
-  await expect(page.locator('header.site, .page')).toHaveCount(0)
+  await expect(page.locator('header.site, .band')).toHaveCount(0)
   await expect(page).toHaveURL(/era=1997/)
 })
 
@@ -98,7 +152,7 @@ for (const width of [1440, 390, 320]) {
     test(`${era} at ${width}px: accessible, and no sideways scrolling`, async ({ browser }) => {
       const context = await browser.newContext({ viewport: { width, height: 844 }, reducedMotion: 'reduce' })
       const page = await context.newPage()
-      for (const path of ['/', '/contact', '/projects/plotdevice', '/projects', '/talks', '/talks/wait-tahw', '/about']) {
+      for (const path of ['/', '/contact', '/projects/plotdevice', '/projects', '/talks', '/talks/wait-tahw', '/projects/rtl-wtf', '/projects/techbro-skills', '/talks/when-knowledge-is-free', '/about']) {
         await open(page, path, era)
         expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `${path} overflows`).toBeLessThanOrEqual(0)
         const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze()
@@ -107,6 +161,18 @@ for (const width of [1440, 390, 320]) {
       await context.close()
     })
   }
+}
+
+for (const folder of ['talks', 'projects']) {
+  test(`every page in ${folder} fits a 320px phone`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 800 })
+    const own = files(folder).filter(f => !/^detail: false/m.test(readFileSync(`content/${folder}/${f}`, 'utf8')))
+    for (const f of own) {
+      await page.goto(`/${folder}/${f.slice(0, -3)}`)
+      await page.evaluate(() => document.fonts.ready)
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), f).toBeLessThanOrEqual(0)
+    }
+  })
 }
 
 test('the credits link lands on the credits', async ({ page }) => {

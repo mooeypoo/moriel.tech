@@ -15,6 +15,7 @@ deliveries:
     date: "2017"
     format: talk
     titleThere: Wait, it does ??tahW
+    main: true
     eventUrl: https://www.thestrangeloop.com/2017/wait-it-does-tahw-how-supporting-right-to-left-can-expose-your-bad-ux-decisions.html
     video: https://www.youtube.com/watch?v=xpumLsaAWGw
   - event: linux.conf.au
