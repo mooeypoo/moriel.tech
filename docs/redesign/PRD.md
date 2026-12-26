@@ -184,7 +184,7 @@ Each page lists its **content and order** (required) and acceptance criteria.
 7. **Featured projects** (carousel or other rotating presentation): §6.5.
 8. **Latest** (arrives in M6): 3 videos plus 3 posts, interleaved by date, linking out.
 9. **Invite band:** formats list and a CTA to /speaking.
-10. **Promotion popup** ("Stakeholder Ping" for DDDnD): on every page except contact and speaking, once per visit (sessionStorage), dismissible, reachable by keyboard, respects reduced motion, and never covers primary CTAs on mobile.
+10. **Promotion popup** ("Stakeholder Ping" for DDDnD), only while `promotePopup` in `site.yml` is `true`: on every page except contact and speaking, once per visit (sessionStorage), dismissible, reachable by keyboard, respects reduced motion, and never covers primary CTAs on mobile.
 
 *Acceptance:* every section renders from content or config with no hard-coded items. Removing all `featured` flags degrades gracefully, for example to latest.
 

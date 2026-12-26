@@ -3,6 +3,10 @@
 # Try: plotdevice
 promote: dddnd
 
+# A small popup that invites people to the promoted project, once per visit, in every era.
+# true shows it, false doesn't. Good for a while around an event.
+promotePopup: false
+
 # What the homepage shows. Names are file names, in the order you want them.
 # The promoted project is left out of the list by itself, so it never appears twice.
 home:

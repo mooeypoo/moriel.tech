@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { Site } from '~/utils/site'
 
-/** A short invitation to the promoted project. Once per visit, and never on top of a button or the promotion itself. */
+/** A short invitation to the promoted project, when `promotePopup` in site.yml is true. Once per visit, and never on top of a button or the promotion itself. */
 const { site } = defineProps<{ site: Site }>()
 const { era } = useEra()
 const route = useRoute()
@@ -47,7 +47,7 @@ const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape' && shown.value) clo
 watch(() => route.path, () => { shown.value = false })
 onMounted(() => {
   addEventListener('keydown', onKey)
-  if (!seen()) timer = setTimeout(tryToShow, WAIT)
+  if (site.promotePopup && !seen()) timer = setTimeout(tryToShow, WAIT)
 })
 onBeforeUnmount(() => {
   clearTimeout(timer)

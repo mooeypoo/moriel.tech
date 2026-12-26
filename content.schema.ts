@@ -105,6 +105,8 @@ const menuLink = z.object({ label: z.string(), url: z.string() })
 
 export const siteSchema = z.object({
   promote: z.string(),
+  /** Shows the popup for the promoted project. */
+  promotePopup: z.boolean().default(false),
   home: z.object({
     projects: z.object({
       mode: z.enum(['chosen', 'latest', 'random']),

@@ -64,6 +64,10 @@ In [`content/site.yml`](../content/site.yml):
 - `home.projects.mode` can also be `latest` (newest first) or `random` (a new order on every visit).
 - On `/talks` and the homepage, the first featured talk with a YouTube video is the big one at the top.
 
+## Turn the popup on or off
+
+In [`content/site.yml`](../content/site.yml), set `promotePopup:` to `true` or `false`. The popup is for the promoted project, so check `promote:` too.
+
 ## Change the popup text
 
 It's `popup:` in the promoted project's own file:
@@ -76,7 +80,7 @@ popup:
 
 A project can have different words for each era, under `popupEras:`. DDDnD does.
 
-The popup comes once per visit, after about nine seconds. It waits while it would cover a button or the promotion itself, and it never appears on the contact or speaking pages.
+When it's on, the popup comes once per visit, after about nine seconds. It waits while it would cover a button or the promotion itself, and it never appears on the contact or speaking pages.
 
 ## Change the Speaking page
 
