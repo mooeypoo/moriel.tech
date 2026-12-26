@@ -243,7 +243,7 @@ Each page lists its **content and order** (required) and acceptance criteria.
 - In-person request with "travel covered = no": show the inline note "Remote works great too!".
 - The subject includes the type and event (`[Speaking] DDD Europe 2027`), via a hidden field set on submit.
 - /speaking presets "Speaking", /contact presets "Something else". The query param `?type=podcast` presets that type.
-- Accessible labels, error messages and focus management. Works with JS disabled (falls back to showing all fields).
+- Accessible labels, error messages and focus management. Works with JS disabled: CSS picks the fields, and browsers without `:has()` show all of them.
 
 ### 7.8 About, Now, Videos
 - **About:** story (draft from existing bios), photo, "Other hats" (fiction at fiction.moriel.tech, science writing at SmarterThanThat, comedy at technically.lol), and Credits & thanks (migrate `awesomePeople` and the credits content).

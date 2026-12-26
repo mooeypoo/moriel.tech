@@ -4,6 +4,7 @@ module.exports = {
   ],
   rules: {
     'declaration-block-single-line-max-declarations': null,
+    'selector-pseudo-class-no-unknown': [true, { ignorePseudoClasses: ['deep'] }],
     // The retro skins override their own general rules, grouped by part of the page.
     'no-descending-specificity': null,
     'no-duplicate-selectors': null,

@@ -23,7 +23,9 @@ Everything you'd normally change is in `content/`. You can edit it on GitHub, an
 | **Choose what's featured on the homepage** | Edit the `featured:` lists in `content/site.yml`, in the order you want |
 | **Change the popup text** | Edit `popup:` in the project's file, for example `content/projects/plotdevice.md` |
 | **Hide something** | Add `draft: true` to its file |
-| **Edit my bios and speaking topics** | Edit `content/speaker.yml` |
+| **Edit my bios, topics, photos or testimonials** | Edit `content/speaker.yml`. It fills the Speaking page and the form |
+| **Update the Now page** | Edit `content/pages/now.md`, and change the `updated:` date |
+| **Edit the About page** | Edit `content/pages/about.md` |
 | **Change the colors** | Edit the list at the top of `assets/css/base.css` |
 
 A project can be promoted once its file has a `promo:` block, with its own button, text, color and pictures. `content/projects/plotdevice.md` is a good one to copy. Use a light color, because dark text goes on top of it.

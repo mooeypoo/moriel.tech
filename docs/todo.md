@@ -16,4 +16,7 @@ Moriel's list. It isn't on the site, but the repo is public, so anyone who opens
 
 - [ ] **Look for more talks and podcasts** that aren't listed yet. [What to collect](adding-content.md#when-youre-hunting-for-old-talks)
 - [ ] **What you need from a venue** (microphone, HDMI, sound): `avNeeds` in [speaker.yml](../content/speaker.yml). Optional.
+- [ ] **My story on the About page:** how I got from physics to software and to Wikimedia. The spot is marked in [about.md](../content/pages/about.md).
+- [ ] **The Now page:** upcoming talks, and what I'm reading, watching or learning, in [now.md](../content/pages/now.md).
+- [ ] **Check the four topic descriptions** in [speaker.yml](../content/speaker.yml).
 - [ ] **Testimonials** from event organizers, in the same file. Optional.

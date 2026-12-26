@@ -3,7 +3,7 @@ import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
 
 const ERAS = ['1989', '1992', '1997', '2000', '2012', 'today', 'future']
-const PAGES = ['/', '/projects', '/projects/dddnd', '/talks', '/talks/wait-tahw', '/contact', '/about']
+const PAGES = ['/', '/projects', '/projects/dddnd', '/talks', '/talks/wait-tahw', '/contact', '/about', '/speaking', '/now']
 
 const onScreen = (page: Page) => page.locator('[data-era]').getAttribute('data-era')
 const slider = (page: Page) => page.getByRole('slider')
@@ -209,7 +209,7 @@ for (const width of [1440, 390, 320]) {
     test(`${era} at ${width}px: accessible, and no sideways scrolling`, async ({ browser }) => {
       const context = await browser.newContext({ viewport: { width, height: 844 }, reducedMotion: 'reduce' })
       const page = await context.newPage()
-      for (const path of ['/', '/contact', '/projects/plotdevice', '/projects', '/talks', '/talks/wait-tahw', '/projects/rtl-wtf', '/projects/techbro-skills', '/talks/when-knowledge-is-free', '/about']) {
+      for (const path of ['/', '/contact', '/projects/plotdevice', '/projects', '/talks', '/talks/wait-tahw', '/projects/rtl-wtf', '/projects/techbro-skills', '/talks/when-knowledge-is-free', '/about', '/speaking', '/now']) {
         await open(page, path, era)
         expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `${path} overflows`).toBeLessThanOrEqual(0)
         const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze()
@@ -238,7 +238,95 @@ test('the credits link lands on the credits', async ({ page }) => {
   await expect(page.locator('#credits-and-thanks')).toBeInViewport()
 })
 
-test('the contact form reaches Netlify complete, without scripts', async ({ request }) => {
-  const html = await (await request.get('/contact')).text()
-  for (const part of ['data-netlify="true"', 'name="form-name"', 'name="era"', 'name="bot-field"', 'name="fullname"', 'name="email"', 'name="message"']) expect(html).toContain(part)
+const FIELDS = ['form-name', 'era', 'subject', 'bot-field', 'type', 'event', 'event-url', 'dates', 'place', 'city', 'travel', 'audience', 'topic', 'show', 'show-url', 'show-audience', 'show-topic', 'recording-date', 'show-format', 'fullname', 'email', 'message']
+
+for (const path of ['/contact', '/speaking']) {
+  test(`the form on ${path} reaches Netlify complete, without scripts`, async ({ request }) => {
+    const html = await (await request.get(path)).text()
+    expect(html).toContain('data-netlify="true"')
+    for (const name of FIELDS) expect(html).toContain(`name="${name}"`)
+  })
+}
+
+/** Catches what the form sends, so nothing leaves the computer. */
+async function catchForm(page: Page) {
+  const sent: URLSearchParams[] = []
+  await page.route('**/thanks', (route) => {
+    if (route.request().method() !== 'POST') return route.continue()
+    sent.push(new URLSearchParams(route.request().postData()!))
+    return route.fulfill({ contentType: 'text/html', body: 'sent' })
+  })
+  return sent
+}
+
+test('the form asks what fits, and names the email after the event', async ({ page }) => {
+  const sent = await catchForm(page)
+  await open(page, '/speaking', '1997')
+  await expect(page.getByRole('radio', { name: 'Speaking at an event' })).toBeChecked()
+  await expect(page.getByLabel('Show name')).toBeHidden()
+  await page.getByLabel('Event name').fill('DDD Europe 2027')
+  await page.getByRole('radio', { name: 'In person' }).check()
+  await page.getByRole('radio', { name: 'No', exact: true }).check()
+  await expect(page.getByText('Remote works great too!')).toBeVisible()
+  await page.getByRole('radio', { name: 'Remote' }).check()
+  await expect(page.getByLabel('City')).toBeHidden()
+  await page.getByLabel('Topic').selectOption('The Physics of Software')
+  await page.getByLabel('Your name').fill('Test')
+  await page.getByLabel('Your email').fill('test@example.com')
+  await page.getByRole('button', { name: 'Send' }).click()
+  await expect.poll(() => sent.length).toBe(1)
+  expect(Object.fromEntries(sent[0]!)).toMatchObject({ 'form-name': 'Contact', 'era': '1997', 'type': 'speaking', 'subject': '[Speaking] DDD Europe 2027', 'topic': 'The Physics of Software', 'place': 'Remote' })
+  expect(sent[0]!.has('show')).toBe(false)
+})
+
+test('the form says what is missing, and goes there', async ({ page }) => {
+  const sent = await catchForm(page)
+  await open(page, '/contact')
+  await expect(page.getByLabel('Event name')).toBeHidden()
+  await page.getByLabel('Your name').fill('Test')
+  await page.getByLabel('Your email').fill('test')
+  await page.getByRole('button', { name: 'Send' }).click()
+  const email = page.getByLabel('Your email')
+  await expect(email).toBeFocused()
+  await expect(email).toHaveAccessibleDescription(/name@example\.com/)
+  await expect(page.getByLabel('Your message')).toHaveAccessibleDescription('Please write a message.')
+  const { violations } = await new AxeBuilder({ page }).include('form').analyze()
+  expect(violations.map(v => v.id)).toEqual([])
+  await email.fill('test@example.com')
+  await expect(page.getByText(/name@example\.com/)).toHaveCount(0)
+  await page.getByLabel('Your message').fill('Hello')
+  await page.getByRole('button', { name: 'Send' }).click()
+  await expect.poll(() => sent[0]?.get('subject')).toBe('[Contact] Test')
+})
+
+test('links can open the form on the right kind', async ({ page }) => {
+  await open(page, '/contact?type=podcast')
+  await expect(page.getByLabel('Show name')).toBeVisible()
+  await open(page, '/speaking', '2012')
+  await page.getByRole('link', { name: 'Tech standup' }).click()
+  const comedy = page.getByRole('radio', { name: 'Comedy set' })
+  await expect(comedy).toBeChecked()
+  await expect(comedy).toBeFocused()
+  await expect(comedy).toBeInViewport()
+  await expect(page).toHaveURL(/era=2012/)
+})
+
+test('without scripts, the form still changes with the first answer', async ({ browser }) => {
+  const page = await (await browser.newContext({ javaScriptEnabled: false })).newPage()
+  await page.goto('/speaking')
+  await page.getByRole('radio', { name: 'Podcast or interview' }).check()
+  await expect(page.getByLabel('Show name')).toBeVisible()
+  await expect(page.getByLabel('Event name')).toBeHidden()
+})
+
+test('the speaker kit copies a bio, and the photos exist', async ({ page, context, request }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+  await open(page, '/speaking')
+  await page.getByRole('button', { name: 'Copy Long bio' }).click()
+  await expect(page.getByText('Copied', { exact: true })).toBeVisible()
+  const copied = await page.evaluate(() => navigator.clipboard.readText())
+  expect(copied).toMatch(/^Moriel Schottlender is[\s\S]*\n\n[\s\S]*comedy\.$/)
+  const photos = await page.locator('a[download]').evaluateAll(links => links.map(a => (a as HTMLAnchorElement).href))
+  expect(photos).toHaveLength(2)
+  for (const photo of photos) expect((await request.get(photo)).headers()['content-type']).toBe('image/jpeg')
 })

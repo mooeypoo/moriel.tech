@@ -46,6 +46,9 @@ const cases: [string, string, string | RegExp, string, string[]][] = [
   ['a button too long for a phone', 'projects/plotdevice.md', 'button: Try Plot Device', 'button: Try Plot Device today', ['promo.button', '16 characters']],
   ['a series with an unknown theme', 'site.yml', 'themes: [speed]', 'themes: [sped]', ['site.yml', '"sped"']],
   ['an era that doesn\'t exist', 'projects/dddnd.md', 'era: "1997"', 'era: "1998"', ['projects/dddnd.md', 'popupEras', '1997']],
+  ['a topic that links nowhere', 'speaker.yml', '/talks/evolving-wikipedia', '/talks/evolving-wiki', ['speaker.yml', '/talks/evolving-wiki']],
+  ['a kind of booking we don\'t have', 'speaker.yml', 'type: comedy', 'type: circus', ['speaker.yml', 'formats.4.type']],
+  ['a Now page without a date', 'pages/now.md', /updated:.*\n/, '', ['pages/now.md', 'updated: is missing']],
   ['broken YAML', 'site.yml', 'hero:', 'hero: [', ['site.yml', 'not valid YAML']],
 ]
 

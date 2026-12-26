@@ -85,7 +85,17 @@ export const talkSchema = z.object({
 
 export const themeSchema = z.object({ title: z.string(), shortTitle: z.string(), blurb: z.string(), order: z.number() })
 
-export const pageSchema = z.object({ title: z.string(), description: z.string(), updated: date.optional() })
+export const pageSchema = z.object({
+  title: z.string(),
+  /** The big words on the page, when they differ from the title. */
+  heading: z.string().optional(),
+  description: z.string(),
+  photo: image.optional(),
+  photoAlt: z.string().optional(),
+  updated: date.optional(),
+  /** true once Moriel has edited the text. */
+  reviewed: z.boolean().default(false),
+})
 
 const menuLink = z.object({ label: z.string(), url: z.string() })
 
@@ -127,6 +137,10 @@ export const speakerSchema = z.object({
   headshots: z.array(z.object({ file: image, alt: z.string() })),
   testimonials: z.array(z.object({ quote: z.string(), name: z.string(), role: z.string().optional() })),
   availability: z.string(),
-  topics: z.array(z.object({ title: z.string(), blurb: z.string().optional(), audience: z.string().optional() })),
-  formats: z.array(z.string()),
+  topics: z.array(z.object({ title: z.string(), blurb: z.string().optional(), audience: z.string().optional(), link: menuLink.optional() })),
+  formats: z.array(z.object({
+    title: z.string(),
+    /** What the form chooses when somebody clicks it. */
+    type: z.enum(['speaking', 'workshop', 'comedy', 'podcast', 'other']),
+  })),
 })

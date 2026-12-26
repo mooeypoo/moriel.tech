@@ -1,4 +1,4 @@
-# Everything an event organizer needs. Shown on /speaking from milestone M4.
+# Everything an event organizer needs. Shown on /speaking.
 name: Moriel Schottlender
 title: Principal Software Engineer
 employer: Wikimedia Foundation
@@ -49,9 +49,24 @@ availability: >-
   I'm based in New York and speak remotely anywhere. For in-person events I ask that travel be
   covered, and for events outside the NYC area, travel and accommodation. Running a community event
   on a shoestring? Tell me about it. Talks are given in a personal capacity unless noted.
-topics:
+# "link" is optional: something people can watch, read or try before they invite you.
+topics: # TODO(Moriel): the blurbs come from the early wireframe. Are they right for these talks?
   - title: Who Does the AI Fail?
+    blurb: What coding agents assume about your users, from a step-by-step experiment with two agents.
+    link: { label: See the experiment, url: /projects/what-ai-assumes }
   - title: Evolving Wikipedia with DDD
+    blurb: Modernizing a system that serves hundreds of languages without stopping the world.
+    link: { label: Watch the talk, url: /talks/evolving-wikipedia }
   - title: Engineering at Speed
+    blurb: Slicing big problems, shipping fast, and growing juniors when AI writes code.
+    link: { label: Read the series, url: https://blog.moriel.tech/engineering-at-speed/ }
   - title: The Physics of Software
-formats: [Keynotes and talks, DDDnD workshops, Panels and firesides, Podcasts, Tech standup]
+    blurb: "Conservation, entropy, hysteresis: laws your system can't escape, and how to design with them."
+    link: { label: Watch the series, url: https://www.youtube.com/playlist?list=PLPFBrKa08O-8 }
+# Clicking one opens the form with that "type" chosen: speaking, workshop, comedy, podcast or other.
+formats:
+  - { title: Keynotes and talks, type: speaking }
+  - { title: DDDnD workshops, type: workshop }
+  - { title: Panels and firesides, type: speaking }
+  - { title: Podcasts, type: podcast }
+  - { title: Tech standup, type: comedy }
