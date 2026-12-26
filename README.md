@@ -25,6 +25,7 @@ Everything you'd normally change is in `content/`. You can edit it on GitHub, an
 | **Hide something** | Add `draft: true` to its file |
 | **Edit my bios, topics, photos or testimonials** | Edit `content/speaker.yml`. It fills the Speaking page and the form |
 | **Update the Now page** | Edit `content/pages/now.md`, and change the `updated:` date |
+| **Show a new post or video** | Nothing. [It happens by itself](docs/automatic-updates.md) |
 | **Edit the About page** | Edit `content/pages/about.md` |
 | **Change the colors** | Edit the list at the top of `assets/css/base.css` |
 
@@ -52,6 +53,8 @@ npm test           # lint, types, and browser tests against the build
 | `content.schema.ts` | Every field a content file can have |
 | `pages/`, `components/` | Pages, and the pieces they use |
 | `eras/` | One folder per retro era: its frame and its styles |
+| `scripts/fetch-latest.ts` | Gets the newest posts and videos before each build |
+| `netlify/functions/` | The daily check for new posts and videos |
 | `composables/useEra.ts` | Which era is showing |
 | `tests/` | Every page in every era, accessibility, and the slider |
 

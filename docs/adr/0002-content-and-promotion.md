@@ -126,11 +126,12 @@ Each one has a test in `tests/eras.spec.ts`.
 
 ## Fresh blog posts and videos
 
-- The posts and videos are fetched when the site is built. If a feed is down, the build still passes and shows a link.
+- The posts and videos are fetched when the site is built. If a feed is down, the build still passes and still shows links to the blog and the channel.
 - **Blog:** a Netlify "deploy succeeded" notification on the blog calls this site's build hook. This is a setting in Netlify, so the blog repo doesn't change.
-- **YouTube, and backup:** one scheduled rebuild a day.
+- **YouTube, and backup:** a Netlify scheduled function checks both feeds once a day, and rebuilds the site only if there's something new. Rebuilding every day could cost 450 of Netlify's credits a month, and its free credit plan has 300. A scheduled GitHub workflow was rejected, because GitHub turns those off after 60 days without changes to the repo.
+- **If a feed is down,** the build reuses what the site showed last time, from its own `/latest.json`.
 
-The `plotdevice-releases` repo already rebuilds plotdevice.app this way, by sending a POST with a JSON body to a Netlify build hook. What's new here is that Netlify sends it, instead of a GitHub workflow. That still has to be tested. If it doesn't work, a small workflow like the one in `plotdevice-releases` does the same job, and the daily rebuild covers us until then.
+The `plotdevice-releases` repo already rebuilds plotdevice.app this way, by sending a POST with a JSON body to a Netlify build hook. What's new here is that Netlify sends it, instead of a GitHub workflow. That still has to be tested. If it doesn't work, a small workflow like the one in `plotdevice-releases` does the same job, and the daily check covers us until then.
 
 Reading the feed in the visitor's browser was rejected. The blog's feed doesn't allow other sites to read it, so that would need a change to the blog.
 

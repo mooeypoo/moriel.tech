@@ -109,7 +109,7 @@
 /* Pictures in lists stay small, except where a skin says otherwise. */
 .retro li img {
   width: 220px;
-  height: 116px;
+  height: 124px;
   object-fit: cover;
   object-position: top;
 }

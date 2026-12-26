@@ -1,9 +1,10 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
+import type { Latest } from '../scripts/feeds'
 
 const ERAS = ['1989', '1992', '1997', '2000', '2012', 'today', 'future']
-const PAGES = ['/', '/projects', '/projects/dddnd', '/talks', '/talks/wait-tahw', '/contact', '/about', '/speaking', '/now']
+const PAGES = ['/', '/projects', '/projects/dddnd', '/talks', '/talks/wait-tahw', '/contact', '/about', '/speaking', '/now', '/videos']
 
 const onScreen = (page: Page) => page.locator('[data-era]').getAttribute('data-era')
 const slider = (page: Page) => page.getByRole('slider')
@@ -165,6 +166,24 @@ test('a video loads from YouTube only when asked, and it is the one in the pictu
   expect(asked[0]).toContain('youtube-nocookie.com/embed/xpumLsaAWGw')
 })
 
+const latest = JSON.parse(readFileSync('content/latest.json', 'utf8')) as Latest
+
+for (const [path, items] of [['/videos', latest.videos], ['/', [...latest.videos.slice(0, 3), ...latest.posts.slice(0, 3)]]] as const) {
+  test(`${path} shows the newest items in every era, and loads nothing from YouTube`, async ({ page }) => {
+    const asked: string[] = []
+    page.on('request', (r) => { if (/youtube|ytimg|blog\.moriel/.test(r.url())) asked.push(r.url()) })
+    await open(page, path)
+    await slider(page).focus()
+    await page.keyboard.press('Home')
+    for (const era of ERAS) {
+      await expect(page.locator(`[data-era="${era}"]`)).toBeVisible()
+      for (const { url } of items) await expect(page.locator(`main a[href="${url}"]`).first(), `${url} in ${era}`).toBeVisible()
+      await page.keyboard.press('ArrowRight')
+    }
+    expect(asked).toEqual([])
+  })
+}
+
 test('a shared link opens in its era, with one era on the page', async ({ page }) => {
   await open(page, '/projects/dddnd', '1997')
   await expect(page.locator('.r-title')).toBeVisible()
@@ -210,6 +229,7 @@ const CHECKED = [
   ['/projects', '/talks', '/talks/wait-tahw'],
   ['/projects/rtl-wtf', '/projects/techbro-skills', '/talks/when-knowledge-is-free'],
   ['/about', '/speaking', '/now'],
+  ['/videos'],
 ]
 for (const width of [1440, 390, 320]) {
   for (const era of ERAS) for (const paths of CHECKED) {
@@ -379,7 +399,7 @@ test('the Flash intro can be skipped', async ({ page }) => {
   await expect(page.locator('main')).toBeFocused()
 })
 
-for (const path of ['/', '/projects', '/projects/dddnd', '/talks', '/speaking']) {
+for (const path of ['/', '/projects', '/projects/dddnd', '/talks', '/speaking', '/videos']) {
   test(`changing era on ${path} is instant: no blank page, no content database`, async ({ page }) => {
     const heavy: string[] = []
     page.on('request', (r) => { if (/sql_dump|sqlite|\.wasm/.test(r.url())) heavy.push(r.url()) })

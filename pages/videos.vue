@@ -1,5 +1,8 @@
+<script setup lang="ts">
+const { isToday } = useEra()
+useWorkMeta('Videos', 'Videos by Moriel Schottlender about software, the physics behind it, and the people in it.')
+</script>
+
 <template>
-  <PlainPage title="Videos">
-    <p>This page isn't built yet. It arrives in milestone M6.</p>
-  </PlainPage>
+  <div><VideosToday v-if="isToday" /><VideosRetro v-else /></div>
 </template>

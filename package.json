@@ -4,8 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "npm run validate && nuxt dev",
-    "build": "npm run validate && nuxt build",
+    "dev": "npm run validate && npm run latest && nuxt dev",
+    "build": "npm run validate && npm run latest && nuxt build",
     "lint:js": "eslint . --ext \".js,.vue,.ts,.tsx\" --ignore-path .gitignore",
     "lint:style": "stylelint \"**/*.{vue,css}\" --ignore-path .gitignore",
     "lint": "npm run lint:js && npm run lint:style",
@@ -14,6 +14,7 @@
     "typecheck": "nuxt typecheck",
     "test:e2e": "playwright test",
     "validate": "node scripts/validate-content.ts",
+    "latest": "node scripts/fetch-latest.ts",
     "new": "node scripts/new.ts"
   },
   "dependencies": {

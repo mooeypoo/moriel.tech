@@ -95,3 +95,8 @@ playwright-report/
 
 # Vim swap files
 *.swp
+
+# The newest posts and videos, fetched before every build
+/content/latest.json
+/public/latest.json
+/public/img/latest/
