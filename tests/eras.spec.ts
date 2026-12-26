@@ -490,6 +490,7 @@ test('the assistant has something to say about content that is new', async ({ pa
 })
 
 test('the form of the future sends only your own words', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' }) // or the contrast is measured while the box fades in
   const sent = await catchForm(page)
   await open(page, '/contact', 'future')
   await page.getByLabel('Your name').fill('Test')
