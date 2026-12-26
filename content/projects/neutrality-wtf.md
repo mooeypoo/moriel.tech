@@ -6,6 +6,7 @@ status: live
 url: https://neutrality.wtf
 added: "2017-08-26"
 cover: /img/projects/neutralitywtf.webp
+coverTall: true
 coverAlt: "Neutrality:WTF home page on pink and blue stripes"
 ---
 

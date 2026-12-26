@@ -1,16 +1,17 @@
 <script setup lang="ts">
-const GROUPS = { games: 'Games', experiments: 'Experiments', tools: 'Human-centered tools', products: 'Products', playground: 'Playground', archive: 'Archive' }
-
-const { data: projects } = await useAsyncData('projects', () => queryCollection('projects')
-  .select('path', 'title', 'tagline', 'group', 'status', 'url', 'detail', 'added').where('draft', '=', false).order('added', 'DESC').all())
-const groups = computed(() => Object.entries(GROUPS).map(([key, label]) => ({ label, items: projects.value?.filter(p => p.group === key) ?? [] })).filter(g => g.items.length))
+/** Projects by group, for the retro eras. */
+const projects = await useProjects(await useSite())
+const groups = Object.entries(GROUPS).map(([key, { label }]) => ({ label, items: projects.filter(p => p.group === key) })).filter(g => g.items.length)
 </script>
 
 <template>
-  <template v-for="g in groups" :key="g.label">
+  <section v-for="g in groups" :key="g.label" class="r-projects">
     <h2>{{ g.label }}</h2>
     <ul>
-      <li v-for="p in g.items" :key="p.path"><div><NuxtLink :to="p.detail ? p.path : p.url">{{ p.title }}</NuxtLink> ({{ p.status }}): {{ p.tagline }}</div></li>
+      <li v-for="p in g.items" :key="p.path">
+        <img v-if="p.cover" :src="p.cover" :alt="p.coverAlt" loading="lazy">
+        <div><NuxtLink :to="p.detail ? p.path : p.url">{{ p.title }}</NuxtLink><template v-if="STATUS[p.status]"> ({{ STATUS[p.status] }})</template>: {{ p.tagline }}</div>
+      </li>
     </ul>
-  </template>
+  </section>
 </template>

@@ -7,6 +7,7 @@ url: http://rtl.works
 added: "2016-08-07"
 themes: [localization]
 cover: /img/projects/rtlworks.webp
+coverTall: true
 coverAlt: "rtl.works home page asking \"Does my site work with Right-to-Left?\""
 links:
   - { label: Source code, url: https://github.com/mooeypoo/rtl.works, kind: source }

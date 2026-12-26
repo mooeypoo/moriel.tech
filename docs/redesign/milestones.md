@@ -5,9 +5,9 @@ The new site is built on the `redesign` branch, one pull request per milestone. 
 | | What it adds | Status |
 |---|---|---|
 | **M0** | Design, colors, header, era slider, footer, homepage opening, promotion setting, browser tests | Done |
-| **M1** | All content as files: talks, projects, themes, speaker details. The content validator and templates | In review |
-| **M2** | Projects and talks: lists, filters, and a page for each | Next |
-| **M3** | The rest of the homepage, featured projects, and the promotion popup | |
+| **M1** | All content as files: talks, projects, themes, speaker details. The content validator and templates | Done |
+| **M2** | Projects and talks: lists, filters, and a page for each | In review |
+| **M3** | The rest of the homepage, featured projects, and the promotion popup | Next |
 | **M4** | Speaking, About and Now pages, speaker kit, and the full booking form | |
 | **M5** | Each retro era in full detail, and an accessibility pass | |
 | **M6** | Automatic posts and videos, the Videos page, and rebuilds when the blog publishes | |

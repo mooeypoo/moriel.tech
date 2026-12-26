@@ -7,6 +7,7 @@ url: https://rtl.wtf
 added: "2015-10-29"
 themes: [localization]
 cover: /img/projects/rtlwtf.webp
+coverTall: true
 coverAlt: rtl.wtf home page with a very unimpressed cat
 links:
   - { label: Source code, url: https://github.com/mooeypoo/rtl.wtf, kind: source }

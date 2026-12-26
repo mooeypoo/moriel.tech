@@ -81,3 +81,11 @@
   font: inherit;
   padding: 0.4rem;
 }
+
+/* Pictures in lists stay small, except where a skin says otherwise. */
+.retro li img {
+  width: 220px;
+  height: 116px;
+  object-fit: cover;
+  object-position: top;
+}
