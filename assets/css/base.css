@@ -59,6 +59,7 @@ html[data-booting] body { visibility: hidden; }
 .today .page > h1 { font-size: clamp(3rem, 9vw, 7rem); margin-bottom: .4em; }
 .today .page h2 { font-size: clamp(1.6rem, 3vw, 2.4rem); margin: 1.6em 0 .5em; }
 .today .page > :where(p, ul, form, div) { max-width: 40em; }
+.today .page h3 { font-size: 1.35rem; margin: 1.4em 0 .4em; }
 .today label { display: block; margin: 1.4rem 0 .4rem; font-weight: 700; }
 .today form :where(input, textarea) { width: 100%; padding: .8rem 1rem; background: var(--card-2); color: var(--ink); border: 2px solid var(--line-strong); border-radius: 12px; font: inherit; }
 

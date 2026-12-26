@@ -4,6 +4,9 @@ tagline: A calm writing app for novels and stories.
 group: products
 status: beta
 url: https://plotdevice.app
+added: "2026-10-19"
+links:
+  - { label: Guide, url: https://plotdevice.app/docs/, kind: docs }
 cover: /img/plotdevice.webp
 coverAlt: Plot Device title card over a quiet lake
 promo:

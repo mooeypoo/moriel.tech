@@ -1,6 +1,10 @@
+<script setup lang="ts">
+const { data: about } = await useAsyncData('about', () => queryCollection('pages').path('/pages/about').first())
+</script>
+
 <template>
-  <PlainPage title="About">
-    <p>This page isn't built yet. It arrives in milestone M4.</p>
-    <h2 id="credits">Credits and thanks</h2>
+  <PlainPage v-if="about" :title="about.title" :description="about.description">
+    <p>My story arrives in milestone M4.</p>
+    <ContentRenderer :value="about" />
   </PlainPage>
 </template>

@@ -89,7 +89,7 @@ The site must:
 **Header:** name and avatar · Talks · Projects · Videos · About · Now · **the promoted project** (in its own color) · **Invite me** (primary).
 **Era slider** reachable from every page. **Footer:** YouTube · LinkedIn · Bluesky (`bsky.app/profile/moriel.tech`, `rel="me"`) · Mastodon (`rel="me"`) · GitHub · X · RSS, plus the line "Physics is awesome, software is human." and credits.
 
-Redirects: `/credits` → `/about#credits`. Keep `?era=` URLs working.
+Redirects: `/credits` → `/about#credits-and-thanks`. Keep `?era=` URLs working.
 
 ## 6. Content model
 All content lives in `content/` . Every collection has a schema validated at build time, and **an invalid file fails the build** with a readable error.

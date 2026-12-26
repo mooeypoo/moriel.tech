@@ -8,7 +8,7 @@
 # The old credits page now lives on the About page.
 [[redirects]]
   from = "/credits"
-  to = "/about#credits"
+  to = "/about#credits-and-thanks"
   status = 301
 
 # Browsers must always check for the newest copy of the file that removes the old offline cache.

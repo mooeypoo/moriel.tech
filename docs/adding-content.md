@@ -1,0 +1,93 @@
+# Adding things to the site
+
+Each talk and each project is one file. Add the file, and it appears in the lists, gets its own page, and shows up in every era.
+
+You need four facts to add something. Everything else can wait.
+
+## Add a talk, podcast or livestream
+
+1. Create the file, in one of two ways:
+   - **On your computer:** `npm run new talk "Title of the talk"`
+   - **On GitHub:** open [`content/talks/_template.md`](../content/talks/_template.md) and copy its text. Then go to `content/talks/`, choose **Add file → Create new file**, name it like `title-of-the-talk.md`, and paste.
+2. Fill in the title, a one-sentence description, and where and when it was. If you only know the year, write `"2019"`.
+3. Commit. If you use a pull request, Netlify gives you a preview link.
+
+This is a complete talk:
+
+```markdown
+---
+title: "Title of the talk"
+description: One sentence about it.
+deliveries:
+  - event: Event or podcast name
+    date: "2019-10"
+    format: talk
+---
+```
+
+**You gave the same talk again?** Don't make a new file. Add another entry under `deliveries:` in the talk's file. If it had another name there, add `titleThere:`.
+
+**Links go inside the delivery they belong to:** `video`, `audio`, `slides`, `transcript` and `eventUrl`. With a YouTube `video`, people can watch on the talk's page.
+
+## Add a project
+
+1. `npm run new project "Name"`, or copy [`content/projects/_template.md`](../content/projects/_template.md) on GitHub, as above.
+2. Fill in the tagline, `group`, `status` and `url`.
+3. Write a paragraph under "What it is".
+
+If the project only needs a link and no page of its own, add `detail: false`.
+
+## Add a picture
+
+1. Put it in `public/img/talks/` or `public/img/projects/`. On GitHub, open the folder and choose **Add file → Upload files**.
+2. In the talk or project file, add both lines:
+
+   ```yaml
+   cover: /img/talks/my-picture.jpg
+   coverAlt: What the picture shows, for people who can't see it
+   ```
+
+- JPG, PNG and WebP all work. About 1200 pixels wide is plenty, and the file must be under 500 KB.
+- For a YouTube video, the picture is at `https://i.ytimg.com/vi/VIDEO_ID/maxresdefault.jpg`. `VIDEO_ID` is the part after `v=` in its address.
+- Without a picture, the site makes a colored tile with words. Nothing looks broken.
+
+## Choose what stands out
+
+In [`content/site.yml`](../content/site.yml):
+
+- `promote:` is the one project promoted everywhere.
+- `home.projects.featured` and `home.talks.featured` are lists of file names. The order you write is the order you see.
+
+## Change the popup text
+
+It's `popup:` in the promoted project's own file:
+
+```yaml
+popup:
+  title: A quiet word
+  text: Got a story in you? Try my writing app, Plot Device.
+```
+
+A project can have different words for each era, under `popupEras:`. DDDnD does.
+
+## If something is wrong
+
+The build stops and says which file to fix, for example:
+
+```
+content/talks/my-talk.md
+    description: is missing
+```
+
+The live site stays as it was. To check before you commit, run `npm run validate`.
+
+## When you're hunting for old talks
+
+Collect these for each one, and leave out what you can't find:
+
+- Title, event and year
+- Link to the video, episode or slides
+- Link to the event's page about it
+- One sentence about what it covered
+
+To add an unfinished one, set `draft: true`. It stays hidden until you remove that line.

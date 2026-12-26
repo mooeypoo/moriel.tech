@@ -1,6 +1,6 @@
 <script setup lang="ts">
 const path = `/projects/${useRoute().params.slug}`
-const { data: project } = await useAsyncData(path, () => queryCollection('projects').path(path).first())
+const { data: project } = await useAsyncData(path, () => queryCollection('projects').path(path).where('draft', '=', false).first())
 if (!project.value) throw createError({ statusCode: 404, statusMessage: 'Page not found', fatal: true })
 </script>
 

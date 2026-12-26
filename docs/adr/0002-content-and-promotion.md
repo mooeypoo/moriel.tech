@@ -34,6 +34,8 @@ home:
     mode: chosen          # chosen | latest | random
     featured: [dddnd, wikirealms, what-ai-assumes, rtl-wtf, plotdevice]
     count: 8
+  talks:
+    featured: [evolving-wikipedia, wait-tahw]
 ```
 
 The promoted project is left out of the featured cards automatically. That is why `dddnd` can stay in the list: when something else is promoted, DDDnD takes its place among the cards.
@@ -49,7 +51,7 @@ tagline: A calm writing app for novels and stories.
 group: products
 status: beta
 url: https://plotdevice.app
-added: 2026-01-01          # sample date
+added: "2026-01-01"        # sample date, in quotes
 ---
 What it is, why I built it, how to use it.
 ```
@@ -82,8 +84,10 @@ It does not change things that are true whatever is promoted, such as the DDDnD 
 
 ## What stops the build
 
-The validator from ADR 0001 names the file and the field when:
+`scripts/validate-content.ts` runs before `dev` and `build`. It names the file and the field when:
 
+- a field is missing, misspelled or has the wrong kind of value. `content.schema.ts` lists every field, and the site uses the same list
+- a theme, a related project or talk, or a picture doesn't exist, or a cover has no description
 - `promote` or `featured` names a project that doesn't exist, or is a draft
 - the promoted project has no complete promo block
 - the promo color has less than 4.5:1 contrast against the dark page or against the dark text placed on it

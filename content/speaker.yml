@@ -1,0 +1,57 @@
+# Everything an event organizer needs. Shown on /speaking from milestone M4.
+name: Moriel Schottlender
+title: Principal Software Engineer
+employer: Wikimedia Foundation
+pronouns: she/her
+pronunciation: Moh-riel SHOT-len-der
+location: New York
+bios:
+  short: >-
+    Moriel Schottlender is a Principal Software Engineer at the Wikimedia
+    Foundation who helps engineers see the human assumptions hiding in their
+    software, using real experiments, a physicist's toolkit, and humor.
+  medium: >-
+    Moriel Schottlender is a Principal Software Engineer at the Wikimedia
+    Foundation, where she works on the architecture behind Wikipedia and its
+    hundreds of languages. With a physics degree and about 20 years in software,
+    she focuses on human-centered engineering: the assumptions, tradeoffs and
+    human consequences built into the systems we ship. She has spoken at DDD
+    Europe, Strange Loop and linux.conf.au, makes the Physics of Software series
+    on YouTube, and occasionally performs tech standup comedy.
+  long: |-
+    Moriel Schottlender is a Principal Software Engineer at the Wikimedia Foundation, where she works on the architecture behind Wikipedia, a platform that serves readers in more than 300 languages. She came to software from physics, and after about 20 years of building for the web, she focuses on human-centered engineering: the assumptions, tradeoffs and human consequences built into the systems we ship, whether a person or an AI agent writes the code.
+
+    She explores those ideas through real experiments, like testing what AI coding agents assume about users, and through playful projects like DDDnD, a satirical card game about domain-driven design under pressure. Her YouTube series, The Physics of Software, uses physics as a lens on software design.
+
+    Moriel has spoken at DDD Europe, Strange Loop, linux.conf.au and the Unicode Conference, has been a guest on the Maintainable and Adventures in DevOps podcasts, and occasionally performs tech standup comedy.
+disclaimer:
+  text: Views are her own.
+  optional: true
+  note: For events not connected to Wikimedia.
+introScript: >-
+  Our next speaker is Moriel Schottlender, a Principal Software Engineer at the
+  Wikimedia Foundation with a physics degree and about twenty years in software.
+  She's here to show us the assumptions hiding in the software we build.
+oneLiner: >-
+  I'm a Principal Software Engineer at the Wikimedia Foundation. I help engineers
+  see the assumptions, tradeoffs and human consequences hiding in their software,
+  with real experiments, a physicist's toolkit, and a bit of humor.
+# What you need from the venue to give a talk: a microphone type, HDMI or USB-C, sound from your
+# laptop, internet, speaker notes. Organizers ask this. Hidden on /speaking while empty.
+avNeeds: "" # TODO(Moriel): optional
+headshots:
+  - file: /img/speaker/moriel-formal.jpg
+    alt: Moriel Schottlender, with short red hair and dark-framed glasses, looking at the camera
+  - file: /img/speaker/moriel-smiling.jpg
+    alt: Moriel Schottlender smiling, with short dark curly hair, colorful glasses and a striped shirt
+testimonials: []      # hidden on /speaking while empty
+availability: >-
+  I'm based in New York and speak remotely anywhere. For in-person events I ask that travel be
+  covered, and for events outside the NYC area, travel and accommodation. Running a community event
+  on a shoestring? Tell me about it. Talks are given in a personal capacity unless noted.
+topics:
+  - title: Who Does the AI Fail?
+  - title: Evolving Wikipedia with DDD
+  - title: Engineering at Speed
+  - title: The Physics of Software
+formats: [Keynotes and talks, DDDnD workshops, Panels and firesides, Podcasts, Tech standup]

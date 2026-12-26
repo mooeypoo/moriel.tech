@@ -1,47 +1,16 @@
 import { defineCollection, defineContentConfig } from '@nuxt/content'
-import { z } from 'zod'
+import { pageSchema, projectSchema, siteSchema, speakerSchema, talkSchema, themeSchema } from './content.schema'
 
-const link = z.object({ label: z.string(), url: z.string() })
-
-const promo = z.object({
-  button: z.string().max(16),
-  action: z.string(),
-  color: z.string(),
-  pitch: z.string(),
-  art: z.array(z.string()),
-  artAlt: z.string().optional(),
-  popup: z.object({ title: z.string(), text: z.string(), icon: z.string() }),
-  popupEras: z.record(z.string(), z.object({ title: z.string(), text: z.string() })).optional(),
-})
+// Files that start with "_" are templates, not content.
+const files = (folder: string) => ({ include: `${folder}/*.md`, exclude: [`${folder}/_*.md`] })
 
 export default defineContentConfig({
   collections: {
-    site: defineCollection({
-      type: 'data',
-      source: 'site.yml',
-      schema: z.object({
-        promote: z.string(),
-        hero: z.object({ headline: z.string(), lead: z.string(), method: z.string(), credibility: z.string() }),
-        seenAt: z.array(z.string()),
-        nav: z.array(link),
-        socials: z.array(link.extend({ me: z.boolean().optional() })),
-        signoff: z.string(),
-      }),
-    }),
-    projects: defineCollection({
-      type: 'page',
-      source: 'projects/*.md',
-      schema: z.object({
-        title: z.string(),
-        fullTitle: z.string().optional(),
-        tagline: z.string().max(120),
-        group: z.enum(['games', 'experiments', 'tools', 'products', 'playground', 'archive']),
-        status: z.enum(['live', 'beta', 'soon', 'archived']),
-        url: z.string(),
-        cover: z.string().optional(),
-        coverAlt: z.string().optional(),
-        promo: promo.optional(),
-      }),
-    }),
+    site: defineCollection({ type: 'data', source: 'site.yml', schema: siteSchema }),
+    speaker: defineCollection({ type: 'data', source: 'speaker.yml', schema: speakerSchema }),
+    projects: defineCollection({ type: 'page', source: files('projects'), schema: projectSchema }),
+    talks: defineCollection({ type: 'page', source: files('talks'), schema: talkSchema }),
+    themes: defineCollection({ type: 'page', source: files('themes'), schema: themeSchema }),
+    pages: defineCollection({ type: 'page', source: files('pages'), schema: pageSchema }),
   },
 })

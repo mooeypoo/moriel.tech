@@ -232,3 +232,7 @@
 .e2012 footer ul {
   justify-content: center;
 }
+.e2012 main li a,
+.e2012 main p a:not(.k-btn) {
+  text-decoration: underline;
+}

@@ -5,6 +5,15 @@ tagline: A satirical strategy card game about software architecture under pressu
 group: games
 status: live
 url: https://dddnd.app
+added: "2024-06-05"
+themes: [architecture]
+license: GPL-3.0
+links:
+  - { label: Source code, url: https://github.com/mooeypoo/DDDnD, kind: source }
+  - { label: Player help and design docs, url: https://mooeypoo.github.io/DDDnD/, kind: docs }
+  - { label: Community packs, url: https://github.com/mooeypoo/DDDnD-packs, kind: other }
+related:
+  - { type: talk, ref: evolving-wikipedia }
 cover: /img/dddnd.webp
 coverAlt: 'DDDnD title card: a gold castle emblem and the words "Sit at the war table"'
 promo:
