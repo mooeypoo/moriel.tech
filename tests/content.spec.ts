@@ -36,6 +36,8 @@ const cases: [string, string, string | RegExp, string, string[]][] = [
   ['a talk nobody gave', 'talks/its-all-backwards.md', /deliveries:[\s\S]*?\n---/, 'deliveries: []\n---', ['deliveries:']],
   ['a broken link between items', 'talks/wait-tahw.md', 'ref: rtl-wtf', 'ref: rtl-wft', ['"rtl-wft" isn\'t a project we have']],
   ['a missing picture', 'projects/wikirealms.md', 'wikirealms.webp', 'nope.webp', ['nope.webp doesn\'t exist']],
+  ['a picture that is too big', 'projects/wikirealms.md', '/img/projects/wikirealms.webp', '/img/../screenshots/dddnd.png', ['Make it smaller']],
+  ['a missing headshot', 'speaker.yml', 'moriel-formal.jpg', 'nope.jpg', ['speaker.yml', 'nope.jpg doesn\'t exist']],
   ['a cover without a description', 'projects/wikirealms.md', /coverAlt:.*\n/, '', ['coverAlt: is missing']],
   ['a promoted project that doesn\'t exist', 'site.yml', 'promote: dddnd', 'promote: plotdevise', ['plotdevise', 'dddnd, plotdevice']],
   ['a promoted project without a promo block', 'site.yml', 'promote: dddnd', 'promote: wikirealms', ['wikirealms', 'dddnd, plotdevice']],

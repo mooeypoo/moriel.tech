@@ -6,7 +6,7 @@ cover: /img/talks/remoteconnect.webp
 coverAlt: "A slide reading \"We want people to feel like the workplace was meant for them. That's Localization.\""
 deliveries:
   - event: Remote Connect
-    date: "2022" # TODO(Moriel): confirm the year. It comes from an old file name
+    date: "2022"
     format: talk
 ---
 

@@ -6,6 +6,8 @@ My personal site: talks, projects, videos, and a slider that shows it all as the
 
 Everything you'd normally change is in `content/`. You can edit it on GitHub, and Netlify rebuilds the site.
 
+**Adding a talk, podcast or project?** Follow [Adding things to the site](docs/adding-content.md).
+
 | I want to… | Do this |
 |---|---|
 | **Promote another project** | Change `promote:` in `content/site.yml`, for example to `plotdevice` |
@@ -16,6 +18,7 @@ Everything you'd normally change is in `content/`. You can edit it on GitHub, an
 | **Add a talk or podcast** | Run `npm run new talk "My talk"`, or copy `content/talks/_template.md` |
 | **Add another time I gave a talk** | Add an entry under `deliveries:` in that talk's file |
 | **Choose what's featured on the homepage** | Edit the `featured:` lists in `content/site.yml`, in the order you want |
+| **Change the popup text** | Edit `popup:` in the project's file, for example `content/projects/plotdevice.md` |
 | **Hide something** | Add `draft: true` to its file |
 | **Edit my bios and speaking topics** | Edit `content/speaker.yml` |
 | **Change the colors** | Edit the list at the top of `assets/css/base.css` |

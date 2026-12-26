@@ -36,10 +36,15 @@ oneLiner: >-
   I'm a Principal Software Engineer at the Wikimedia Foundation. I help engineers
   see the assumptions, tradeoffs and human consequences hiding in their software,
   with real experiments, a physicist's toolkit, and a bit of humor.
-avNeeds: ""           # TODO(Moriel)
-headshots: []         # TODO(Moriel)
+# What you need from the venue to give a talk: a microphone type, HDMI or USB-C, sound from your
+# laptop, internet, speaker notes. Organizers ask this. Hidden on /speaking while empty.
+avNeeds: "" # TODO(Moriel): optional
+headshots:
+  - file: /img/speaker/moriel-formal.jpg
+    alt: Moriel Schottlender, with short red hair and dark-framed glasses, looking at the camera
+  - file: /img/speaker/moriel-smiling.jpg
+    alt: Moriel Schottlender smiling, with short dark curly hair, colorful glasses and a striped shirt
 testimonials: []      # hidden on /speaking while empty
-# TODO(Moriel): check this wording before launch.
 availability: >-
   I'm based in New York and speak remotely anywhere. For in-person events I ask that travel be
   covered, and for events outside the NYC area, travel and accommodation. Running a community event

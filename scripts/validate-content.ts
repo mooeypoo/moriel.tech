@@ -1,6 +1,6 @@
 // Checks every content file and says what to fix, in which file. Runs before `dev` and `build`, because
 // Nuxt Content itself publishes invalid files without complaining (see docs/adr/0001-stack.md).
-import { existsSync, readFileSync, readdirSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { parse } from 'yaml'
 import type { z } from 'zod'
@@ -47,10 +47,16 @@ const talks = collection('talks', talkSchema)
 const themes = collection('themes', themeSchema)
 collection('pages', pageSchema)
 const site = singleton('site.yml', siteSchema)
-singleton('speaker.yml', speakerSchema)
+for (const { file } of singleton('speaker.yml', speakerSchema)?.headshots ?? []) checkPicture('speaker.yml', file)
 
 // A file with its own problems is already reported. Don't also claim it doesn't exist.
 const exists = (folder: string, slug: string) => existsSync(join(root, 'content', folder, `${slug}.md`))
+
+function checkPicture(file: string, image: string) {
+  const path = join(root, 'public', image)
+  if (!existsSync(path)) report(file, `the picture public${image} doesn't exist`)
+  else if (statSync(path).size > 500_000) report(file, `the picture public${image} is ${Math.round(statSync(path).size / 1000)} KB. Make it smaller than 500 KB; about 1200 pixels wide is enough`)
+}
 
 function luminance(hex: string) {
   const [r, g, b] = [1, 3, 5].map(i => Number.parseInt(hex.slice(i, i + 2), 16) / 255).map(v => v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)
@@ -72,7 +78,7 @@ for (const [folder, items] of [['projects', projects], ['talks', talks]] as cons
       if (!found) report(file, `related: "${ref}" ${type === 'project' || type === 'talk' ? `isn't a ${type} we have` : 'must be a full address'}`)
     }
     for (const image of [item.cover, ...(promo?.art ?? []), promo?.popup.icon]) {
-      if (image && !existsSync(join(root, 'public', image))) report(file, `the picture public${image} doesn't exist`)
+      if (image) checkPicture(file, image)
     }
     if (promo && promo.art.length === 1 && !promo.artAlt) report(file, 'promo.artAlt: is missing. Describe the picture for people who can\'t see it')
     if (promo && Math.min(contrast(promo.color, '#170818'), contrast(promo.color, '#111111')) < 4.5) report(file, `promo.color: ${promo.color} is too dark to read. Choose a lighter one`)
