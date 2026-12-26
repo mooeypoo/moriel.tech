@@ -28,10 +28,6 @@ The catch is that every Cylon Raider you shoot down comes back a few seconds lat
 
 A run takes about six to eight minutes. If you're new, start with a short training run with Chief Tyrol. When you're not, there are challenges, with a new weekly one every Monday.
 
-## Made to be comfortable
-
-There's no screen shake and no flashing. Color is never the only cue, every sound has something to see, and the game follows your system's reduced-motion setting.
-
 ## Help me test it
 
 It's ready for playtesters. Play a few runs, then [tell me what felt fun, unfair or confusing](https://github.com/mooeypoo/33-seconds/issues/new?template=2-playtest.yml).
