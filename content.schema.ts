@@ -24,7 +24,7 @@ const promo = z.object({
   popup: z.object({ title: z.string(), text: z.string(), icon: image }),
   /** Different words for some eras. A list, because Nuxt Content breaks keys that are numbers, like 1989. */
   popupEras: z.array(z.object({
-    era: z.enum(['1989', '1992', '1997', '2000', '2012', 'today', 'future']),
+    era: z.enum(['1989', '1992', '1997', '2000', '2012', '2018', 'today', 'future']),
     title: z.string(),
     text: z.string(),
   })).default([]),

@@ -3,7 +3,7 @@ import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
 import type { Latest } from '../scripts/feeds'
 
-const ERAS = ['1989', '1992', '1997', '2000', '2012', 'today', 'future']
+const ERAS = ['1989', '1992', '1997', '2000', '2012', '2018', 'today', 'future']
 const PAGES = ['/', '/projects', '/projects/dddnd', '/talks', '/talks/wait-tahw', '/contact', '/about', '/speaking', '/now', '/videos']
 
 const onScreen = (page: Page) => page.locator('[data-era]').getAttribute('data-era')
@@ -233,11 +233,11 @@ test('today\'s page is hidden while another era loads', async ({ page }) => {
 test('dragging follows the pointer and the slider stays still', async ({ page }) => {
   await open(page, '/')
   const before = (await slider(page).boundingBox())!
-  const x = (i: number) => before.x + 10 + (before.width - 20) * i / 6
+  const x = (i: number) => before.x + 10 + (before.width - 20) * i / 7
   const y = before.y + before.height / 2
-  await page.mouse.move(x(5), y)
+  await page.mouse.move(x(6), y)
   await page.mouse.down()
-  for (const i of [4, 2, 0, 6, 3, 0]) {
+  for (const i of [5, 2, 0, 7, 3, 0]) {
     await page.mouse.move(x(i), y, { steps: 4 })
     await expect.poll(() => onScreen(page)).toBe(ERAS[i])
     expect((await slider(page).boundingBox())!.x).toBeCloseTo(before.x, 0)
@@ -433,7 +433,7 @@ for (const path of ['/', '/projects', '/projects/dddnd', '/talks', '/speaking', 
       look()
     })
     await slider(page).focus()
-    for (const [key, era] of [['Home', '1989'], ['End', 'future'], ['ArrowLeft', 'today'], ['ArrowLeft', '2012']] as const) {
+    for (const [key, era] of [['Home', '1989'], ['End', 'future'], ['ArrowLeft', 'today'], ['ArrowLeft', '2018']] as const) {
       await page.keyboard.press(key)
       await expect(page.locator(`[data-era="${era}"]`)).toBeVisible()
     }
@@ -544,4 +544,49 @@ test('the site sets no cookies and talks to no other site, in any era', async ({
   expect(await page.evaluate(() => document.cookie)).toBe('')
   expect(setting).toEqual([])
   expect([...elsewhere]).toEqual([])
+})
+
+test('2018 asks about cookies, sets none, and forgets the answer', async ({ page, context }) => {
+  await open(page, '/', '2018')
+  await expect(page.getByText('This site has no cookies')).toBeVisible()
+  await page.getByRole('button', { name: 'Also block' }).click()
+  await expect(page.getByText('wants to show you notifications')).toHaveCount(0)
+  await page.getByRole('button', { name: 'Accept all none of them' }).click()
+  await expect(page.getByText('We\'ll forget your choice')).toBeFocused()
+  await page.getByRole('link', { name: 'About', exact: true }).click()
+  await expect(page.locator('main h1')).toContainText('Hi')
+  await expect(page.locator('.r-asks')).toHaveCount(0)
+  expect(await context.cookies()).toEqual([])
+  expect(await page.evaluate(() => Object.keys(localStorage))).toEqual(['era'])
+  await page.reload()
+  await expect(page.getByText('This site has no cookies')).toBeVisible()
+})
+
+test('2018 counts the minutes of the page you are on', async ({ page }) => {
+  await open(page, '/about', '2018')
+  const words = (await page.locator('main').textContent())!.split(/\s+/).length
+  await expect(page.locator('.r-read')).toHaveText(`${Math.max(1, Math.round(words / 230))} min read`)
+  await page.getByRole('link', { name: 'Videos', exact: true }).click()
+  await expect(page.locator('.r-read')).toHaveText('1 min read')
+})
+
+test('2012 brags, and its share buttons share nothing', async ({ page }) => {
+  await open(page, '/', '2012')
+  await expect(page.getByText('make your window smaller')).toBeVisible()
+  await page.getByRole('button', { name: 'Close' }).click()
+  await expect(page.getByText('This site is responsive!')).toHaveCount(0)
+  const asked: string[] = []
+  page.on('request', r => asked.push(r.url()))
+  await page.getByRole('button', { name: 'Like', exact: true }).click()
+  await expect(page.getByText('Nobody was told.')).toBeVisible()
+  await expect(page.getByAltText('QR code for this site')).toBeVisible()
+  expect(asked.filter(u => !/^(data:|http:\/\/localhost)/.test(u))).toEqual([])
+})
+
+test('1989 explains that the web isn\'t there yet', async ({ page }) => {
+  await open(page, '/', '1989')
+  await expect(page.getByText('there\'s no web yet')).toBeInViewport()
+  await expect(page.locator('.dial')).toContainText('No web yet: 1989')
+  await page.getByRole('button', { name: 'Go to a later web' }).click()
+  await expect(page.locator('.dial')).toContainText('The web of 1992')
 })

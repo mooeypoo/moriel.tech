@@ -10,6 +10,7 @@ const loaders: Record<RetroEra, () => Promise<{ default: Skin }>> = {
   1997: () => import('~/eras/1997'),
   2000: () => import('~/eras/2000'),
   2012: () => import('~/eras/2012'),
+  2018: () => import('~/eras/2018'),
   future: () => import('~/eras/future'),
 }
 

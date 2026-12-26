@@ -1,4 +1,4 @@
-export const ERAS = ['1989', '1992', '1997', '2000', '2012', 'today', 'future'] as const
+export const ERAS = ['1989', '1992', '1997', '2000', '2012', '2018', 'today', 'future'] as const
 export type Era = typeof ERAS[number]
 export type RetroEra = Exclude<Era, 'today'>
 

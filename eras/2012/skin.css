@@ -330,9 +330,86 @@
   border: 1px solid #ddd;
   border-radius: 3px;
 }
+.e2012 .r-alert {
+  display: flex;
+  align-items: start;
+  gap: 10px;
+  max-width: 976px;
+  margin: 20px auto 0;
+  padding: 10px 6px 10px 16px;
+  background: #d9edf7;
+  border: 1px solid #9fcbe0;
+  border-radius: 4px;
+  color: #1f5873;
+  text-shadow: 0 1px 0 #ffffff80;
+}
+.e2012 .r-alert p {
+  flex: 1;
+  margin: 0.3rem 0;
+}
+.e2012 .r-alert button {
+  width: 36px;
+  height: 36px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+.e2012 .r-small {
+  display: none;
+}
+@media (max-width: 1000px) {
+  .e2012 .r-alert {
+    margin-inline: 12px;
+  }
+}
+@media (max-width: 640px) {
+  .e2012 .r-big {
+    display: none;
+  }
+  .e2012 .r-small {
+    display: inline;
+  }
+}
 .e2012 .r-end {
-  text-align: center;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 20px 60px;
+  max-width: 976px;
+  margin: 0 auto 22px;
+  padding: 18px 12px;
   color: #444;
+  text-align: center;
+}
+.e2012 .r-end p {
+  margin: 0 0 8px;
+}
+.e2012 .r-share button {
+  min-height: 34px;
+  margin: 0 4px 6px;
+  padding: 0 12px;
+  border: 1px solid #9aa9c8;
+  border-radius: 3px;
+  background: linear-gradient(#fff, #e4e9f4);
+  color: #2d4373;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.e2012 .r-share button:hover {
+  background: #d8e0f0;
+}
+.e2012 .r-share button:active {
+  box-shadow: inset 0 2px 4px #0004;
+}
+.e2012 .r-qr img {
+  display: block;
+  margin: 0 auto 6px;
+  border: 1px solid #ccc;
+  background: #fff;
 }
 .e2012 fieldset {
   border: 1px solid #ddd;

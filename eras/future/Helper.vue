@@ -56,8 +56,7 @@ function clear() {
   hosts.forEach(h => h.remove())
   hosts = []
 }
-function readPage() {
-  const main = document.getElementById('main')!
+function readPage(main: HTMLElement) {
   const title = main.querySelector('h1')
   const form = main.querySelector('form')
   const sections = [...main.querySelectorAll('h2')].filter(h => !h.closest('aside, form') && !h.parentElement!.querySelector('form'))
@@ -99,20 +98,7 @@ function keepMine() {
   document.querySelector<HTMLElement>('#main [name="message"]')?.focus()
 }
 
-let observer: MutationObserver | undefined
-let waiting = 0
-onMounted(() => {
-  readPage()
-  observer = new MutationObserver(() => {
-    cancelAnimationFrame(waiting)
-    waiting = requestAnimationFrame(readPage)
-  })
-  observer.observe(document.getElementById('main')!, { childList: true, subtree: true })
-})
-onBeforeUnmount(() => {
-  observer?.disconnect()
-  cancelAnimationFrame(waiting)
-})
+usePageReader(readPage)
 onUnmounted(clear)
 </script>
 

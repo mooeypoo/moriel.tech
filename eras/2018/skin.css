@@ -1,0 +1,383 @@
+/* 2018: flat, round, and very sorry to interrupt */
+.e2018 {
+  background: #fff;
+  color: #2b2d42;
+  font:
+    400 1.08rem/1.65 "Avenir Next",
+    Nunito,
+    "Segoe UI",
+    system-ui,
+    sans-serif;
+}
+.e2018 .r-lens {
+  background: #eef0ff;
+}
+.e2018 .r-policy {
+  margin: 0;
+  padding: 9px 16px;
+  background: #2b2d42;
+  color: #fff;
+  text-align: center;
+}
+.e2018 a {
+  color: #4338ca;
+}
+.e2018 .r-head,
+.e2018 .r-asks,
+.e2018 main,
+.e2018 .r-end,
+.e2018 footer {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 18px 20px;
+}
+.e2018 .r-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 28px;
+}
+.e2018 .r-brand {
+  color: #2b2d42;
+  font-size: 1.5rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+.e2018 .r-head nav {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: 2px 22px;
+}
+.e2018 .r-head nav a {
+  padding: 6px 0;
+  color: #2b2d42;
+  font-weight: 600;
+  text-decoration: none;
+}
+.e2018 .r-head nav a:hover,
+.e2018 .r-head nav a[aria-current="page"] {
+  box-shadow: 0 3px 0 #4f46e5;
+}
+.e2018 .r-read {
+  margin: 0;
+  color: #5a5d78;
+}
+
+/* The requests. They're part of the page, so they never cover it. */
+.e2018 .r-asks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 16px;
+}
+.e2018 .r-asks > div {
+  padding: 16px 18px;
+  border-radius: 10px;
+}
+.e2018 .r-asks p {
+  margin: 0 0 10px;
+}
+.e2018 .r-asks p:last-child {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+}
+.e2018 .r-asks p:focus {
+  outline: 0;
+}
+.e2018 .r-asks .r-cookie p:only-child {
+  display: block;
+}
+.e2018 .r-bell {
+  flex: 0 1 350px;
+  border: 1px solid #b9bcd6;
+  box-shadow: 0 10px 30px #2b2d4229;
+}
+.e2018 .r-cookie {
+  flex: 1 1 400px;
+  background: #2b2d42;
+  color: #fff;
+}
+.e2018 .r-asks button {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid #85889f;
+  border-radius: 8px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.e2018 .r-asks .r-yes {
+  border-color: #6d64ff;
+  background: #4f46e5;
+}
+.e2018 .r-asks button:hover {
+  text-decoration: underline;
+}
+
+/* No browser on a phone asked this so soon. */
+@media (max-width: 800px) {
+  .e2018 .r-bell {
+    display: none;
+  }
+}
+
+.e2018 h1 {
+  margin: 0.3rem 0 1rem;
+  font-size: clamp(2.3rem, 5.6vw, 3.9rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.e2018 h2 {
+  margin: 0 0 1rem;
+  font-size: 1.8rem;
+  line-height: 1.2;
+}
+.e2018 .r-hero {
+  min-height: 420px;
+  padding: 34px 46% 34px 0;
+  background: url("./hello.svg") right center / 42% auto no-repeat;
+}
+.e2018 .r-hero .r-lead {
+  font-size: 1.2rem;
+}
+.e2018 .k-btn {
+  display: inline-block;
+  margin: 0 0.8rem 0.6rem 0;
+  padding: 0.75rem 1.7rem;
+  border: 0;
+  border-radius: 99px;
+  background: #4f46e5;
+  box-shadow: 0 12px 26px #4f46e540;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+.e2018 .k-btn:hover {
+  background: #372fb5;
+}
+.e2018 section {
+  padding: 30px 0;
+}
+.e2018 main p,
+.e2018 main dd {
+  max-width: 44rem;
+}
+.e2018 main img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 14px;
+}
+.e2018 main ul {
+  padding-left: 1.2rem;
+}
+.e2018 li {
+  margin: 0.5rem 0;
+}
+.e2018 dt {
+  font-weight: 700;
+}
+.e2018 dd {
+  margin: 0 0 0.9rem;
+}
+
+/* Everything is a card. */
+.e2018 .r-spot {
+  display: grid;
+  grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
+  gap: 0 34px;
+  margin: 24px 0;
+  padding: 30px;
+  border-radius: 20px;
+  background: #2b2d42;
+  color: #fff;
+}
+.e2018 .r-spot h2 {
+  grid-column: 1/-1;
+}
+.e2018 .r-spot p {
+  margin-top: 0;
+}
+.e2018 .r-spot a:not(.k-btn) {
+  color: #fff;
+}
+.e2018 .r-spot .k-btn {
+  background: #fff;
+  box-shadow: none;
+  color: #2b2d42;
+}
+.e2018 .r-spot .k-btn:hover {
+  background: #e4e3ff;
+}
+.e2018 .r-themes dl,
+.e2018 main .topics ul,
+.e2018 main .r-projects ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 235px), 1fr));
+  gap: 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.e2018 .r-themes dl > div,
+.e2018 .topics li,
+.e2018 .r-projects li {
+  overflow: hidden;
+  margin: 0;
+  border-radius: 14px;
+  box-shadow: 0 8px 30px #2b2d421f;
+}
+.e2018 .topics h3 {
+  margin: 0;
+  line-height: 1.3;
+}
+.e2018 .topics li,
+.e2018 .r-themes dl > div {
+  padding: 22px 22px 8px;
+  border-top: 5px solid #f4845f;
+}
+.e2018 .topics li:nth-child(even),
+.e2018 .r-themes dl > div:nth-child(even) {
+  border-color: #2a9d8f;
+}
+.e2018 .r-projects li img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16/9;
+  border-radius: 0;
+}
+.e2018 .r-projects li div {
+  padding: 16px 18px 20px;
+}
+.e2018 .r-detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 290px;
+  gap: 44px;
+  padding: 20px 0;
+}
+.e2018 aside {
+  align-self: start;
+  padding: 24px;
+  border-radius: 14px;
+  box-shadow: 0 8px 30px #2b2d421f;
+}
+.e2018 aside h2 {
+  font-size: 1.3rem;
+}
+.e2018 table {
+  width: 100%;
+}
+.e2018 td,
+.e2018 th {
+  padding: 0.75rem 0.8rem 0.75rem 0;
+  border-bottom: 1px solid #dddff0;
+  text-align: left;
+  vertical-align: top;
+}
+.e2018 fieldset {
+  padding: 6px 22px 22px;
+  border: 0;
+  border-radius: 14px;
+  box-shadow: 0 8px 30px #2b2d421f;
+}
+.e2018 .choice {
+  padding: 0;
+  box-shadow: none;
+}
+.e2018 legend {
+  font-weight: 800;
+}
+
+/* Inside the card. Browsers draw it on the edge otherwise. */
+.e2018 .booking > fieldset:not(.choice) > legend {
+  float: left;
+  width: 100%;
+  padding: 14px 0 0;
+  font-size: 1.3rem;
+}
+.e2018 .booking > fieldset:not(.choice) > legend + * {
+  clear: both;
+}
+.e2018 label {
+  font-weight: 600;
+}
+.e2018 .choice label {
+  font-weight: 400;
+}
+.e2018 input:not([type="range"], [type="radio"]),
+.e2018 select,
+.e2018 textarea {
+  padding: 0.75rem 1rem;
+  border: 1px solid #85889f;
+  border-radius: 10px;
+  background: #fff;
+  color: #2b2d42;
+}
+.e2018 .booking .error {
+  color: #b3261e;
+}
+.e2018 .r-end {
+  text-align: center;
+}
+.e2018 .r-end p {
+  margin: 0 0 8px;
+}
+.e2018 .r-buzz span {
+  display: inline-block;
+  margin: 3px;
+  padding: 5px 16px;
+  border-radius: 99px;
+  background: #fdeadd;
+  color: #83380b;
+  font-weight: 600;
+}
+.e2018 footer {
+  text-align: center;
+}
+.e2018 footer ul {
+  justify-content: center;
+}
+
+/* The promotion popup */
+.e2018 .popup {
+  border: 0;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 10px 40px #2b2d4259;
+  color: #2b2d42;
+}
+.e2018 .popup-title {
+  font-weight: 700;
+}
+@media (max-width: 800px) {
+  .e2018 .r-head {
+    justify-content: space-between;
+  }
+  .e2018 .r-head nav {
+    flex-basis: 100%;
+    order: 1;
+  }
+  .e2018 .r-hero {
+    min-height: 0;
+    padding: 0 0 min(66vw, 330px);
+    background-position: center bottom;
+    background-size: auto min(62vw, 310px);
+  }
+  .e2018 .r-spot,
+  .e2018 .r-detail {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  .e2018 .r-spot {
+    padding: 22px;
+  }
+}
