@@ -22,7 +22,12 @@ const promo = z.object({
   art: z.array(image).min(1),
   artAlt: z.string().optional(),
   popup: z.object({ title: z.string(), text: z.string(), icon: image }),
-  popupEras: z.record(z.string(), z.object({ title: z.string(), text: z.string() })).optional(),
+  /** Different words for some eras. A list, because Nuxt Content breaks keys that are numbers, like 1989. */
+  popupEras: z.array(z.object({
+    era: z.enum(['1989', '1992', '1997', '2000', '2012', 'today', 'future']),
+    title: z.string(),
+    text: z.string(),
+  })).default([]),
 })
 
 const shared = {
@@ -96,6 +101,12 @@ export const siteSchema = z.object({
   }),
   hero: z.object({ headline: z.string(), lead: z.string(), method: z.string(), credibility: z.string() }),
   seenAt: z.array(z.string()),
+  series: z.array(z.object({
+    title: z.string(),
+    blurb: z.string(),
+    themes: slugs,
+    links: z.array(z.object({ label: z.string(), url })).min(1),
+  })),
   nav: z.array(menuLink),
   socials: z.array(menuLink.extend({ me: z.boolean().optional() })),
   signoff: z.string(),

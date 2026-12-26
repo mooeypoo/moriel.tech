@@ -2,12 +2,8 @@
 const site = await useSite()
 const talks = await useTalks(site)
 
-const count = site.home.talks.featured.length
-const featured = talks.slice(0, count)
-/** The first featured talk with a video is the one to watch at the top. */
-const star = featured.find(t => youtubePlayer(mainDelivery(t.deliveries).video)) ?? featured[0]!
-const starGiven = mainDelivery(star.deliveries)
-const cards = featured.filter(t => t !== star).map(talkCard)
+const { star, given: starGiven, others } = pickTalks(talks, site)
+const cards = others.map(talkCard)
 
 const KINDS = {
   talks: { label: 'Talks', formats: ['talk', 'keynote', 'lightning', 'panel', 'comedy'] },

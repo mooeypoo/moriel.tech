@@ -180,11 +180,11 @@ Each page lists its **content and order** (required) and acceptance criteria.
 3. **What I work on:** theme cards (from `themes/`), each listing linked counts or items.
 4. **Promotion band:** the promoted project, with its art, pitch, *Play* (primary link) and *Read the story* (detail page). It uses that project's own color.
 5. **Talks and podcasts:** one embedded featured video (lazy: a thumbnail-click facade, no YouTube iframe until clicked) plus up to 3 featured cards, and "All N talks & podcasts →".
-6. **Series:** cards from `site.yml` with the latest item.
+6. **Series:** one block each from `site.yml`. The latest item arrives in M6.
 7. **Featured projects** (carousel or other rotating presentation): §6.5.
-8. **Latest:** 3 videos plus 3 posts, interleaved by date, linking out.
+8. **Latest** (arrives in M6): 3 videos plus 3 posts, interleaved by date, linking out.
 9. **Invite band:** formats list and a CTA to /speaking.
-10. **Promotion popup** ("Stakeholder Ping" for DDDnD): once per visit (sessionStorage), dismissible, reachable by keyboard, respects reduced motion, and never covers primary CTAs on mobile.
+10. **Promotion popup** ("Stakeholder Ping" for DDDnD): on every page except contact and speaking, once per visit (sessionStorage), dismissible, reachable by keyboard, respects reduced motion, and never covers primary CTAs on mobile.
 
 *Acceptance:* every section renders from content or config with no hard-coded items. Removing all `featured` flags degrades gracefully, for example to latest.
 

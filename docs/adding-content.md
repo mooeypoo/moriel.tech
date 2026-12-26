@@ -60,7 +60,8 @@ In [`content/site.yml`](../content/site.yml):
 
 - `promote:` is the one project promoted everywhere.
 - `home.projects.featured` and `home.talks.featured` are lists of file names. The order you write is the order you see, and the rest follow, newest first.
-- On `/talks`, the first featured talk with a YouTube video is the big one at the top.
+- `home.projects.mode` can also be `latest` (newest first) or `random` (a new order on every visit).
+- On `/talks` and the homepage, the first featured talk with a YouTube video is the big one at the top.
 
 ## Change the popup text
 
@@ -73,6 +74,8 @@ popup:
 ```
 
 A project can have different words for each era, under `popupEras:`. DDDnD does.
+
+The popup comes once per visit, after about nine seconds. It waits while it would cover a button or the promotion itself, and it never appears on the contact or speaking pages.
 
 ## If something is wrong
 

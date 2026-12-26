@@ -136,3 +136,14 @@
   background: none;
   color: #6ee3ff;
 }
+
+/* The promotion popup */
+.efuture .popup {
+  background: #051625;
+  color: #d9f6ff;
+  border: 1px solid #6ee3ff;
+  border-radius: 18px 2px;
+}
+.efuture .popup-title {
+  font-weight: 700;
+}

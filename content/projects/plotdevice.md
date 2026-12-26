@@ -18,7 +18,6 @@ promo:
     and no AI.
   art: [/img/plotdevice-board.webp]
   artAlt: The Plot Device story board, with cards sorted into Beginning, Middle and End
-  # TODO(Moriel): the popup text is a draft for you to edit.
   popup:
     title: A quiet word
     text: Got a story in you? Try my writing app, Plot Device.

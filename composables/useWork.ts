@@ -4,7 +4,7 @@ import type { Site } from '~/utils/site'
 /** Every project: featured ones first, then newest first. */
 export async function useProjects(site: Site) {
   const { data } = await useAsyncData('projects', () => queryCollection('projects')
-    .select('path', 'title', 'tagline', 'group', 'status', 'url', 'detail', 'added', 'cover', 'coverAlt', 'coverTall')
+    .select('path', 'title', 'tagline', 'group', 'status', 'url', 'detail', 'added', 'cover', 'coverAlt', 'coverTall', 'themes')
     .where('draft', '=', false).order('added', 'DESC').all())
   return featuredFirst(data.value ?? [], site.home.projects.featured)
 }
@@ -12,7 +12,7 @@ export async function useProjects(site: Site) {
 /** Every talk: featured ones first, then the most recently given. */
 export async function useTalks(site: Site) {
   const { data } = await useAsyncData('talks', () => queryCollection('talks')
-    .select('path', 'title', 'description', 'deliveries', 'cover', 'coverAlt', 'coverTall').where('draft', '=', false).all())
+    .select('path', 'title', 'description', 'deliveries', 'cover', 'coverAlt', 'coverTall', 'themes').where('draft', '=', false).all())
   const latest = (t: { deliveries: { date: string }[] }) => t.deliveries.map(d => d.date).sort().at(-1)!
   return featuredFirst([...data.value ?? []].sort((a, b) => latest(b).localeCompare(latest(a))), site.home.talks.featured)
 }
@@ -72,5 +72,41 @@ export function useWorkMeta(title: string, description: string, cover?: string) 
   useSeoMeta({
     title, ogTitle: title, description, ogDescription: description,
     ...(cover && { ogImage: `https://moriel.tech${cover}`, ogImageAlt: title, twitterCard: 'summary_large_image' as const }),
+  })
+}
+
+/** The featured talk to watch first, and the other featured ones. */
+export function pickTalks(talks: Talk[], site: Site) {
+  const featured = talks.slice(0, site.home.talks.featured.length || 4)
+  const star = featured.find(t => youtubePlayer(mainDelivery(t.deliveries).video)) ?? featured[0]!
+  return { star, given: mainDelivery(star.deliveries), others: featured.filter(t => t !== star) }
+}
+
+/** The homepage's projects, as `home.projects` in site.yml asks. The promoted one has its own band. */
+export function pickProjects(projects: Project[], site: Site) {
+  const { mode, featured, count } = site.home.projects
+  const pool = projects.filter(p => p.path !== site.promoted.path && p.group !== 'archive')
+  const chosen = pool.filter(p => featured.includes(p.path.split('/').pop()!))
+  if (mode === 'chosen' && chosen.length) return chosen.slice(0, count)
+  const newest = [...pool].sort((a, b) => b.added.localeCompare(a.added))
+  // "random" is shuffled in the browser, so the built page stays the same for everybody.
+  return mode === 'random' ? newest : newest.slice(0, count)
+}
+
+/** What I work on, each theme with a few examples. */
+export async function useThemes(talks: Talk[], projects: Project[], site: Site) {
+  const { data } = await useAsyncData('themes', () => queryCollection('themes').select('path', 'title', 'blurb', 'order').order('order', 'ASC').all())
+  const used = new Set<string>() // an example appears under one theme only
+  return (data.value ?? []).map(({ path, title, blurb }) => {
+    const slug = path.split('/').pop()!
+    const has = (item: { themes: string[], path?: string }) => item.themes.includes(slug) && !used.has(item.path ?? '')
+    const examples = [
+      ...site.series.filter(has).map(s => ({ kind: 'Series', title: s.title, to: s.links[0]!.url })),
+      ...projects.filter(has).slice(0, 2).map(p => ({ kind: 'Project', title: p.title, to: p.detail ? p.path : p.url })),
+      ...talks.filter(has).slice(0, 2).map(t => ({ kind: t.deliveries[0]!.format === 'podcast' ? 'Podcast' : 'Talk', title: t.title, to: t.path })),
+    ]
+    const shown = examples.slice(0, 3)
+    shown.forEach(e => used.add(e.to))
+    return { title, blurb, examples: shown }
   })
 }

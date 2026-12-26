@@ -8,10 +8,13 @@ Everything you'd normally change is in `content/`. You can edit it on GitHub, an
 
 **Adding a talk, podcast or project?** Follow [Adding things to the site](docs/adding-content.md).
 
+**What's still to do?** See the [to-do list](docs/todo.md).
+
 | I want to… | Do this |
 |---|---|
 | **Promote another project** | Change `promote:` in `content/site.yml`, for example to `plotdevice` |
 | **Change the homepage opening** | Edit `hero:` in `content/site.yml` |
+| **Change the series on the homepage** | Edit `series:` in `content/site.yml` |
 | **Change the menu, social links or "As seen at"** | Edit the lists in `content/site.yml` |
 | **Edit a project** | Edit its file in `content/projects/` |
 | **Add a project** | Run `npm run new project "My project"`, or copy `content/projects/_template.md`. The file name becomes its address |

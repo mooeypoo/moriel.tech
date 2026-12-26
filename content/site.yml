@@ -34,6 +34,20 @@ seenAt:
   - Maintainable
   - Adventures in DevOps
 
+# The first link is the main one. "themes" lists the series under "What I work on".
+series:
+  - title: The Physics of Software
+    blurb: Real physics, and what it says about your codebase.
+    themes: [architecture]
+    links:
+      - { label: Watch the episodes, url: https://www.youtube.com/playlist?list=PLPFBrKa08O-8 }
+      - { label: Read the essays, url: https://blog.moriel.tech/physics-of-software/ }
+  - title: Engineering at Speed
+    blurb: Engineering judgment for a fast-moving industry.
+    themes: [speed]
+    links:
+      - { label: Read the series, url: https://blog.moriel.tech/engineering-at-speed/ }
+
 nav:
   - { label: Talks, url: /talks }
   - { label: Projects, url: /projects }

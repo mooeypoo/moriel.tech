@@ -194,3 +194,17 @@
   border: 3px outset #eee;
   padding: 0.35rem 0.8rem;
 }
+
+/* The promotion popup */
+.e1997 .popup {
+  background: #c0c0c0;
+  color: #000;
+  border: 4px outset #eee;
+  text-align: left;
+}
+.e1997 .popup a {
+  color: #00c;
+}
+.e1997 .popup-title {
+  font-weight: 700;
+}
