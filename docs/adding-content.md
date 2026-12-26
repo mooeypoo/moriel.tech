@@ -101,6 +101,10 @@ You can send people straight to one kind of request, for example `moriel.tech/sp
 
 They are plain text files: `content/pages/about.md` and `content/pages/now.md`. Each `##` heading becomes a section on the page. On the Now page, change `updated:` when you edit it.
 
+## Links to other sites
+
+They open in a new tab by themselves, wherever you write them. Links within the site don't.
+
 ## Change an era
 
 Every era shows the same content, so you never add anything twice. What is special to an era is in its own folder, like `eras/1997/`:
