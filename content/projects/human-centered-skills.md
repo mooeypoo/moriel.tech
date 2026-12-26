@@ -3,6 +3,7 @@ title: human-centered-skills
 tagline: Skills that help AI agents question what software assumes about people.
 group: experiments
 status: live
+draft: true # hidden until it's ready, see docs/todo.md
 url: https://github.com/mooeypoo/human-centered-skills
 added: "2026-03-11"
 themes: [ai, localization]

@@ -100,9 +100,31 @@ test('project cards fill every row, whatever the filter', async ({ page }) => {
   }
 })
 
+test('words on a colored tile always fit, even the longest tagline', async ({ page }) => {
+  for (const width of [1440, 900, 390, 320]) {
+    await page.setViewportSize({ width, height: 900 })
+    await open(page, '/projects')
+    await page.evaluate(() => document.fonts.ready)
+    const cut = await page.locator('.pic.words').evaluateAll(tiles => tiles.filter((tile) => {
+      const words = tile.firstElementChild!
+      const fits = () => words.getBoundingClientRect().height <= tile.getBoundingClientRect().height + 1
+      if (!fits()) return true
+      // The longest tagline a project can have.
+      words.textContent = 'An unusually thorough tagline that uses all of the hundred and twenty characters a project is ever allowed to have here.'
+      tile.classList.add('long')
+      return !fits()
+    }).length)
+    expect(cut, `at ${width}px`).toBe(0)
+  }
+})
+
 test('drafts are nowhere on the site', async ({ request }) => {
-  expect((await request.get('/projects/rtl-works')).status()).toBe(404)
-  for (const path of ['/', '/projects', '/projects/rtl-wtf']) expect(await (await request.get(path)).text(), path).not.toContain('/projects/rtl-works')
+  const drafts = ['projects', 'talks'].flatMap(folder => files(folder).filter(f => isDraft(folder, f)).map(f => `/${folder}/${f.slice(0, -3)}`))
+  for (const draft of drafts) expect((await request.get(draft)).status(), draft).toBe(404)
+  for (const path of ['/', '/projects', '/talks', '/projects/rtl-wtf', '/projects/what-ai-assumes', '/sitemap.xml', '/llms.txt']) {
+    const text = await (await request.get(path)).text()
+    for (const draft of drafts) expect(text, path).not.toContain(draft)
+  }
 })
 
 test('the posters move with the buttons and stop at both ends', async ({ page }) => {
