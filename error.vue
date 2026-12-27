@@ -3,7 +3,7 @@ import type { NuxtError } from '#app'
 
 const props = defineProps<{ error: NuxtError }>()
 const title = computed(() => props.error.statusCode === 404 ? 'Page not found' : 'Something broke')
-useHead({ title })
+useHead({ title, meta: [{ name: 'robots', content: 'noindex' }] })
 </script>
 
 <template>

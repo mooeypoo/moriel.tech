@@ -114,6 +114,7 @@ export const siteSchema = z.object({
     }),
     talks: z.object({ featured: z.array(z.string()) }),
   }),
+  description: z.string().max(160),
   hero: z.object({ headline: z.string(), lead: z.string(), method: z.string(), credibility: z.string() }),
   seenAt: z.array(z.string()),
   series: z.array(z.object({

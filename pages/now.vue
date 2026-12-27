@@ -3,7 +3,7 @@ const { data } = await useContent('now', () => queryCollection('pages').path('/p
 const now = data.value!
 const { start, sections } = pageSections(now)
 const updated = new Date(`${now.updated}T12:00:00Z`).toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' })
-useWorkMeta(now.title, now.description)
+useWorkMeta('What Moriel Schottlender is doing now', now.description)
 </script>
 
 <template>

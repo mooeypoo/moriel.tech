@@ -30,16 +30,19 @@ export default defineNuxtConfig({
     head: {
       htmlAttrs: { lang: 'en' },
       title: 'Moriel Schottlender',
-      titleTemplate: '%s · moriel.tech',
       meta: [
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
         { property: 'og:type', content: 'website' },
         { property: 'og:site_name', content: 'Moriel Schottlender' },
+        { property: 'og:locale', content: 'en_US' },
         { name: 'twitter:card', content: 'summary_large_image' },
+        { name: 'twitter:creator', content: '@mooeypoo' },
         ...(isPreview ? [{ name: 'robots', content: 'noindex, nofollow' }] : []),
       ],
       link: [
-        { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
+        { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico', sizes: '32x32' },
+        { rel: 'icon', type: 'image/png', href: '/icon-192.png', sizes: '192x192' },
+        { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
         { rel: 'alternate', type: 'application/rss+xml', title: 'Moriel Writes Tech', href: 'https://blog.moriel.tech/rss.xml' },
         { rel: 'preload', as: 'font', type: 'font/woff2', href: '/fonts/Anybody.woff2', crossorigin: '' },
         { rel: 'preload', as: 'font', type: 'font/woff2', href: '/fonts/FamiljenGrotesk.woff2', crossorigin: '' },

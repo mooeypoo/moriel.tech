@@ -1,7 +1,7 @@
 ---
 title: About
 heading: Hi, I'm Moriel
-description: Who Moriel Schottlender is, other writing, and thanks.
+description: Moriel Schottlender is a Principal Software Engineer at the Wikimedia Foundation, with about 20 years in software and a physics degree.
 photos:
   - file: /img/speaker/moriel-formal.jpg
     alt: Moriel Schottlender, with short red hair and dark-framed glasses, looking at the camera

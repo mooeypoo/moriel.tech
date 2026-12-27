@@ -3,8 +3,8 @@ const { isToday, skin } = useEra()
 const { data } = await useContent('about', () => queryCollection('pages').path('/pages/about').first())
 const about = data.value!
 const { start, sections } = pageSections(about)
-useWorkMeta('About Moriel Schottlender', about.description)
-await usePerson(await useSite())
+useWorkMeta('About Moriel Schottlender', about.description, { main: true })
+useFacts(await usePerson(await useSite(), 'about'))
 </script>
 
 <template>

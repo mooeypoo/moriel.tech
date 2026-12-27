@@ -14,7 +14,8 @@ const facts = { Kind: GROUPS[project.group].label, Status: { live: 'Live', beta:
 /** Three more: the same group first. */
 const more = projects.filter(p => p.path !== path && p.group !== 'archive')
   .sort((a, b) => Number(b.group === project.group) - Number(a.group === project.group)).slice(0, 3)
-useWorkMeta(project.title, project.tagline, project.cover, project.coverAlt)
+useWorkMeta(project.title, project.tagline, project)
+useBreadcrumb('Projects', project.title)
 </script>
 
 <template>

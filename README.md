@@ -57,6 +57,7 @@ npm test           # lint, types, and browser tests against the build
 | `eras/` | One folder per retro era: its frame and its styles |
 | `scripts/fetch-latest.ts` | Gets the newest posts and videos before each build |
 | `scripts/make-pictures.ts` | Makes phone-sized, tiny (for 1992) and shareable copies of every cover before each build |
+| `scripts/make-share-cards.ts` | Draws the picture that shared links show, for pages without a wide picture |
 | `scripts/check-links.ts` | Stops the build when a link inside the site is broken |
 | `netlify/functions/` | The daily check for new posts and videos |
 | `composables/useEra.ts` | Which era is showing |
