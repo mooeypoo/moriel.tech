@@ -1,7 +1,7 @@
 ---
 title: 33 Seconds
 tagline: An unofficial pixel-art fan game. Every thirty-three seconds, the fleet jumps.
-group: playground
+group: games
 status: live
 url: https://33seconds.netlify.app
 added: "2026-09-20"
