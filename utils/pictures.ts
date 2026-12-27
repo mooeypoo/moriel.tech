@@ -8,6 +8,9 @@ export const smallCopy = (src: string) => src.replace(/^\/img\/(.*)\.\w+$/, '/im
 /** For links shared on social sites: a JPEG, because not all of them show WebP. */
 export const shareCopy = (src: string) => src.replace(/^\/img\/(.*)\.\w+$/, '/img/share/$1.jpg')
 
+/** For 1992: 96 pixels wide. While you work on the site it's the whole picture, because a new one has no copy yet. */
+export const tinyCopy = (src: string) => import.meta.dev ? src : src.replace(/^\/img\/(.*)\.(webp|jpe?g|png)$/, '/img/tiny/$1.webp')
+
 /** Lets the browser choose. While you work on the site there's no choice, because a new picture has no small copy yet. */
 export const choices = (src: string, sizes = '(max-width: 800px) 92vw, 45vw') => import.meta.dev || src.endsWith('.svg')
   ? {}

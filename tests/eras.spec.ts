@@ -445,8 +445,8 @@ test('nothing keeps moving for more than five seconds, unless there is a way to 
   for (const era of ['today', ...ERAS.filter(e => e !== 'today')]) {
     await open(page, '/', era)
     const endless = await page.evaluate(() => document.getAnimations().filter(a => Number(a.effect!.getComputedTiming().endTime) > 5000).length)
-    // The slow photo of 1992 has no button, on purpose: it takes ten seconds, once.
-    expect(endless, era).toBe(era === '1997' || era === '1992' ? 1 : 0)
+    // The slow pictures of 1992 have no button, on purpose: each takes ten seconds, once.
+    expect(endless, era).toBe({ 1992: 2, 1997: 1 }[era] ?? 0)
   }
   await open(page, '/', '1997')
   const sign = page.getByAltText('Under construction')
@@ -467,14 +467,34 @@ test('with reduced motion, nothing moves in any era', async ({ browser }) => {
   expect(await page.getByAltText('Under construction').evaluate(img => (img as HTMLImageElement).currentSrc)).toContain('still')
 })
 
-test('eras without pictures link to them and say what they show', async ({ page, request }) => {
-  for (const era of ['1989', '1992']) {
-    await open(page, '/projects/dddnd', era)
-    await expect(page.locator('main img:visible')).toHaveCount(0)
-    await expect(page.locator('.r-file')).toContainText('gold castle emblem')
-    expect((await request.get((await page.getByRole('link', { name: 'Picture' }).getAttribute('href'))!)).ok()).toBe(true)
-  }
+test('1989 links to pictures and says what they show', async ({ page, request }) => {
+  await open(page, '/projects/dddnd', '1989')
+  await expect(page.locator('main img:visible')).toHaveCount(0)
+  await expect(page.locator('.r-file')).toContainText('gold castle emblem')
+  expect((await request.get((await page.getByRole('link', { name: 'Picture' }).getAttribute('href'))!)).ok()).toBe(true)
 })
+
+for (const [path, count] of [['/projects/dddnd', 1], ['/talks/wait-tahw', 1], ['/about', 2], ['/', 2]] as const) {
+  test(`the pictures on ${path} load slowly in 1992, once you can see them`, async ({ page }) => {
+    await open(page, path, '1992')
+    const pictures = page.locator('main .r-slow')
+    await expect(pictures).toHaveCount(count)
+    await expect(page.locator('.r-file')).toHaveCount(0)
+    for (const picture of await pictures.all()) {
+      await picture.scrollIntoViewIfNeeded()
+      await expect(picture).toHaveClass(/loading/)
+      await expect(picture).toContainText('Loading image…')
+      const img = picture.locator('img')
+      await expect(img).toHaveAttribute('alt', /\w+ \w+/)
+      // Tiny, and stretched.
+      await expect.poll(() => img.evaluate(el => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0)
+      expect(await img.evaluate(el => (el as HTMLImageElement).naturalWidth)).toBeLessThanOrEqual(96)
+      expect((await img.boundingBox())!.width).toBeGreaterThan(150)
+      await img.evaluate(el => el.getAnimations()[0]!.finish())
+      await expect(picture).not.toContainText('Loading')
+    }
+  })
+}
 
 test('the Flash intro can be skipped', async ({ page }) => {
   await open(page, '/', '2000')
@@ -700,13 +720,13 @@ test('the picture of 1992 takes ten seconds, gets stuck, and finishes', async ({
     return Math.round(Number(/([\d.]+)%/.exec(getComputedStyle(img).clipPath)?.[1] ?? 0))
   }, ms)
   const top = (await page.locator('main h1').boundingBox())!.y
-  await expect(page.getByText('Loading image…')).toBeVisible()
+  await expect(page.locator('.r-hero .r-slow p')).toHaveText('Loading image…')
   expect(await missingAt(0)).toBe(100)
   expect(await missingAt(4500)).toBe(48)
   expect(await missingAt(6500)).toBe(48)
   expect(await missingAt(9000)).toBeLessThan(20)
   await missingAt(9950)
-  await expect(page.getByText('Loading image…')).toHaveCount(0)
+  await expect(page.locator('.r-hero .r-slow p')).toHaveCount(0)
   expect(await picture.evaluate(img => img.getAnimations().length)).toBe(0)
   expect((await page.locator('main h1').boundingBox())!.y).toBe(top)
 })

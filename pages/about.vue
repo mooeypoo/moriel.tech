@@ -33,7 +33,7 @@ await usePerson(await useSite())
 .retro .photos { margin: 1rem 0; }
 .retro .photos img { width: min(200px, calc(50% - .5rem)); height: auto; aspect-ratio: 1; object-fit: cover; }
 
-/* 1989 and 1992 have links in place of pictures. */
+/* 1989 has links in place of pictures. */
 .retro .photos:has(.r-file) { display: block; }
 .today .opening { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: clamp(28px, 4vw, 64px); padding: clamp(40px, 5vw, 80px) var(--pad) clamp(56px, 7vw, 112px); }
 .today .photos { display: grid; gap: 20px; align-content: start; }

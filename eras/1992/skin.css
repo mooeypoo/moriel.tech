@@ -33,26 +33,48 @@
   font-size: 1.5rem;
   margin: 1.4rem 0 0.5rem;
 }
-.e1992 img:not(.r-me) {
+.e1992 img:not(.r-slow img) {
   display: none;
 }
 
-/* My photo, arriving a few lines at a time over a slow connection */
+/* Pictures, arriving a few lines at a time over a slow connection */
 .e1992 .r-slow {
-  min-height: 236px;
-  margin-top: 1.2rem;
+  margin: 1.2rem 0;
 }
 .e1992 .r-frame {
-  width: 202px;
-  height: 202px;
+  display: inline-block;
+  max-width: 100%;
   border: 1px solid #000;
+  vertical-align: top;
 }
-.e1992 .r-me {
+.e1992 .r-slow img {
   display: block;
+  max-width: 100%;
+  height: auto;
   animation: arrive 10s;
 }
+.e1992 .waiting img {
+  animation-play-state: paused;
+}
+
+/* The words have their own line, so nothing moves when they go. */
+.e1992 .r-slow {
+  position: relative;
+  padding-bottom: 1.8rem;
+}
 .e1992 .r-slow p {
-  margin: 0.4rem 0 0;
+  position: absolute;
+  bottom: 0;
+  margin: 0;
+}
+.e1992 .photos .r-slow {
+  flex: 0 1 min(202px, calc(50% - 0.5rem));
+  margin: 0;
+}
+.e1992 .photos .r-slow img {
+  width: 200px;
+  aspect-ratio: 1;
+  object-fit: cover;
 }
 @keyframes arrive {
   0% {
@@ -71,7 +93,7 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .e1992 .r-me {
+  .e1992 .r-slow img {
     animation: none;
   }
   .e1992 .r-slow p {
