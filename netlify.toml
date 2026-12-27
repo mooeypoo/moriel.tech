@@ -4,3 +4,29 @@
 
 [build.environment]
   NODE_VERSION = "24"
+
+# The old credits page now lives on the About page.
+[[redirects]]
+  from = "/credits"
+  to = "/about#credits-and-thanks"
+  status = 301
+
+# Browsers must always check for the newest copy of the file that removes the old offline cache.
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+# Files with a hash in their name never change. Fonts almost never do. Pictures are checked once a day.
+[[headers]]
+  for = "/_nuxt/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
+[[headers]]
+  for = "/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"

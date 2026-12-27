@@ -1,32 +1,16 @@
-<template>
-  <v-app theme="dark">
-    <h1 v-if="error?.statusCode === 404">
-      {{ pageNotFound }}
-    </h1>
-    <h1 v-else>
-      {{ otherError }}
-    </h1>
-    <NuxtLink to="/">
-      Home page
-    </NuxtLink>
-  </v-app>
-</template>
-
 <script setup lang="ts">
-const props = defineProps<{
-  error: { statusCode?: number; message?: string } | null
-}>()
+import type { NuxtError } from '#app'
 
-const pageNotFound = '404 Not Found'
-const otherError = 'An error occurred'
-
-useHead({
-  title: props.error?.statusCode === 404 ? pageNotFound : otherError,
-})
+const props = defineProps<{ error: NuxtError }>()
+const title = computed(() => props.error.statusCode === 404 ? 'Page not found' : 'Something broke')
+useHead({ title, meta: [{ name: 'robots', content: 'noindex' }] })
 </script>
 
-<style scoped>
-h1 {
-  font-size: 20px;
-}
-</style>
+<template>
+  <div class="today">
+    <main class="page">
+      <h1>{{ title }}</h1>
+      <p><a href="/">Go to the main page</a></p>
+    </main>
+  </div>
+</template>

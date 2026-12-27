@@ -1,0 +1,148 @@
+/* Shared by the retro eras: layout safety, and the parts every skin has. */
+.retro {
+  min-height: 100vh;
+  overflow-x: clip;
+}
+.retro table {
+  border-collapse: collapse;
+}
+.retro .r-lens {
+  font:
+    400 0.95rem/1.5 system-ui,
+    sans-serif;
+  padding: 0.55rem 1rem;
+  text-align: center;
+}
+.retro .r-lens button {
+  font: inherit;
+  font-weight: 700;
+  color: inherit;
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 0.25rem;
+}
+.retro :focus-visible {
+  outline: 3px solid currentcolor;
+  outline-offset: 2px;
+}
+.retro pre {
+  margin: 0;
+  overflow: hidden;
+}
+.retro small {
+  font-size: 0.9em;
+}
+@media (max-width: 640px) {
+  .retro .r-talks table,
+  .retro .r-talks tbody,
+  .retro .r-talks tr,
+  .retro .r-talks td {
+    display: block;
+  }
+  .retro .r-talks thead {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+  .retro .r-talks tr {
+    padding: 0.5rem 0;
+  }
+  .retro .r-talks td {
+    border: 0 !important;
+    padding: 0.1rem 0.5rem !important;
+  }
+}
+.retro main:focus {
+  outline: 0;
+}
+.retro .r-lens {
+  text-wrap: balance;
+}
+.retro footer ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.retro footer {
+  padding-bottom: 110px !important;
+}
+.retro label {
+  display: block;
+  margin: 1rem 0 0.3rem;
+}
+.retro input:not([type="range"], [type="radio"]),
+.retro select,
+.retro textarea {
+  width: 100%;
+  max-width: 36rem;
+  font: inherit;
+  padding: 0.4rem;
+}
+
+.retro fieldset {
+  min-width: 0;
+  margin: 1.2rem 0;
+}
+.retro .choice label {
+  display: inline-block;
+  margin: 0.3rem 1.2rem 0.3rem 0;
+}
+.retro .choice input {
+  margin: 0 0.4rem 0 0;
+}
+.retro .photos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.retro .photos figure {
+  margin: 0;
+}
+.retro .photos img {
+  width: 200px;
+}
+
+/* Pictures in lists stay small, except where a skin says otherwise. */
+.retro li img {
+  width: 220px;
+  height: 124px;
+  object-fit: cover;
+  object-position: top;
+}
+
+.retro header picture img {
+  height: auto;
+}
+
+/* A mark for the page you're on. */
+.retro nav a[aria-current="page"] {
+  font-weight: 700;
+}
+
+/* The title at the top leads home, and looks like a title. */
+.retro .r-title a,
+.retro .r-banner a,
+.retro .f-title a {
+  color: inherit;
+  text-decoration: none;
+}
+.retro .r-title a:hover,
+.retro .r-banner a:hover,
+.retro .f-title a:hover {
+  text-decoration: underline;
+}
+
+/* An address without a page: the way to the real site has to stand out from the joke. */
+.retro .r-real {
+  max-width: 40rem;
+  margin: 1.2rem 0;
+  padding: 0.4rem 1rem;
+  border: 2px solid currentcolor;
+}
+.retro .r-asked {
+  overflow-wrap: anywhere;
+}

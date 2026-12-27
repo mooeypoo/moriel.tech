@@ -1,0 +1,310 @@
+/* 1997: somebody's home page */
+.e1997 {
+  background: #000 url("/img/starfield.jpg");
+  color: #fff;
+  font:
+    400 1.06rem/1.4 "Times New Roman",
+    Times,
+    serif;
+  text-align: center;
+  padding-bottom: 110px;
+}
+.e1997 .r-lens {
+  background: #ff0;
+  color: #000;
+  font-family: inherit;
+}
+.e1997 .r-lens button {
+  color: #00c;
+}
+.e1997 a {
+  color: #6cf;
+}
+.e1997 a:visited {
+  color: #f9f;
+}
+.e1997 .r-spot img {
+  margin: 0.4rem auto;
+}
+.e1997 .r-title {
+  font:
+    italic 700 clamp(2rem, 6vw, 3.4rem)/1.1 "Comic Sans MS",
+    "Comic Neue",
+    cursive;
+  color: #ff0;
+  text-shadow: 3px 3px #f0f;
+  margin: 1.4rem 0 1rem;
+}
+.e1997 .r-top img {
+  margin: 0 auto 0.8rem;
+}
+.e1997 .r-me {
+  border: 6px outset #ccc;
+}
+.e1997 .r-marquee {
+  background: #00f;
+  color: #fff;
+  font-weight: 700;
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 0.3rem 0;
+  margin: 0.6rem 0 1rem;
+}
+.e1997 .r-marquee span {
+  display: inline-block;
+  padding-left: 100%;
+  animation: mq 22s linear infinite;
+}
+@keyframes mq {
+  to {
+    transform: translateX(-100%);
+  }
+}
+.e1997 nav {
+  width: min(900px, calc(100% - 16px));
+  margin: auto;
+  font-size: 1.15rem;
+  padding: 0 12px;
+  line-height: 1.9;
+  background: #000;
+  border: 4px ridge #c0c0c0;
+}
+.e1997 main {
+  width: min(900px, calc(100% - 16px));
+  margin: 1.2rem auto;
+  padding: 0 14px 14px;
+  background: #000038;
+  border: 7px ridge #c0c0c0;
+}
+.e1997 h1 {
+  color: #0f0;
+  font-size: 2.4rem;
+  margin: 1.4rem 0 0.6rem;
+}
+.e1997 h2 {
+  color: #0ff;
+  font-size: 1.4rem;
+  margin: 0 0 0.6rem;
+  padding: 0.25rem 0.5rem;
+  background: #606;
+}
+.e1997 main table {
+  width: 100%;
+  border: 4px ridge #ccc;
+  border-collapse: separate;
+  border-spacing: 3px;
+  background: #006;
+  margin: 1.2rem 0;
+}
+.e1997 main td,
+.e1997 main th {
+  border: 2px ridge #ccc;
+  padding: 0.6rem;
+  vertical-align: top;
+}
+.e1997 main th {
+  background: #606;
+  color: #ff0;
+}
+.e1997 li img,
+.e1997 .r-spot img,
+.e1997 article img {
+  border: 3px ridge #ccc;
+  margin: 0.4rem 0;
+  max-width: 100%;
+}
+.e1997 ul {
+  padding-left: 1.3rem;
+  text-align: left;
+}
+.e1997 li {
+  margin: 0.6rem 0;
+}
+.e1997 dt {
+  color: #ff0;
+  font-weight: 700;
+}
+.e1997 dd {
+  margin: 0 0 0.8rem;
+}
+.e1997 a.k-btn {
+  display: inline-block;
+  background: #c0c0c0;
+  color: #000;
+  border: 3px outset #eee;
+  padding: 0.35rem 0.8rem;
+  text-decoration: none;
+  font-weight: 700;
+}
+.e1997 .r-count {
+  background: #000;
+  color: #f33;
+  border: 3px inset #999;
+  font:
+    700 1.3rem/1 "Courier New",
+    monospace;
+  padding: 0.2rem 0.4rem;
+  letter-spacing: 0.2em;
+}
+.e1997 article {
+  text-align: left;
+}
+.e1997 aside {
+  text-align: left;
+  border: 4px ridge #ccc;
+  background: #006;
+  padding: 0.4rem 1rem;
+  margin: 1.5rem 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .e1997 .r-marquee {
+    white-space: normal;
+    padding: 0.3rem 12px;
+  }
+  .e1997 .r-marquee span {
+    padding: 0;
+  }
+}
+.e1997 footer ul {
+  justify-content: center;
+}
+.e1997 footer li {
+  margin: 0;
+}
+.e1997 form {
+  text-align: left;
+  max-width: 36rem;
+  margin: auto;
+}
+.e1997 button.k-btn {
+  font: inherit;
+  font-weight: 700;
+  background: #c0c0c0;
+  color: #000;
+  border: 3px outset #eee;
+  padding: 0.35rem 0.8rem;
+}
+
+/* The promotion popup */
+.e1997 .popup {
+  background: #c0c0c0;
+  color: #000;
+  border: 4px outset #eee;
+  text-align: left;
+}
+.e1997 .popup a {
+  color: #00c;
+}
+.e1997 .popup-title {
+  font-weight: 700;
+}
+
+.e1997 .photos {
+  justify-content: center;
+}
+
+/* Links at the end sit on black, not on stars. */
+.e1997 .r-end,
+.e1997 > footer {
+  width: min(900px, calc(100% - 16px));
+  margin: 0 auto;
+  padding: 0.2rem 12px 0.8rem;
+  background: #000;
+  border: 4px ridge #c0c0c0;
+}
+.e1997 > footer {
+  margin-top: 1.2rem;
+  padding-bottom: 0.8rem !important;
+}
+.e1997 .r-stop {
+  margin: 0 0 0.9rem;
+}
+.e1997 .r-stop button {
+  font: inherit;
+  background: #c0c0c0;
+  color: #000;
+  border: 3px outset #eee;
+}
+.e1997 .stopped .r-marquee {
+  white-space: normal;
+  padding-inline: 12px;
+}
+.e1997 .stopped .r-marquee span {
+  padding: 0;
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .e1997 .r-stop {
+    display: none;
+  }
+}
+
+/* A rainbow divider under every page title and the homepage opening */
+.e1997 h1::after,
+.e1997 .r-hero::after {
+  content: "";
+  display: block;
+  height: 5px;
+  margin-top: 0.7rem;
+  background: linear-gradient(90deg, #f00, #f90, #ff0, #0f0, #0ff, #00f, #f0f);
+}
+.e1997 .r-hero h1::after {
+  content: none;
+}
+
+/* Every section is a table cell */
+.e1997 main section section,
+.e1997 .r-hero ~ section,
+.e1997 .speaking > section,
+.e1997 .about > section {
+  border: 3px ridge #c0c0c0;
+  background: #000;
+  padding: 6px;
+  margin: 12px 0 0;
+}
+.e1997 section .r-act {
+  text-align: center;
+}
+.e1997 .r-projects ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.e1997 .r-projects li {
+  margin: 0;
+  border: 2px ridge #c0c0c0;
+  background: #006;
+  padding: 0.6rem;
+  text-align: center;
+}
+.e1997 .r-projects li img {
+  margin: 0 auto 0.5rem;
+}
+.e1997 .r-projects li:last-child:nth-child(odd) {
+  grid-column: 1/-1;
+}
+.e1997 .r-spot img {
+  margin: 0.5rem auto;
+}
+.e1997 table.r-ring {
+  margin: 0 auto;
+  border: 4px outset #c0c0c0;
+  background: #006;
+}
+.e1997 .r-ring td {
+  padding: 0.6rem 1.4rem;
+}
+.e1997 .r-ring b {
+  color: #ff0;
+}
+.e1997 .photos figcaption {
+  text-align: center;
+}
+@media (max-width: 640px) {
+  .e1997 .r-projects ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

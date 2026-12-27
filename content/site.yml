@@ -1,0 +1,77 @@
+# The project promoted across the site: menu button and homepage band, in every era.
+# It must be the file name of a project in content/projects/ that has a "promo" block.
+# Try: plotdevice
+promote: dddnd
+
+# A small popup that invites people to the promoted project, once per visit, in every era.
+# true shows it, false doesn't. Good for a while around an event.
+promotePopup: false
+
+# What the homepage shows. Names are file names, in the order you want them.
+# The promoted project is left out of the list by itself, so it never appears twice.
+home:
+  projects:
+    mode: chosen # chosen (the list below) | latest | random
+    count: 8
+    featured: [dddnd, wikirealms, what-ai-assumes, rtl-wtf, plotdevice, neutrality-wtf, 33-seconds, outrage-as-a-service]
+  talks:
+    featured: [evolving-wikipedia, when-knowledge-is-free, modernizing-mediawikis-monolith, wait-tahw]
+
+# What search engines and shared links say about the site. Up to 160 characters.
+description: >-
+  Talks, projects, videos and writing about the people behind software, by Moriel Schottlender,
+  Principal Software Engineer at the Wikimedia Foundation.
+
+hero:
+  headline: Software is human.
+  lead: >-
+    It's built by people, for people, and it's full of assumptions about both. I help teams see
+    the assumptions, tradeoffs and human consequences hiding in their software.
+  method: I use real experiments, a physicist's toolkit, and a bit of humor.
+  credibility: >-
+    Principal Software Engineer at the Wikimedia Foundation, with about 20 years in software and a
+    physics degree.
+
+seenAt:
+  - DDD Europe
+  - Strange Loop
+  - linux.conf.au
+  - Unicode Conference
+  - Jamstack Conf
+  - Learn with Jason
+  - Internet Archive
+  - Maintainable
+  - Adventures in DevOps
+
+# The first link is the main one. "themes" lists the series under "What I work on".
+series:
+  - title: The Physics of Software
+    blurb: Real physics, and what it says about your codebase.
+    themes: [architecture]
+    links:
+      - { label: Watch the episodes, url: https://www.youtube.com/playlist?list=PLPFBrKa08O-8 }
+      - { label: Read the essays, url: https://blog.moriel.tech/physics-of-software/ }
+  - title: Engineering at Speed
+    blurb: Engineering judgment for a fast-moving industry.
+    themes: [speed]
+    links:
+      - { label: Read the series, url: https://blog.moriel.tech/engineering-at-speed/ }
+
+nav:
+  - { label: Talks, url: /talks }
+  - { label: Projects, url: /projects }
+  - { label: Videos, url: /videos }
+  - { label: About, url: /about }
+  - { label: Now, url: /now }
+
+# "me: true" adds rel="me", which proves to Mastodon and Bluesky that the account is yours.
+socials:
+  - { label: YouTube, url: https://www.youtube.com/@MorielTech }
+  - { label: LinkedIn, url: https://www.linkedin.com/in/moriel/ }
+  - { label: Bluesky, url: https://bsky.app/profile/moriel.tech, me: true }
+  - { label: Mastodon, url: https://notacult.social/@mooeypoo, me: true }
+  - { label: GitHub, url: https://github.com/mooeypoo }
+  - { label: X, url: https://x.com/mooeypoo }
+  - { label: RSS, url: https://blog.moriel.tech/rss.xml }
+
+signoff: Physics is awesome, software is human.

@@ -71,6 +71,7 @@ typings/
 # Nuxt generate
 dist
 .output
+.data
 
 # vuepress build output
 .vuepress/dist
@@ -83,9 +84,24 @@ dist
 
 # Service worker
 sw.*
+!public/sw.js
+
+# Tests
+test-results/
+playwright-report/
 
 # macOS
 .DS_Store
 
 # Vim swap files
 *.swp
+
+# The newest posts and videos, fetched before every build
+/content/latest.json
+/public/latest.json
+/public/img/latest/
+
+# Copies of pictures, made before every build
+/public/img/small/
+/public/img/tiny/
+/public/img/share/
