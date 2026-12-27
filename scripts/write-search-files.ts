@@ -1,11 +1,13 @@
 // Writes sitemap.xml for search engines and llms.txt for AI assistants, from the finished pages.
-import { rmSync, writeFileSync } from 'node:fs'
+import { renameSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { builtPages, decode } from './built-pages.ts'
 
 const site = process.argv[2] ?? '.output/public'
 // Nuxt's empty page for sites that are built in the browser. This one isn't, and search engines could list it.
 rmSync(join(site, '200.html'), { force: true })
+// Hosts show 404.html for every address without a page. It's pages/[...lost].vue.
+renameSync(join(site, 'lost.html'), join(site, '404.html'))
 const found = (html: string, pattern: RegExp) => decode(pattern.exec(html)?.[1] ?? '')
 const pages = builtPages(site).flatMap(({ path, html }) => {
   // Only pages with an address of their own. The thank-you and error pages have none.

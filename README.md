@@ -60,6 +60,7 @@ npm test           # lint, types, and browser tests against the build
 | `scripts/make-share-cards.ts` | Draws the picture that shared links show, for pages without a wide picture |
 | `scripts/check-links.ts` | Stops the build when a link inside the site is broken |
 | `netlify/functions/` | The daily check for new posts and videos |
+| `pages/[...lost].vue` | The page for addresses that don't exist. Its jokes are in `eras/<year>/Lost.vue` |
 | `composables/useEra.ts` | Which era is showing |
 | `tests/` | Every page in every era, accessibility, the slider, and that the site sets no cookies |
 
