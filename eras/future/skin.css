@@ -20,6 +20,8 @@
 .efuture .f-top > div,
 .efuture main,
 .efuture > nav,
+.efuture .f-last,
+.efuture .f-prices,
 .efuture .f-end,
 .efuture footer {
   max-width: 1120px;
@@ -47,7 +49,10 @@
   line-height: 1.15;
   letter-spacing: -0.02em;
 }
-.efuture .f-sign button {
+.efuture .f-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
   margin-left: auto;
 }
 .efuture .f-chat {
@@ -76,8 +81,11 @@
 }
 .efuture .f-top button,
 .efuture .f-end button,
+.efuture .f-last button,
+.efuture .f-prices button,
 .efuture .help-bubble button,
 .efuture .help-way-out button,
+.efuture .help-popups button,
 .efuture .help-improve button {
   min-height: 44px;
   padding: 0 16px;
@@ -91,10 +99,119 @@
 }
 .efuture .f-top button:hover,
 .efuture .f-end button:hover,
+.efuture .f-prices button:hover,
 .efuture .help-bubble button:hover,
 .efuture .help-way-out button:hover,
+.efuture .help-popups button:hover,
 .efuture .help-improve button:hover {
   background: #ffe3f3;
+}
+
+/* Popups that open other popups. The ones that are still waiting stick out behind. */
+.efuture .help-popups:not(:empty) {
+  margin: 10px 0 30px;
+  padding: 24px 20px 32px;
+  border-radius: 22px;
+  background: var(--ai);
+}
+.efuture .f-pop {
+  --step: calc(var(--left) * 5px);
+
+  display: grid;
+  max-width: 460px;
+  margin: 0 auto;
+  border: 2px solid #1d1633;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow:
+    5px 5px 0 -1px #ffe3f3,
+    5px 5px 0 1px #1d1633,
+    var(--step) var(--step) 0 -1px #e5dcff,
+    var(--step) var(--step) 0 1px #1d1633;
+  color: #1d1633;
+}
+
+/* All in the same spot, so there's always room for the tallest one. */
+.efuture .f-pop > div {
+  display: flex;
+  flex-direction: column;
+  grid-area: 1 / 1;
+  min-width: 0;
+  visibility: hidden;
+}
+.efuture .f-pop > .f-shown {
+  visibility: visible;
+}
+.efuture .f-pop .f-bar {
+  margin: 0;
+  padding: 8px 14px;
+  border-radius: 9px 9px 0 0;
+  background: #1d1633;
+  color: #fff;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.efuture .f-words,
+.efuture .f-pop .help-buttons {
+  margin: 0;
+  padding: 12px 14px;
+}
+.efuture .f-words:focus {
+  outline: 0;
+}
+.efuture .f-words p {
+  margin: 0 0 8px;
+  font-size: 1.2rem;
+  line-height: 1.35;
+}
+.efuture .f-pop .help-buttons {
+  margin-top: auto;
+  padding-top: 0;
+}
+.efuture .f-last .help-bubble {
+  max-width: 460px;
+  margin: 0 auto;
+}
+
+/* The price list */
+.efuture .f-prices > ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 14px;
+  margin: 18px 0;
+  padding: 0;
+  list-style: none;
+}
+.efuture .f-prices > ul > li {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 18px;
+  border: 1px solid #8a7fb0;
+  border-radius: 18px;
+  background: #fff;
+}
+.efuture .f-prices > ul > .f-outside {
+  border-color: #0b5d3b;
+  background: #0b5d3b;
+  color: #fff;
+}
+.efuture .f-prices h3,
+.efuture .f-prices p {
+  margin: 0;
+}
+.efuture .f-prices h3 {
+  font-size: 1.5rem;
+}
+.efuture .f-price {
+  font-weight: 600;
+}
+.efuture .f-prices .help-buttons {
+  margin-top: auto;
+}
+.efuture .f-prices .f-answer:not(:empty) {
+  background: #1d1633;
+  color: #fff;
 }
 
 /* Everything important gets a sparkle, because that means AI. */
@@ -391,6 +508,67 @@
   color: #a3123f;
 }
 
+/* Only for screen readers */
+.efuture .f-top > .f-explained,
+.efuture .f-explained {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* The flood: sentences everywhere, and the way out in the middle of them. */
+.efuture .f-flood {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+  margin: 8px 0 26px;
+}
+.efuture .f-flood span {
+  max-width: 100%;
+  padding: 7px 14px;
+  border-radius: 16px 16px 16px 3px;
+  background: #e5dcff;
+  color: #1d1633;
+  line-height: 1.35;
+}
+.efuture .f-flood span:nth-child(3n + 1) {
+  background: #ffe3f3;
+  font-size: 1.25rem;
+  rotate: -1deg;
+}
+.efuture .f-flood span:nth-child(4n + 2) {
+  background: #1d1633;
+  color: #fff;
+  font-size: 0.95rem;
+  rotate: 1deg;
+}
+.efuture .f-flood span:nth-child(5n) {
+  background: #6b2ff2;
+  color: #fff;
+  font-weight: 700;
+}
+.efuture .f-wave {
+  padding: 30px 0;
+  background: var(--ai);
+}
+.efuture .f-wave .f-flood {
+  justify-content: center;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+@media (max-width: 800px) {
+  .efuture .help-flood .f-flood span:nth-child(n + 5),
+  .efuture .f-wave .f-flood span:nth-child(n + 9) {
+    display: none;
+  }
+}
+
 /* The end: this isn't real, and the real one isn't decided. */
 .efuture .f-end {
   margin: 30px auto;
@@ -404,6 +582,14 @@
 }
 .efuture .f-end p {
   margin: 0 0 14px;
+}
+.efuture .f-end p:focus {
+  outline: 0;
+}
+.efuture .f-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 .efuture .f-end .f-main {
   min-height: 52px;
@@ -439,8 +625,8 @@
     margin: 30px 16px;
     padding: 22px 18px;
   }
-  .efuture .f-sign button {
-    margin-left: 0;
+  .efuture .f-controls {
+    margin: 6px 0 0;
   }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -3,19 +3,24 @@
  * The pretend assistant. It looks at the finished page, finds its headings, and puts a remark after some of them.
  * It only ever adds its own boxes between parts of the page. The words, links and form stay as they are.
  */
-import { ASSUMED, IMPROVED, ON_THANKS, onSections, onTitle, type Remark, type Seen } from './remarks'
+import { ASSUMED, flood, improvedMessage, isDry, ON_THANKS, onSections, onTitle, type Remark, type Seen } from './remarks'
+import Flood from './Flood.vue'
 import HelpBubble from './HelpBubble.vue'
+import Popups from './Popups.vue'
 
 defineProps<{ quiet: boolean }>()
 const emit = defineEmits<{ helped: [times: number] }>()
-const MOST = 4
+const MOST = 6
 
 const route = useRoute()
 const { leaveTo } = useWayOut()
 const bubbles = shallowRef<{ id: number, host: HTMLElement, remark: Remark }[]>([])
+const floods = shallowRef<{ id: number, host: HTMLElement, sentences: string[] }[]>([])
+const popups = shallowRef<HTMLElement>()
 const formTop = shallowRef<HTMLElement>()
 const formHelp = shallowRef<HTMLElement>()
 const improved = ref<string>()
+const better = ref('')
 const opinion = useTemplateRef('opinion')
 let hosts: HTMLElement[] = []
 let marked: Element[] = []
@@ -52,15 +57,15 @@ function look(part: Element[]): Seen {
 
 function clear() {
   bubbles.value = []
-  formTop.value = formHelp.value = improved.value = undefined
+  floods.value = []
+  popups.value = formTop.value = formHelp.value = improved.value = undefined
   hosts.forEach(h => h.remove())
   hosts = []
 }
 function readPage(main: HTMLElement) {
   const title = main.querySelector('h1')
   const form = main.querySelector('form')
-  const sections = [...main.querySelectorAll('h2')].filter(h => !h.closest('aside, form') && !h.parentElement!.querySelector('form'))
-    .filter((_, i) => i % 2 === 0).slice(0, MOST)
+  const sections = [...main.querySelectorAll('h2')].filter(h => !h.closest('aside, form') && !h.parentElement!.querySelector('form')).slice(0, MOST)
   const found = [title, form, ...sections].filter(el => el !== null)
   // Nothing new? Then keep what's there. Our own boxes also end up here, and must not start another round.
   if (found.length === marked.length && found.every((el, i) => el === marked[i]) && hosts.every(h => h.isConnected)) return
@@ -79,6 +84,17 @@ function readPage(main: HTMLElement) {
   const parts = sections.map(partOf)
   onSections(parts.map(look)).forEach((remark, i) => add(makeHost(parts[i]!.at(-1)!, 'afterend', 'help-host'), remark))
   bubbles.value = next
+  // Two sentences after the first section, three after the next one, and so on. The form's page stays dry.
+  if (!isDry(route.path)) {
+    const sentences = flood('sections', sections.reduce((sum, _, i) => sum + i + 2, 0))
+    floods.value = sections.map((heading, i) => {
+      const section = heading.parentElement!.matches('section') && heading.parentElement!.querySelectorAll('h2').length === 1
+      const after = section ? heading.parentElement! : parts[i]!.at(-1)!.nextElementSibling!
+      return { id: nextId++, host: makeHost(after, 'afterend', 'help-flood'), sentences: sentences.splice(0, i + 2) }
+    })
+  }
+  // Below the introduction, so the real page comes first.
+  if (title && route.path === '/') popups.value = makeHost(title.parentElement!, 'afterend', 'help-popups')
   emit('helped', next.length)
 
   if (form) {
@@ -89,6 +105,7 @@ function readPage(main: HTMLElement) {
 }
 
 async function improve() {
+  better.value = improvedMessage()
   improved.value = document.querySelector<HTMLTextAreaElement>('#main [name="message"]')!.value.trim() || '(nothing yet)'
   await nextTick()
   opinion.value?.focus({ preventScroll: true })
@@ -105,12 +122,14 @@ onUnmounted(clear)
 <template>
   <template v-if="!quiet">
     <Teleport v-for="b in bubbles" :key="b.id" :to="b.host"><HelpBubble :remark="b.remark" /></Teleport>
+    <Teleport v-for="f in floods" :key="f.id" :to="f.host"><Flood :sentences="f.sentences" /></Teleport>
+    <Teleport v-if="popups" :to="popups"><Popups /></Teleport>
     <Teleport v-if="formHelp" :to="formHelp">
       <button v-if="improved === undefined" type="button" class="help-star" @click="improve">Improve my message</button>
       <div v-else class="help-bubble" role="note" aria-label="A joke by the pretend AI assistant">
         <div>
           <p class="help-label">Improved! It's much longer now</p>
-          <p ref="opinion" tabindex="-1">{{ IMPROVED }}</p>
+          <p ref="opinion" tabindex="-1">{{ better }}</p>
           <p><strong>Moriel's assistant will shorten this to:</strong> “{{ improved }}”</p>
           <p>So let's just send what you wrote.</p>
           <p class="help-buttons"><button type="button" @click="keepMine">Good idea</button></p>

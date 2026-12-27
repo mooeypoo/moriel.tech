@@ -116,7 +116,7 @@ Every era shows the same content, so you never add anything twice. What is speci
 - `Top.vue` and `Bottom.vue` hold the words and jokes around the page. 1992 has only a top.
 - `skin.css` is how it looks.
 
-The future is a parody of AI, so it also has a pretend assistant. Its jokes are all in `eras/future/remarks.ts`. The assistant looks at the headings, lists, tables and pictures of whatever page it's on, so new pages get remarks by themselves. It never changes the page's own words, and it never adds anything to a message that somebody sends you.
+The future is a parody of AI, so it also has a pretend assistant. Its jokes are all in `eras/future/remarks.ts`. The assistant looks at the headings, lists, tables and pictures of whatever page it's on, so new pages get remarks by themselves. It picks them at random. To add a joke, copy a line in any of the lists. If you add a new kind of joke, describe it for screen readers in `eras/future/Explained.vue`. The typos of "Humanize" are in `eras/future/voice.ts`. It never changes the page's own words, and it never adds anything to a message that somebody sends you.
 
 If something moves for more than five seconds, give people a way to stop it, like "Make it stop" in 1997. The tests check this.
 
