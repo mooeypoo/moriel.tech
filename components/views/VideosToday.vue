@@ -21,7 +21,7 @@ const [newest, ...others] = videos.map(v => ({ ...v, card: { ...latestCard(v, 'V
     <h2 id="more">More videos</h2>
     <WorkWall :cards="others.map(o => o.card)" heading="h3" lazy />
   </section>
-  <section class="all"><p>Everything, including the short ones, is <a :href="CHANNEL_PAGE">on YouTube</a>.</p></section>
+  <section class="all"><AllVideos /></section>
 </template>
 
 <style scoped>

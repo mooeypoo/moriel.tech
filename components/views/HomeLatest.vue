@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import type { Site } from '~/utils/site'
+
+defineProps<{ site: Site }>()
 const { mixed, isVideo } = await useLatest()
 const cards = mixed.map(i => latestCard(i, isVideo(i) ? 'Video' : 'Blog post'))
 </script>
@@ -6,7 +9,7 @@ const cards = mixed.map(i => latestCard(i, isVideo(i) ? 'Video' : 'Blog post'))
 <template>
   <section class="latest" aria-labelledby="latest">
     <div class="bar">
-      <h2 id="latest">New posts and videos</h2>
+      <h2 id="latest">{{ site.words.home.latest }}</h2>
       <p><NuxtLink class="btn line" to="/videos">All videos</NuxtLink> <a class="btn line" href="https://blog.moriel.tech">Read the blog</a></p>
     </div>
     <WorkWall v-if="cards.length" :cards="cards" heading="h3" lazy />

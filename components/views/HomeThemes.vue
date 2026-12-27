@@ -8,7 +8,7 @@ const themes = await useThemes(talks, projects, site)
 
 <template>
   <section class="themes" aria-labelledby="themes">
-    <h2 id="themes">What I work on</h2>
+    <h2 id="themes">{{ site.words.home.themes }}</h2>
     <div v-for="t in themes" :key="t.title" class="theme">
       <h3>{{ t.title }}</h3>
       <div>

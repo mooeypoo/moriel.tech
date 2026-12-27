@@ -13,6 +13,7 @@
     "preview": "serve .output/public",
     "typecheck": "nuxt typecheck",
     "test:e2e": "playwright test",
+    "test:content": "playwright test same-content",
     "validate": "node scripts/validate-content.ts",
     "latest": "node scripts/fetch-latest.ts",
     "pictures": "node scripts/make-pictures.ts",

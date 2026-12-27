@@ -4,6 +4,7 @@ const path = `/talks/${useRoute().params.slug}`
 const { data } = await useContent(path, () => queryCollection('talks').path(path).where('draft', '=', false).first())
 if (!data.value) throw createError({ statusCode: 404, statusMessage: 'Page not found', fatal: true })
 const talk = data.value
+const { words } = await useSite()
 const { data: related } = await useRelated(path, talk.related)
 
 const card = talkCard(talk)
@@ -11,6 +12,9 @@ const main = mainDelivery(talk.deliveries)
 const watch = youtubePlayer(main.video) ? main.video : undefined
 const best = mainLink(main)
 const isPodcast = main.format === 'podcast'
+/** The best link, for a talk without a video to play here. */
+const go = !watch && best ? { label: isPodcast ? 'Listen to the episode' : best.label, url: best.url } : undefined
+const invite = isPodcast ? words.invite.podcast : words.invite.talk
 useWorkMeta(talk.title, talk.description, talk)
 useBreadcrumb('Talks', talk.title)
 </script>
@@ -28,7 +32,7 @@ useBreadcrumb('Talks', talk.title)
         <div class="prose"><DraftNote :reviewed="talk.reviewed" /><ContentRenderer :value="talk" /></div>
       </div>
       <aside aria-label="About this talk">
-        <p v-if="!watch && best" class="go"><a class="btn fill big" :href="best.url">{{ isPodcast ? 'Listen to the episode' : best.label }}</a></p>
+        <p v-if="go" class="go"><a class="btn fill big" :href="go.url">{{ go.label }}</a></p>
         <h2>When and where</h2>
         <DeliveryList :deliveries="talk.deliveries" />
         <template v-if="related?.length">
@@ -37,7 +41,7 @@ useBreadcrumb('Talks', talk.title)
         </template>
       </aside>
     </div>
-    <InviteBand :title="isPodcast ? 'Want me on your podcast?' : 'Want this talk at your event?'" />
+    <InviteBand :title="invite" />
   </div>
   <div v-else>
     <p class="r-crumb"><NuxtLink to="/talks">Talks</NuxtLink> &gt; {{ talk.title }}</p>
@@ -46,15 +50,16 @@ useBreadcrumb('Talks', talk.title)
         <h1>{{ talk.title }}</h1>
         <p>{{ talk.description }}</p>
         <EraPicture v-if="talk.cover" :src="talk.cover" :alt="talk.coverAlt" width="480" />
+        <p v-if="go"><a class="k-btn" :href="go.url">{{ go.label }}</a></p>
         <ContentRenderer :value="talk" />
       </article>
       <aside>
         <h2>When and where</h2>
         <DeliveryList :deliveries="talk.deliveries" />
         <template v-if="related?.length"><h2>Related</h2><ul><li v-for="r in related" :key="r.to"><NuxtLink :to="r.to">{{ r.title }}</NuxtLink></li></ul></template>
-        <p><NuxtLink class="k-btn" to="/speaking">Invite me to speak</NuxtLink></p>
       </aside>
     </div>
+    <RetroInvite :title="invite" />
   </div>
 </template>
 

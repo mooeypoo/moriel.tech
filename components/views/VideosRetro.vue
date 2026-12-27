@@ -16,6 +16,6 @@ const { videos } = await useLatest()
         </li>
       </ul>
     </section>
-    <p>Everything, including the short ones, is <a :href="CHANNEL_PAGE">on YouTube</a>.</p>
+    <AllVideos />
   </PlainPage>
 </template>

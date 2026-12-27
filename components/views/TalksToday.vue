@@ -33,7 +33,7 @@ const rows = computed(() => all
   <section v-if="cards.length" class="more" aria-label="More featured talks"><WorkWall :cards="cards" /></section>
   <section class="all" aria-labelledby="all">
     <div class="bar">
-      <h2 id="all">Everything so far</h2>
+      <h2 id="all">{{ site.words.talks.all }}</h2>
       <FilterChips v-model="chosen" label="Show talks" :options="options" />
     </div>
     <table>
@@ -48,7 +48,7 @@ const rows = computed(() => all
       </tbody>
     </table>
   </section>
-  <InviteBand title="Want one of these at your event?" />
+  <InviteBand :title="site.words.invite.talks" />
 </template>
 
 <style scoped>

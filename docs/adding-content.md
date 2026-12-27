@@ -111,7 +111,11 @@ They open in a new tab by themselves, wherever you write them. Links within the 
 
 ## Change an era
 
-Every era shows the same content, so you never add anything twice. What is special to an era is in its own folder, like `eras/1997/`:
+Every era shows the same content, so you never add anything twice. Headings and lines that both today's design and the older ones show are under `words:` in `content/site.yml`.
+
+After you change a page's layout, run `npm run build` and then `npm run test:content`. It compares every page in every era with today's, and names the words that only one of them has.
+
+What is special to an era is in its own folder, like `eras/1997/`:
 
 - `Top.vue` and `Bottom.vue` hold the words and jokes around the page. 1992 has only a top.
 - `skin.css` is how it looks.
