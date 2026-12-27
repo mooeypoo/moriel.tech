@@ -731,7 +731,7 @@ test('the future leads back to simpler times', async ({ page }) => {
   await open(page, '/about', 'future')
   await page.getByRole('button', { name: '1997', exact: true }).click()
   await expect(page.locator('[data-era="1997"]')).toBeVisible()
-  await expect(page.getByText('This is Moriel\'s site through the lens of 1997.')).toBeInViewport()
+  await expect(page.getByText('This is Moriel\'s site, dressed up as 1997. The talks, projects and words are real.')).toBeInViewport()
 })
 
 /** Everything a page links to, and its words. Eras may put a paragraph's parts in another order, but not leave them out. */
