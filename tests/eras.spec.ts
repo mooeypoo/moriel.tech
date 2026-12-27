@@ -561,14 +561,56 @@ for (const path of [...PAGES, '/thanks']) {
 }
 
 test('the assistant has something to say about content that is new', async ({ page }) => {
+  await page.addInitScript(() => { Math.random = () => 0 }) // always the first joke that fits
   await open(page, '/thanks', 'future')
   await expect(page.locator('main .help-bubble')).toHaveCount(1)
   await page.locator('main').evaluate(main => main.insertAdjacentHTML('beforeend', '<section><h2>Brand new</h2><ul><li>One</li><li>Two</li><li>Three</li></ul></section>'))
   await expect(page.locator('main')).toContainText('“Brand new”: 3 things.')
   await page.getByRole('link', { name: 'Talks', exact: true }).click()
-  await expect(page.locator('main')).toContainText('“Talks and podcasts, but with AI.”')
-  await page.getByRole('button', { name: 'Accept' }).click()
-  await expect(page.getByText('I\'ve ignored it.')).toBeFocused()
+  const first = page.locator('main .help-bubble').first()
+  await expect(first).toContainText('“Talks and podcasts')
+  await first.getByRole('button').first().click()
+  await expect(first.locator('p:focus')).toBeVisible()
+  await expect(first.getByRole('button')).toHaveCount(0)
+})
+
+test('the assistant doesn\'t repeat itself from page to page', async ({ page }) => {
+  await open(page, '/about', 'future')
+  const labels = () => page.locator('main .help-host .help-label').allTextContents()
+  await expect(page.locator('main .help-host .help-label').first()).toBeVisible()
+  const before = await labels()
+  await page.getByRole('link', { name: 'Now', exact: true }).click()
+  await expect(page.locator('main h1')).not.toContainText('Hi')
+  await expect(page.locator('main .help-host .help-label').first()).toBeVisible()
+  const after = await labels()
+  expect(after.filter(l => before.includes(l))).toEqual([])
+  expect(new Set(after).size).toBe(after.length)
+})
+
+for (const width of [1280, 390, 320]) test(`the popups of the future open each other, and then stop, at ${width}px`, async ({ page }) => {
+  await page.setViewportSize({ width, height: 800 })
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await open(page, '/', 'future')
+  const popup = page.getByRole('group', { name: 'Joke popups' })
+  // The introduction comes first, and nothing below the popups moves.
+  expect((await popup.boundingBox())!.y).toBeGreaterThan((await page.locator('main .r-hero').boundingBox())!.y)
+  const next = () => page.locator('.r-seen').evaluate(el => el.getBoundingClientRect().top + scrollY)
+  const place = await next()
+  for (const label of ['Are you a robot?', 'Your agent wants permission', 'Meet Assistant 9', 'You\'re out of free thoughts']) {
+    await expect(popup).toContainText(label)
+    expect(await next()).toBe(place)
+    await popup.getByRole('button').last().click()
+    await expect(popup.locator('div:focus')).toBeVisible()
+  }
+  await expect(popup).toContainText('That was the last popup')
+  const { violations } = await new AxeBuilder({ page }).analyze()
+  expect(violations.map(v => v.id)).toEqual([])
+  await popup.getByRole('button', { name: 'I miss the popups' }).click()
+  await expect(popup).toContainText('Are you a robot?')
+  await expect(page.locator('.f-last .help-bubble')).toBeVisible()
+  await page.getByRole('button', { name: 'Stop helping me' }).click()
+  await expect(popup).toHaveCount(0)
+  await expect(page.locator('.f-last')).toHaveCount(0)
 })
 
 test('the form of the future sends only your own words', async ({ page }) => {
