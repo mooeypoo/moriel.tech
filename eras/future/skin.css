@@ -508,6 +508,18 @@
   color: #a3123f;
 }
 
+/* Only for screen readers */
+.efuture .f-top > .f-explained,
+.efuture .f-explained {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
 /* The flood: sentences everywhere, and the way out in the middle of them. */
 .efuture .f-flood {
   display: flex;

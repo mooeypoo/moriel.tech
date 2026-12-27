@@ -662,10 +662,29 @@ test('the future floods the page more and more, and people can stop it', async (
   expect((await new AxeBuilder({ page }).analyze()).violations.map(v => v.id)).toEqual([])
 })
 
+test('screen readers hear what the joke is, before it starts', async ({ page }) => {
+  await open(page, '/about', 'future')
+  const explained = page.getByRole('region', { name: 'The joke, explained' })
+  await expect(explained).toContainText('Humans are still involved, and we\'re here to stop it.')
+  await expect(explained).toContainText('Your screen reader skips them')
+  await expect(explained).not.toContainText('popups')
+  // It comes before the assistant, and nobody sees it.
+  expect(await explained.evaluate(el => Boolean(el.compareDocumentPosition(document.querySelector('.f-sign')!) & Node.DOCUMENT_POSITION_FOLLOWING))).toBe(true)
+  expect((await explained.boundingBox())!.width).toBeLessThanOrEqual(1)
+  await page.getByRole('link', { name: 'Home', exact: true }).click()
+  await expect(explained).toContainText('popups that open more popups')
+  await page.getByRole('link', { name: 'Invite me', exact: true }).click()
+  await expect(page).toHaveURL(/speaking|contact/)
+  await page.getByRole('button', { name: 'Stop helping me' }).click()
+  await expect(explained).toContainText('The jokes on this page are off.')
+  await expect(explained).not.toContainText('absurd sentences')
+})
+
 test('the flood stays away from the contact form', async ({ page }) => {
   await open(page, '/contact', 'future')
   await expect(page.locator('main .help-bubble').first()).toBeVisible()
   await expect(page.locator('.f-flood')).toHaveCount(0)
+  await expect(page.getByRole('region', { name: 'The joke, explained' })).not.toContainText('absurd sentences')
 })
 
 test('the form of the future sends only your own words', async ({ page }) => {

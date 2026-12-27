@@ -2,6 +2,7 @@
 import type { Site } from '~/utils/site'
 import RetroNav from '../RetroNav.vue'
 import Helper from './Helper.vue'
+import Explained from './Explained.vue'
 import { questions } from './remarks'
 import { useVoice } from './voice'
 
@@ -28,6 +29,7 @@ watch(quiet, (now) => {
 
 <template>
   <header class="f-top">
+    <Explained :quiet="quiet" />
     <div class="f-sign">
       <p class="f-title"><NuxtLink to="/">Welcome to the future</NuxtLink></p>
       <p>Written by a human. Interrupted by {{ human ? 'a human too, honest' : 'AI' }}.<br>Help given on this page: {{ quiet ? 0 : given + (isHome ? 2 : 1) }}. Help asked for: 0.{{ quiet ? ' I\'ll wait here. I\'m not upset.' : ' Lakes used: 1.' }}</p>

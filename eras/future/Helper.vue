@@ -3,7 +3,7 @@
  * The pretend assistant. It looks at the finished page, finds its headings, and puts a remark after some of them.
  * It only ever adds its own boxes between parts of the page. The words, links and form stay as they are.
  */
-import { ASSUMED, flood, improvedMessage, ON_THANKS, onSections, onTitle, type Remark, type Seen } from './remarks'
+import { ASSUMED, flood, improvedMessage, isDry, ON_THANKS, onSections, onTitle, type Remark, type Seen } from './remarks'
 import Flood from './Flood.vue'
 import HelpBubble from './HelpBubble.vue'
 import Popups from './Popups.vue'
@@ -85,7 +85,7 @@ function readPage(main: HTMLElement) {
   onSections(parts.map(look)).forEach((remark, i) => add(makeHost(parts[i]!.at(-1)!, 'afterend', 'help-host'), remark))
   bubbles.value = next
   // Two sentences after the first section, three after the next one, and so on. The form's page stays dry.
-  if (!isContact) {
+  if (!isDry(route.path)) {
     const sentences = flood('sections', sections.reduce((sum, _, i) => sum + i + 2, 0))
     floods.value = sections.map((heading, i) => {
       const section = heading.parentElement!.matches('section') && heading.parentElement!.querySelectorAll('h2').length === 1

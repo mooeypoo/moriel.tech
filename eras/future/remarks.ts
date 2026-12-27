@@ -220,6 +220,9 @@ const FLOOD = [
   'I\'ve found the meaning of life, but the link is broken.',
   'Your houseplant has started a podcast. I\'m the guest.',
 ]
+/** Pages without a flood: the ones where people write to Moriel. */
+export const isDry = (path: string) => /^\/(contact|thanks)/.test(path)
+
 const onScreen = { sections: [] as string[], end: [] as string[] }
 /** Random sentences for one part of the page, without the ones that the other part shows. */
 export function flood(part: 'sections' | 'end', howMany: number) {
