@@ -640,24 +640,32 @@ test('the assistant can sound human, and never touches the page\'s own words', a
   await expect(title.locator('.help-label')).toHaveText('Suggested edit')
 })
 
-test('the assistant gets worse from page to page, until humans help', async ({ page }) => {
-  await open(page, '/', 'future')
-  const visit = (name: string) => page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name, exact: true }).click()
-  const worn = page.locator('.f-worn')
-  await visit('Talks')
-  await expect(page).toHaveURL(/talks/)
-  await expect(worn).toHaveCount(0)
-  for (const [name, quality] of [['Projects', 80], ['Videos', 60], ['About', 40], ['Now', 20], ['Invite me', 0]] as const) {
-    await visit(name)
-    await expect(worn).toContainText(`${quality}%`)
-  }
-  await expect(page.locator('.f-last .help-label')).toHaveText(/^(words\W*)+$/i)
-  // Around the form, everything still makes sense.
-  await expect(page.locator('.help-way-out')).toContainText('This form works, and a human reads it.')
-  await page.getByRole('button', { name: 'Let it learn from humans again' }).click()
-  await expect(worn).toHaveCount(0)
-  await expect(page.locator('.f-sign p:focus')).toBeVisible()
-  await expect(page.locator('.f-last .help-label')).not.toHaveText(/^(words\W*)+$/i)
+test('the future floods the page more and more, and people can stop it', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await open(page, '/projects/dddnd', 'future')
+  const floods = page.locator('main .f-flood')
+  await expect(floods.first()).toBeVisible()
+  const sizes = await floods.evaluateAll(all => all.map(f => f.children.length))
+  expect(sizes).toEqual(sizes.map((_, i) => i + 2))
+  const all = await page.locator('.f-flood span').allTextContents()
+  expect(new Set(all).size).toBe(all.length)
+  // Nobody has to listen to all of it.
+  for (const f of await page.locator('.f-flood').all()) await expect(f).toHaveAttribute('aria-hidden', 'true')
+  const end = page.getByRole('region', { name: 'We can still change it' })
+  await end.getByRole('button', { name: 'Stop the flood' }).click()
+  await expect(page.locator('.f-flood')).toHaveCount(0)
+  await expect(page.getByText('Somebody decided that it was enough')).toBeFocused()
+  await expect(end).toBeInViewport()
+  await page.reload()
+  await expect(page.getByRole('button', { name: 'Help me again' })).toBeVisible()
+  await expect(page.locator('.f-flood')).toHaveCount(0)
+  expect((await new AxeBuilder({ page }).analyze()).violations.map(v => v.id)).toEqual([])
+})
+
+test('the flood stays away from the contact form', async ({ page }) => {
+  await open(page, '/contact', 'future')
+  await expect(page.locator('main .help-bubble').first()).toBeVisible()
+  await expect(page.locator('.f-flood')).toHaveCount(0)
 })
 
 test('the form of the future sends only your own words', async ({ page }) => {

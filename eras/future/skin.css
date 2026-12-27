@@ -49,21 +49,11 @@
   line-height: 1.15;
   letter-spacing: -0.02em;
 }
-.efuture .f-sign p:focus {
-  outline: 0;
-}
 .efuture .f-controls {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
   margin-left: auto;
-}
-.efuture .f-worn {
-  flex: 1 0 100%;
-  max-width: none !important;
-}
-.efuture .f-sign .f-worn button {
-  margin-left: 8px;
 }
 .efuture .f-chat {
   padding-top: 0 !important;
@@ -518,6 +508,55 @@
   color: #a3123f;
 }
 
+/* The flood: sentences everywhere, and the way out in the middle of them. */
+.efuture .f-flood {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+  margin: 8px 0 26px;
+}
+.efuture .f-flood span {
+  max-width: 100%;
+  padding: 7px 14px;
+  border-radius: 16px 16px 16px 3px;
+  background: #e5dcff;
+  color: #1d1633;
+  line-height: 1.35;
+}
+.efuture .f-flood span:nth-child(3n + 1) {
+  background: #ffe3f3;
+  font-size: 1.25rem;
+  rotate: -1deg;
+}
+.efuture .f-flood span:nth-child(4n + 2) {
+  background: #1d1633;
+  color: #fff;
+  font-size: 0.95rem;
+  rotate: 1deg;
+}
+.efuture .f-flood span:nth-child(5n) {
+  background: #6b2ff2;
+  color: #fff;
+  font-weight: 700;
+}
+.efuture .f-wave {
+  padding: 30px 0;
+  background: var(--ai);
+}
+.efuture .f-wave .f-flood {
+  justify-content: center;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+@media (max-width: 800px) {
+  .efuture .help-flood .f-flood span:nth-child(n + 5),
+  .efuture .f-wave .f-flood span:nth-child(n + 9) {
+    display: none;
+  }
+}
+
 /* The end: this isn't real, and the real one isn't decided. */
 .efuture .f-end {
   margin: 30px auto;
@@ -531,6 +570,14 @@
 }
 .efuture .f-end p {
   margin: 0 0 14px;
+}
+.efuture .f-end p:focus {
+  outline: 0;
+}
+.efuture .f-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 .efuture .f-end .f-main {
   min-height: 52px;
@@ -567,10 +614,6 @@
     padding: 22px 18px;
   }
   .efuture .f-controls {
-    margin: 6px 0 0;
-  }
-  .efuture .f-sign .f-worn button {
-    display: block;
     margin: 6px 0 0;
   }
 }

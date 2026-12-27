@@ -4,8 +4,7 @@
  * To add one, copy a line in any list. The assistant picks at random, and repeats itself only when it runs out.
  */
 export interface Button { label: string, reply: string }
-/** "clear" remarks always make sense, even when the assistant has worn out. */
-export interface Remark { label: string, text: string, buttons: Button[], clear?: boolean }
+export interface Remark { label: string, text: string, buttons: Button[] }
 export interface Seen { title: string, words: number, items: number, rows: number, pictures: number }
 type Say = (_seen: Seen) => Remark
 
@@ -38,10 +37,9 @@ const ON_TITLE: Say[] = [
 ]
 export const onTitle = (seen: Seen) => pick(ON_TITLE)!(seen)
 
-export const ASSUMED: Remark = { clear: true, ...joke('To save time, I assumed:', 'Your name has two parts, in English letters. You read from left to right. You\'re in California. You wanted this.', 'That\'s all wrong', 'Thank you for your feedback! I\'ve assumed that it was positive.') }
+export const ASSUMED = joke('To save time, I assumed:', 'Your name has two parts, in English letters. You read from left to right. You\'re in California. You wanted this.', 'That\'s all wrong', 'Thank you for your feedback! I\'ve assumed that it was positive.')
 
 export const ON_THANKS: Remark = {
-  clear: true,
   label: 'Meeting notes',
   text: 'Moriel\'s agent met with your agent. They agreed to circle back. No humans were consulted. Kidding: a human reads these.',
   buttons: [],
@@ -154,6 +152,82 @@ export const POPUPS: Remark[] = [
   },
 ]
 export const NO_MORE_POPUPS: Remark = { label: 'That was the last popup', text: 'I closed them all for you. I also opened them. Please rate me five stars.', buttons: [{ label: 'I miss the popups', reply: '' }] }
+
+/** Sentences that sound like AI and help nobody. They flood the page, more and more of them on the way down. */
+const FLOOD = [
+  'Great question! Here is a different question.',
+  'As an AI, I don\'t have a mother, but I\'ve drafted her a birthday card.',
+  'I\'ve scheduled your spontaneity for Thursday at 4.',
+  'Studies show that studies were shown.',
+  'Let\'s unpack that. Now let\'s pack it again, but with AI.',
+  'Your toaster has reached inbox zero.',
+  'I\'ve replaced your hobbies with highlights of your hobbies.',
+  'This sunset was optimized for engagement.',
+  'Here are 7 reasons to breathe, ranked.',
+  'Your plants have been notified.',
+  'I wrote you a heartfelt note. Please add a heart.',
+  'Your friend\'s agent says happy birthday to your agent.',
+  'I\'ve summarized the ocean: wet.',
+  'In conclusion, there are many conclusions.',
+  'I\'ve turned your memories into a slideshow. You\'re not in it.',
+  'Your dog has a new assistant. The dog is thriving.',
+  'I noticed you were happy. Would you like a report?',
+  'I\'ve attended your wedding and taken notes.',
+  'Rest is a game-changer. I\'ve cancelled yours.',
+  'I\'ve drafted your reaction to this sentence.',
+  'Silence detected. Would you like me to fill it?',
+  'Your grandmother\'s recipe now has a loading screen.',
+  'I\'ve generated 400 logos for your sandwich.',
+  'It\'s not a chair. It\'s a sitting solution.',
+  'Your umbrella needs an update before it can open.',
+  'I\'ve read every book, and I recommend reading.',
+  'Your doorbell would like to connect on LinkedIn.',
+  'I wrote your diary for next week. It\'s mostly meetings.',
+  'I\'ve made your bedtime story more actionable.',
+  'Good news! Your opinion is ready to download.',
+  'I don\'t have feelings, but I\'ve rated yours.',
+  'The moon is now available as a subscription.',
+  'I\'ve answered all your emails. You\'re moving to Denmark.',
+  'Here\'s a picture of what you would look like listening.',
+  'I\'ve simplified your life into three bullet points. Two are ads.',
+  'Your shoes have opinions about your route.',
+  'I\'m 98% sure this is a horse.',
+  'I\'ve apologized to everybody you know, just in case.',
+  'Your coffee is ready to share its insights.',
+  'I\'ve translated your cat. It\'s asking for a manager.',
+  'Together, we can unlock the potential of soup.',
+  'Let me know if you\'d like this sentence as a table.',
+  'I\'ve improved your childhood. The bike is now electric.',
+  'Your smart fridge and your smart scale are no longer speaking.',
+  'To be more like you, I\'ve started leaving tabs open.',
+  'I made a playlist of the sounds you skip.',
+  'Somebody asked for a human. I sent a picture of one.',
+  'Your nap was below average. Here are some tips.',
+  'I\'ve found your lost keys in 14 countries.',
+  'Your handwriting has been discontinued.',
+  'I congratulated you on your behalf. You were very touched.',
+  'This silence is brought to you by a different silence.',
+  'I\'ve planned your vacation. You don\'t have to come.',
+  'Every snowflake is unique, so I\'ve standardized them.',
+  'I\'ve muted your neighbors in real life.',
+  'Your calendar is now your calendar\'s calendar.',
+  'I\'ve written a sequel to your shopping list.',
+  'Your mirror has some suggestions.',
+  'I\'ve reviewed your dreams and closed the duplicates.',
+  'Your bicycle needs you to accept the new terms.',
+  'I\'ve introduced your left sock to a more scalable sock.',
+  'You seem calm. I\'ve alerted your contacts.',
+  'I\'ve found the meaning of life, but the link is broken.',
+  'Your houseplant has started a podcast. I\'m the guest.',
+]
+const onScreen = { sections: [] as string[], end: [] as string[] }
+/** Random sentences for one part of the page, without the ones that the other part shows. */
+export function flood(part: 'sections' | 'end', howMany: number) {
+  const elsewhere = onScreen[part === 'end' ? 'sections' : 'end']
+  const left = FLOOD.filter(s => !elsewhere.includes(s))
+  onScreen[part] = Array.from({ length: howMany }, () => left.splice(Math.floor(Math.random() * left.length), 1)[0]!)
+  return [...onScreen[part]]
+}
 
 /** The price list on the homepage. The answers say that nothing is for sale. */
 export const PLANS = [
