@@ -79,10 +79,19 @@ series:
     links:
       - { label: Read the series, url: https://blog.moriel.tech/engineering-at-speed/ }
 
+# The main menu. "eras" gives a link another name in some eras. Keep a word that people look for in it.
 nav:
   - { label: Talks, url: /talks }
   - { label: Projects, url: /projects }
   - { label: Videos, url: /videos }
+  - label: Blog
+    url: https://blog.moriel.tech
+    eras:
+      - { era: "1989", label: Blog files }
+      - { era: "1992", label: Hypertext blog }
+      - { era: "1997", label: My weblog }
+      - { era: "2000", label: My blog }
+      - { era: "future", label: "Blog, by a human" }
   - { label: About, url: /about }
   - { label: Now, url: /now }
 

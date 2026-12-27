@@ -32,6 +32,7 @@ for (const path of PAGES) {
       await expect(page.locator('main')).toHaveCount(1)
       // The menu, the promotion and the way to book are reachable everywhere.
       for (const name of ['Talks', 'Play DDDnD', /Invite me/]) await expect(page.getByRole('link', { name }).first()).toBeVisible()
+      await expect(page.getByRole('navigation', { name: 'Main' }).locator('a[href="https://blog.moriel.tech"]')).toBeVisible()
       await page.keyboard.press('ArrowRight')
     }
     expect(problems).toEqual([])

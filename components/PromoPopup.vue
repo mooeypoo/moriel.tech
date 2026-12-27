@@ -5,7 +5,7 @@ import type { Site } from '~/utils/site'
 const { site } = defineProps<{ site: Site }>()
 const { era } = useEra()
 const route = useRoute()
-const popup = computed(() => ({ ...site.promoted.promo.popup, ...site.promoted.promo.popupEras.find(p => p.era === era.value) }))
+const popup = computed(() => ({ ...site.promoted.promo.popup, ...site.promoted.promo.popupEras?.find(p => p.era === era.value) }))
 
 const WAIT = 9000
 const QUIET = ['/contact', '/speaking', '/thanks']

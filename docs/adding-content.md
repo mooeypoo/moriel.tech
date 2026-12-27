@@ -105,6 +105,10 @@ You can send people straight to one kind of request, for example `moriel.tech/sp
 
 They are plain text files: `content/pages/about.md` and `content/pages/now.md`. Each `##` heading becomes a section on the page. On the Now page, change `updated:` when you edit it. The photos at the top of About are the `photos:` list.
 
+## Change the menu
+
+It's the `nav:` list in [`content/site.yml`](../content/site.yml). `eras:` gives a link another name in some eras, like "My weblog" in 1997. It's optional.
+
 ## Links to other sites
 
 They open in a new tab by themselves, wherever you write them. Links within the site don't.
