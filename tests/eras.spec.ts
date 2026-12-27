@@ -199,8 +199,10 @@ test('the popup never covers a button, the promotion or the contact form', async
   await page.locator('.themes h3').nth(1).scrollIntoViewIfNeeded()
   await page.clock.runFor(2000)
   await expect(page.locator('.popup')).toContainText('Stakeholder Ping')
+  // While it fades in, its colors can't be measured.
+  await page.locator('.popup').evaluate(el => Promise.all(el.getAnimations().map(a => a.finished)))
   const { violations } = await new AxeBuilder({ page }).include('.popup').analyze()
-  expect(violations.map(v => v.id)).toEqual([])
+  expect(violations.flatMap(v => v.nodes.map(n => `${v.id} ${n.target}: ${n.failureSummary}`))).toEqual([])
 })
 
 test('a video loads from YouTube only when asked, and it is the one in the picture', async ({ page }) => {
