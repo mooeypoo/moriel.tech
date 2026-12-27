@@ -772,7 +772,7 @@ test('a page keeps its text when the rest of the files are gone, like after a ne
   await expect(page.locator('main')).toContainText('At work')
   await expect(page.locator('main')).toContainText('The architecture behind Wikipedia')
   await page.getByRole('link', { name: 'About', exact: true }).click()
-  await expect(page.locator('main')).toContainText('physicist')
+  await expect(page.locator('main')).toContainText('systems architect')
 })
 
 test('in 2018 the page comes before the jokes, except at home', async ({ page }) => {
