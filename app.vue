@@ -1,6 +1,8 @@
 <script setup lang="ts">
 const site = await useSite()
 const { era, isToday, skin } = useEra()
+// Every title says whose page it is, once.
+useHead({ titleTemplate: title => !title || title.includes('Moriel Schottlender') ? title || 'Moriel Schottlender' : `${title} · Moriel Schottlender` })
 </script>
 
 <template>

@@ -2,8 +2,8 @@
 const site = await useSite()
 const { isToday } = useEra()
 
-useWorkMeta('Moriel Schottlender: software is human', site.hero.lead)
-await usePerson(site)
+useWorkMeta('Moriel Schottlender: software is human', site.description, { main: true })
+useFacts(await usePerson(site, 'home'))
 </script>
 
 <template>

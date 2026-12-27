@@ -5,7 +5,7 @@ const { data } = await useContent('speaker', () => queryCollection('speaker').fi
 const speaker = data.value!
 const { star, given } = pickTalks(await useTalks(site), site)
 const card = talkCard(star)
-useWorkMeta('Invite me to speak', `Topics, formats, bios and photos of ${speaker.name}, and a form to invite her to your event or podcast.`, star.cover, star.coverAlt)
+useWorkMeta('Invite Moriel Schottlender to speak', `Topics, formats, bios and photos of ${speaker.name}, and a form to invite her to your event or podcast.`)
 </script>
 
 <template>

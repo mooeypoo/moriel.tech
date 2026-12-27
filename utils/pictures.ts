@@ -7,6 +7,8 @@ export const SMALL: Record<string, number> = { '/img/onstage.webp': 900, '/img/m
 export const smallCopy = (src: string) => src.replace(/^\/img\/(.*)\.\w+$/, '/img/small/$1.webp')
 /** For links shared on social sites: a JPEG, because not all of them show WebP. */
 export const shareCopy = (src: string) => src.replace(/^\/img\/(.*)\.\w+$/, '/img/share/$1.jpg')
+/** The drawn picture of a page without a wide one of its own. See scripts/make-share-cards.ts */
+export const shareCard = (path: string) => `/img/share/cards${path}.jpg`
 
 /** For 1992: 96 pixels wide. While you work on the site it's the whole picture, because a new one has no copy yet. */
 export const tinyCopy = (src: string) => import.meta.dev ? src : src.replace(/^\/img\/(.*)\.(webp|jpe?g|png)$/, '/img/tiny/$1.webp')

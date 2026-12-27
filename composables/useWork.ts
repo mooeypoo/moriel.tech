@@ -67,29 +67,50 @@ export const listDeliveries = (talks: Talk[]) => talks
   .flatMap(t => t.deliveries.map(d => ({ path: t.path, title: d.titleThere ?? t.title, event: d.event, date: d.date, year: d.date.slice(0, 4), format: d.format, link: mainLink(d) })))
   .sort((a, b) => b.date.localeCompare(a.date))
 
-/** What search engines and shared links show. */
-export function useWorkMeta(title: string, description: string, cover?: string, coverAlt = title) {
-  const url = pageAddress(useRoute().path)
+interface Meta { cover?: string, coverAlt?: string, coverTall?: boolean, /** Shows the site's main picture. */ main?: boolean }
+
+/** What search engines and shared links show. A page without a wide picture gets a drawn one, with its heading on it. */
+export function useWorkMeta(title: string, description: string, { cover, coverAlt = title, coverTall, main }: Meta = {}) {
+  const path = useRoute().path.replace(/\/+$/, '')
+  const url = pageAddress(path)
+  const [image, alt] = main
+    ? ['/share.jpg', 'Moriel Schottlender on stage, beside the words "Software is human"']
+    : cover && !coverTall
+      ? [shareCopy(cover), coverAlt]
+      : [shareCard(path), cover ? `${title}, beside a phone: ${coverAlt}` : `${title}, beside a photo of Moriel Schottlender on stage`]
   useSeoMeta({
     title, ogTitle: title, description, ogDescription: description, ogUrl: url,
-    ogImage: HOME + (cover ? shareCopy(cover) : '/share.jpg'), ogImageAlt: cover ? coverAlt : 'Moriel Schottlender on stage, beside the words "Software is human"',
-    ogImageWidth: 1200, ogImageHeight: 630,
+    ogImage: HOME + image, ogImageAlt: alt, ogImageWidth: 1200, ogImageHeight: 630,
   })
   // One address for each page, whatever era it's shown in.
   useHead({ link: [{ rel: 'canonical', href: url }] })
 }
 
-/** Tells search engines who this site is about. */
-export async function usePerson(site: Site) {
-  const app = useNuxtApp()
+/** Facts about a page, for search engines. */
+export const useFacts = (facts: object) => useHead({ script: [{ type: 'application/ld+json', innerHTML: JSON.stringify({ '@context': 'https://schema.org', ...facts }) }] })
+
+/** Lets search engines show "Talks > Wait, ?tahW" instead of the address. */
+export const useBreadcrumb = (section: string, title: string) => {
+  const { path } = useRoute()
+  useFacts({ '@type': 'BreadcrumbList', 'itemListElement': [
+    { '@type': 'ListItem', 'position': 1, 'name': section, 'item': pageAddress(path.slice(0, path.indexOf('/', 1))) },
+    { '@type': 'ListItem', 'position': 2, 'name': title, 'item': pageAddress(path) },
+  ] })
+}
+
+/** Who this site is about, for useFacts: on the homepage with the site's name, and on About as a profile. */
+export async function usePerson(site: Site, page: 'home' | 'about') {
   const { data } = await useContent('person', () => queryCollection('speaker').select('name', 'title', 'employer', 'headshots').first())
   const { name, title, employer, headshots } = data.value!
-  app.runWithContext(() => useHead({ script: [{ type: 'application/ld+json', innerHTML: JSON.stringify({
-    '@context': 'https://schema.org', '@type': 'Person', name, 'url': `${HOME}/`, 'jobTitle': title,
+  const person = {
+    '@type': 'Person', '@id': `${HOME}/#moriel`, name, 'url': `${HOME}/`, 'jobTitle': title,
     'worksFor': { '@type': 'Organization', 'name': employer },
     ...(headshots[0] && { image: HOME + headshots[0].file }),
     'sameAs': site.socials.filter(s => s.label !== 'RSS').map(s => s.url),
-  }) }] }))
+  }
+  return page === 'home'
+    ? { '@graph': [{ '@type': 'WebSite', name, 'alternateName': 'moriel.tech', 'url': `${HOME}/`, 'publisher': { '@id': person['@id'] } }, person] }
+    : { '@type': 'ProfilePage', 'url': pageAddress('/about'), 'mainEntity': person }
 }
 
 /** The featured talk to watch first, and the other featured ones. */

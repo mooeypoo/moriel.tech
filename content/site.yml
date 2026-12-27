@@ -17,6 +17,11 @@ home:
   talks:
     featured: [evolving-wikipedia, when-knowledge-is-free, modernizing-mediawikis-monolith, wait-tahw]
 
+# What search engines and shared links say about the site. Up to 160 characters.
+description: >-
+  Talks, projects, videos and writing about the people behind software, by Moriel Schottlender,
+  Principal Software Engineer at the Wikimedia Foundation.
+
 hero:
   headline: Software is human.
   lead: >-

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 const { isToday } = useEra()
-useWorkMeta('Projects', 'Games, experiments, tools and playthings by Moriel Schottlender.')
+useWorkMeta('Projects by Moriel Schottlender', 'Games, experiments, tools and playthings by Moriel Schottlender.')
 </script>
 
 <template>

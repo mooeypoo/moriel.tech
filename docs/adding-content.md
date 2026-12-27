@@ -50,7 +50,7 @@ The `/projects` page arranges its cards so every row is full. You never have to 
    ```
 
 - JPG, PNG and WebP all work. About 1200 pixels wide is plenty, and the file must be under 500 KB.
-- Each build makes a smaller copy for phones, and one for links shared on social sites. You only add one picture.
+- Each build makes a smaller copy for phones, and one for links shared on social sites. You only add one picture. A page with no picture, or with a phone screenshot, gets a drawn one with its title.
 - For a YouTube video, the picture is at `https://i.ytimg.com/vi/VIDEO_ID/maxresdefault.jpg`. `VIDEO_ID` is the part after `v=` in its address.
 - For a phone screenshot, add `coverTall: true`. It then stands on a colored tile instead of being cropped.
 - Without a picture, the site makes a colored tile with words. Nothing looks broken.
