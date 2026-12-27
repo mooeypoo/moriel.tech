@@ -34,7 +34,7 @@ test('an address without a page can be read without scripts, and search engines 
     const answer = await request.get(path)
     expect(answer.status(), path).toBe(404)
     const html = await answer.text()
-    expect(html).toContain('There&#39;s no page here')
+    expect(html).toContain('There&#39;s no page here, and it&#39;s not your fault')
     expect(html).toContain('href="/talks"')
     expect(html).toContain('content="noindex"')
   }
