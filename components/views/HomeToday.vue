@@ -18,7 +18,7 @@ const offer = await useOffer()
   <section class="cred">
     <p class="who">{{ site.hero.credibility }} {{ site.hero.method }}</p>
     <div>
-      <h2>As seen at</h2>
+      <h2>{{ site.words.home.seenAt }}</h2>
       <p>{{ site.seenAt.join(', ') }}</p>
     </div>
   </section>
@@ -27,8 +27,8 @@ const offer = await useOffer()
   <HomeTalks :site="site" />
   <HomeSeries v-if="site.series.length" :site="site" />
   <HomeProjects :site="site" />
-  <HomeLatest />
-  <InviteBand title="Bring me to your event, team or podcast" :text="offer" />
+  <HomeLatest :site="site" />
+  <InviteBand :title="site.words.invite.home" :text="offer" />
 </template>
 
 <style scoped>

@@ -25,7 +25,7 @@ usePageReader((main) => { minutes.value = Math.max(1, Math.round(main.textConten
 </script>
 
 <template>
-  <p class="r-policy" role="region" aria-label="Announcement">We've updated our privacy policy. Again.</p>
+  <p class="r-policy" role="region" aria-label="Announcement">We've updated our privacy policy. Again. We don't have one, but it's never been more up to date.</p>
   <header class="r-head">
     <NuxtLink class="r-brand" to="/">moriel</NuxtLink>
     <nav aria-label="Main"><RetroNav :site="site" /></nav>

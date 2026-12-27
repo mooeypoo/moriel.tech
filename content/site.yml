@@ -17,6 +17,28 @@ home:
   talks:
     featured: [evolving-wikipedia, when-knowledge-is-free, modernizing-mediawikis-monolith, wait-tahw]
 
+# Headings and lines that today's design and the older ones both show. Each is written once, here.
+words:
+  home:
+    seenAt: As seen at
+    themes: What I work on
+    talks: Watch and listen
+    latest: New posts and videos
+    projects: Things I've made
+  projects:
+    intro: Games, experiments, tools and playthings I've made.
+    archive: From the archive
+    more: More projects
+  talks:
+    all: Everything so far
+  # The invitation at the end of a page.
+  invite:
+    home: Bring me to your event, team or podcast
+    about: Want me at your event?
+    talks: Want one of these at your event?
+    talk: Want this talk at your event?
+    podcast: Want me on your podcast?
+
 # What search engines and shared links say about the site. Up to 160 characters.
 description: >-
   Talks, projects, videos and writing about the people behind software, by Moriel Schottlender,

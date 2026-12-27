@@ -114,6 +114,13 @@ export const siteSchema = z.object({
     }),
     talks: z.object({ featured: z.array(z.string()) }),
   }),
+  /** Lines that today's layout and the retro one both show. */
+  words: z.object({
+    home: z.object({ seenAt: z.string(), themes: z.string(), talks: z.string(), latest: z.string(), projects: z.string() }),
+    projects: z.object({ intro: z.string(), archive: z.string(), more: z.string() }),
+    talks: z.object({ all: z.string() }),
+    invite: z.object({ home: z.string(), about: z.string(), talks: z.string(), talk: z.string(), podcast: z.string() }),
+  }),
   description: z.string().max(160),
   hero: z.object({ headline: z.string(), lead: z.string(), method: z.string(), credibility: z.string() }),
   seenAt: z.array(z.string()),

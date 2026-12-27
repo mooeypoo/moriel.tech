@@ -18,12 +18,13 @@ watch(() => props.video, () => { playing.value = false })
     <!-- Without scripts, it's a link to YouTube. -->
     <a v-else :href="video" @click.exact="player && ($event.preventDefault(), play())">
       <slot />
-      <span class="bar"><svg viewBox="0 0 24 28" aria-hidden="true"><path d="M0 0v28l24-14z" fill="currentcolor" /></svg><b>Watch</b> <span>{{ note }}</span></span>
+      <span class="bar"><svg viewBox="0 0 24 28" aria-hidden="true"><path d="M0 0v28l24-14z" fill="currentcolor" /></svg><b>Watch<span class="what"> {{ title }}</span></b> <span>{{ note }}</span></span>
     </a>
   </div>
 </template>
 
 <style scoped>
+.what { position: absolute; clip-path: inset(50%); }
 .video a { display: block; --radius: 0; overflow: hidden; border-radius: 20px; background: var(--primary); color: var(--on-fill); text-decoration: none; }
 .bar { display: flex; align-items: center; gap: 14px; min-height: 68px; padding: 0 26px; font-size: 1.15rem; }
 .bar svg { width: 20px; }

@@ -2,11 +2,11 @@
 /** Projects by group, for the retro eras. */
 const site = await useSite()
 const projects = await useProjects(site)
-const groups = Object.entries(GROUPS).map(([key, { label }]) => ({ label, items: projects.filter(p => p.group === key) })).filter(g => g.items.length)
+const groups = Object.entries(GROUPS).map(([key, { label }]) => ({ label: key === 'archive' ? site.words.projects.archive : label, items: projects.filter(p => p.group === key) })).filter(g => g.items.length)
 </script>
 
 <template>
-  <p>Games, experiments, tools and playthings I've made.</p>
+  <p>{{ site.words.projects.intro }}</p>
   <section class="r-first">
     <h2>{{ site.promoted.title }}</h2>
     <p>{{ site.promoted.tagline }} {{ site.promoted.promo.pitch }}</p>

@@ -44,7 +44,7 @@ useBreadcrumb('Projects', project.title)
       </aside>
     </div>
     <section class="more">
-      <div><h2>More projects</h2><NuxtLink to="/projects">See all projects</NuxtLink></div>
+      <div><h2>{{ site.words.projects.more }}</h2><NuxtLink to="/projects">See all projects</NuxtLink></div>
       <WorkWall :cards="more.map(projectCard)" heading="h3" />
     </section>
   </div>
@@ -66,7 +66,7 @@ useBreadcrumb('Projects', project.title)
       </aside>
     </div>
     <section class="r-more">
-      <h2>More projects</h2>
+      <h2>{{ site.words.projects.more }}</h2>
       <ul><li v-for="p in more" :key="p.path"><div><NuxtLink :to="p.detail ? p.path : p.url">{{ p.title }}</NuxtLink>: {{ p.tagline }}</div></li></ul>
       <p><NuxtLink to="/projects">See all projects</NuxtLink></p>
     </section>

@@ -31,7 +31,7 @@ onMounted(() => {
 <template>
   <section class="posters" aria-labelledby="posters">
     <div class="bar">
-      <h2 id="posters">Things I've made</h2>
+      <h2 id="posters">{{ site.words.home.projects }}</h2>
       <div class="steps">
         <p aria-live="polite">{{ at + 1 }} of {{ projects.length }}</p>
         <button type="button" aria-label="Previous project" :aria-disabled="at === 0" @click="go(at - 1)">‹</button>

@@ -4,7 +4,8 @@ const { data } = await useContent('about', () => queryCollection('pages').path('
 const about = data.value!
 const { start, sections } = pageSections(about)
 useWorkMeta('About Moriel Schottlender', about.description, { main: true })
-useFacts(await usePerson(await useSite(), 'about'))
+const site = await useSite()
+useFacts(await usePerson(site, 'about'))
 </script>
 
 <template>
@@ -25,8 +26,8 @@ useFacts(await usePerson(await useSite(), 'about'))
       <ContentRenderer class="intro" :value="s.heading" />
       <div v-if="s.groups.length" class="groups"><ContentRenderer v-for="(g, i) in s.groups" :key="i" class="group" :value="g" /></div>
     </section>
-    <InviteBand v-if="isToday" title="Want me at your event?" />
-    <p v-else><NuxtLink class="k-btn" to="/speaking">Invite me to speak</NuxtLink></p>
+    <InviteBand v-if="isToday" :title="site.words.invite.about" />
+    <RetroInvite v-else :title="site.words.invite.about" />
   </div>
 </template>
 

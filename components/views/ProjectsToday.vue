@@ -13,13 +13,13 @@ const archive = computed(() => shown.value.filter(p => p.path !== site.promoted.
   <div class="work">
     <div class="top">
       <h1>Projects</h1>
-      <p>Games, experiments, tools and playthings I've made.</p>
+      <p>{{ site.words.projects.intro }}</p>
     </div>
     <FilterChips v-model="chosen" label="Show projects" :options="options" />
     <PromoBand v-if="lead" compact :project="site.promoted" />
     <WorkWall v-if="cards.length" :cards="cards" />
     <section v-if="archive.length">
-      <h2>From the archive</h2>
+      <h2>{{ site.words.projects.archive }}</h2>
       <ul class="rows">
         <li v-for="p in archive" :key="p.path"><NuxtLink :to="p.detail ? p.path : p.url">{{ p.title }}</NuxtLink><span>{{ p.tagline }}</span></li>
       </ul>

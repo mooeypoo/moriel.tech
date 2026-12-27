@@ -8,7 +8,7 @@ const { star, given, others } = pickTalks(talks, site)
 
 <template>
   <section class="talks" aria-labelledby="talks">
-    <h2 id="talks">Watch and listen</h2>
+    <h2 id="talks">{{ site.words.home.talks }}</h2>
     <VideoCover v-if="given.video" :title="star.title" :video="given.video" :note="talkCard(star).meta"><WorkPicture v-bind="talkCard(star)" /></VideoCover>
     <NuxtLink v-else :to="star.path"><WorkPicture v-bind="talkCard(star)" /></NuxtLink>
     <div class="others">

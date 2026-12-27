@@ -17,7 +17,7 @@ const rows = listDeliveries(talks)
     </ul>
   </section>
   <div class="r-talks">
-    <h2>Everything so far</h2>
+    <h2>{{ site.words.talks.all }}</h2>
     <table>
       <thead><tr><th>Year</th><th>Title</th><th>Where</th><th>Link</th></tr></thead>
       <tbody>
@@ -28,5 +28,5 @@ const rows = listDeliveries(talks)
       </tbody>
     </table>
   </div>
-  <RetroInvite title="Want one of these at your event?" />
+  <RetroInvite :title="site.words.invite.talks" />
 </template>
