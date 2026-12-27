@@ -113,7 +113,7 @@ They open in a new tab by themselves, wherever you write them. Links within the 
 
 Every era shows the same content, so you never add anything twice. Headings and lines that both today's design and the older ones show are under `words:` in `content/site.yml`.
 
-After you change a page's layout, run `npm run build` and then `npm run test:content`. It compares every page in every era with today's, and names the words that only one of them has.
+The tests check that no era leaves out a link or a paragraph that today has. Eras may add jokes.
 
 What is special to an era is in its own folder, like `eras/1997/`:
 

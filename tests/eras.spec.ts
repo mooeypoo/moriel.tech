@@ -734,6 +734,37 @@ test('the future leads back to simpler times', async ({ page }) => {
   await expect(page.getByText('This is Moriel\'s site through the lens of 1997.')).toBeInViewport()
 })
 
+/** Everything a page links to, and its words. Eras may put a paragraph's parts in another order, but not leave them out. */
+const contentOf = (page: Page) => page.locator('main').evaluate((main) => {
+  const words = (s: string): string[] => s.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? []
+  return {
+    links: [...new Set([...main.querySelectorAll('a')].filter(a => a.checkVisibility()).map(a => a.getAttribute('href')!.replace(/[?#].*/, '')))],
+    texts: [...main.querySelectorAll('p, li')].filter(p => p.checkVisibility() && !p.closest('form') && !p.querySelector('p, li, h2, h3')).map(p => words((p as HTMLElement).innerText)).filter(w => w.length > 5),
+    all: words((main as HTMLElement).innerText),
+  }
+})
+for (const era of ERAS.filter(e => e !== 'today')) {
+  test(`${era} has everything that today has`, async ({ page, request }) => {
+    test.slow()
+    const sitemap = await (await request.get('/sitemap.xml')).text()
+    const paths = [...sitemap.matchAll(/<loc>https:\/\/moriel\.tech(.*?)<\/loc>/g)].map(m => m[1] || '/')
+    expect(paths.length).toBeGreaterThan(15)
+    const then = await page.context().browser()!.newContext()
+    const old = await then.newPage()
+    for (const path of paths) {
+      await page.goto(`${path}?era=today`)
+      await expect(page.locator('[data-era="today"]')).toBeVisible()
+      await old.goto(`${path}?era=${era}`)
+      await expect(old.locator(`[data-era="${era}"]`)).toBeVisible()
+      const [now, was] = [await contentOf(page), await contentOf(old)]
+      expect(now.links.filter(l => !was.links.includes(l)), `links missing from ${path}`).toEqual([])
+      const lost = now.texts.filter(t => t.filter(w => !was.all.includes(w)).length > 1).map(t => t.join(' '))
+      expect(lost, `text missing from ${path}`).toEqual([])
+    }
+    await then.close()
+  })
+}
+
 test('a page keeps its text when the rest of the files are gone, like after a new version', async ({ page }) => {
   await open(page, '/', '2018')
   await page.route(/\/_nuxt\//, route => route.fulfill({ status: 404, body: '' }))
