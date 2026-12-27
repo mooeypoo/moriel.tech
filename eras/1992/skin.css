@@ -257,3 +257,27 @@
     padding-inline: 12px;
   }
 }
+
+/* A page that never arrives */
+.e1992 .r-crawl {
+  max-width: 20rem;
+  height: 16px;
+  border: 1px solid #000;
+}
+.e1992 .r-crawl i {
+  display: block;
+  width: 48%;
+  height: 100%;
+  background: #000;
+  animation: crawl 5s steps(12);
+}
+@keyframes crawl {
+  from {
+    width: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .e1992 .r-crawl i {
+    animation: none;
+  }
+}

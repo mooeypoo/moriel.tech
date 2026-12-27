@@ -1,8 +1,8 @@
 import type { Component } from 'vue'
 import type { Era, RetroEra } from '~/utils/eras'
 
-/** `picture` is an era's own way to show my photo on the homepage. `portrait` replaces the photos on the About page. */
-interface Skin { top?: Component, bottom?: Component, picture?: Component, portrait?: Component }
+/** `picture` is an era's own way to show my photo on the homepage. `portrait` replaces the photos on the About page. `lost` is for addresses without a page. */
+interface Skin { top?: Component, bottom?: Component, picture?: Component, portrait?: Component, lost?: Component }
 
 // One download per era, only when somebody visits it.
 const loaders: Record<RetroEra, () => Promise<{ default: Skin }>> = {

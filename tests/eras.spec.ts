@@ -276,7 +276,7 @@ const CHECKED = [
   ['/projects', '/talks', '/talks/wait-tahw'],
   ['/projects/rtl-wtf', '/projects/techbro-skills', '/talks/when-knowledge-is-free'],
   ['/about', '/speaking', '/now'],
-  ['/videos'],
+  ['/videos', '/nothing/here'],
 ]
 for (const width of [1440, 390, 320]) {
   for (const era of ERAS) for (const paths of CHECKED) {

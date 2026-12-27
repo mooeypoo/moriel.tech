@@ -66,6 +66,6 @@ export default defineNuxtConfig({
   nitro: {
     preset: 'static',
     // /talks.html instead of /talks/index.html, so opening /talks doesn't need a redirect.
-    prerender: { autoSubfolderIndex: false, crawlLinks: true, failOnError: true, routes: ['/', '/thanks', '/404.html'] },
+    prerender: { autoSubfolderIndex: false, crawlLinks: true, failOnError: true, routes: ['/', '/thanks', '/lost'] },
   },
 })

@@ -135,3 +135,14 @@
 .retro .f-title a:hover {
   text-decoration: underline;
 }
+
+/* An address without a page: the way to the real site has to stand out from the joke. */
+.retro .r-real {
+  max-width: 40rem;
+  margin: 1.2rem 0;
+  padding: 0.4rem 1rem;
+  border: 2px solid currentcolor;
+}
+.retro .r-asked {
+  overflow-wrap: anywhere;
+}

@@ -373,3 +373,10 @@
     padding-left: 0.8rem;
   }
 }
+.e2000 main .r-intro {
+  margin: 0 0 1rem;
+}
+.e2000 main .r-intro a {
+  color: #ffd1f1;
+  font-weight: 700;
+}
