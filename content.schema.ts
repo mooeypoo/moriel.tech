@@ -90,8 +90,7 @@ export const pageSchema = z.object({
   /** The big words on the page, when they differ from the title. */
   heading: z.string().optional(),
   description: z.string(),
-  photo: image.optional(),
-  photoAlt: z.string().optional(),
+  photos: z.array(z.object({ file: image, alt: z.string() })).default([]),
   updated: date.optional(),
   /** true once Moriel has edited the text. */
   reviewed: z.boolean().default(false),

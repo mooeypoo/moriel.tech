@@ -308,6 +308,7 @@ const wrongTabs = (page: Page) => page.evaluate(() => [...document.querySelector
   .filter(a => (/^http/.test(a.protocol) && a.host !== location.host) !== (a.target === '_blank' && a.getAttribute('aria-describedby') === 'new-tab')).map(a => a.href))
 
 test('links to other sites open in a new tab, on every page', async ({ page, request }) => {
+  test.slow() // it opens them all
   const sitemap = await (await request.get('/sitemap.xml')).text()
   for (const [, path] of sitemap.matchAll(/<loc>https:\/\/moriel\.tech(.*?)<\/loc>/g)) {
     await open(page, path || '/')
@@ -661,6 +662,21 @@ for (const [era, title] of Object.entries(TITLES)) {
       await page.locator('[data-era]').getByRole('link', { name: era === '1989' ? `[${name}]` : name, exact: true }).click()
       await expect(page.locator('main h1')).toHaveText('Software is human.', { ignoreCase: true })
       await expect(page).toHaveURL(era === 'today' ? /:\d+\/$/ : new RegExp(`/\\?era=${era}$`))
+    }
+  })
+}
+
+for (const era of ['today', '1997', '2000', '2012', '2018', 'future']) {
+  test(`my photos on the About page stay small in ${era}`, async ({ page }) => {
+    await open(page, '/about', era)
+    for (const width of [1920, 1280, 390]) {
+      await page.setViewportSize({ width, height: 900 })
+      await expect(page.locator('main .photos img')).toHaveCount(2)
+      for (const photo of await page.locator('main .photos img').all()) {
+        const box = (await photo.boundingBox())!
+        expect(box.width, `at ${width}px`).toBeLessThanOrEqual(220)
+        expect(Math.abs(box.height - box.width), `square at ${width}px`).toBeLessThan(15)
+      }
     }
   })
 }

@@ -11,7 +11,9 @@ await usePerson(await useSite())
   <!-- One page for every era. All the words are in content/pages/about.md: each "##" heading becomes a section here. -->
   <div class="about">
     <section class="opening">
-      <EraPicture v-if="about.photo" :src="about.photo" v-bind="choices(about.photo)" fetchpriority="high" :alt="about.photoAlt" width="320" height="320" />
+      <div v-if="about.photos.length" class="photos">
+        <EraPicture v-for="p in about.photos" :key="p.file" :src="p.file" v-bind="choices(p.file, '240px')" :alt="p.alt" width="320" height="320" />
+      </div>
       <div>
         <h1>{{ about.heading ?? about.title }}</h1>
         <DraftNote :reviewed="about.reviewed" />
@@ -28,11 +30,16 @@ await usePerson(await useSite())
 </template>
 
 <style scoped>
-.retro .opening img { max-width: 45%; margin: 1rem 0; }
-.today .opening { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 88px); padding: clamp(40px, 5vw, 80px) var(--pad) clamp(56px, 7vw, 112px); }
-.today .opening img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 24px; }
+.retro .photos { margin: 1rem 0; }
+.retro .photos img { width: min(200px, calc(50% - .5rem)); height: auto; aspect-ratio: 1; object-fit: cover; }
+
+/* 1989 and 1992 have links in place of pictures. */
+.retro .photos:has(.r-file) { display: block; }
+.today .opening { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: clamp(28px, 4vw, 64px); padding: clamp(40px, 5vw, 80px) var(--pad) clamp(56px, 7vw, 112px); }
+.today .photos { display: grid; gap: 20px; align-content: start; }
+.today .photos img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 24px; }
 .today h1 { font-size: clamp(3.4rem, 8vw, 8.4rem); line-height: .88; }
-.today .story { max-width: 34em; margin-top: 2rem; color: var(--soft); font-size: clamp(1.2rem, 1.5vw, 1.4rem); }
+.today .story { max-width: 38em; margin-top: 2rem; color: var(--soft); font-size: clamp(1.2rem, 1.5vw, 1.4rem); }
 .today .story :deep(p:first-child) { color: var(--ink); font-size: 1.3em; font-weight: 700; line-height: 1.35; }
 .today .part { padding: clamp(56px, 6vw, 96px) var(--pad); }
 .today .part:nth-of-type(even) { background: var(--deep); }
@@ -52,6 +59,6 @@ await usePerson(await useSite())
 
 @media (max-width: 800px) {
   .today .opening, .today .credits-and-thanks, .today .other-hats .group { grid-template-columns: minmax(0, 1fr); }
-  .today .opening img { aspect-ratio: 1; }
+  .today .photos { grid-template-columns: repeat(2, minmax(0, 140px)); gap: 14px; }
 }
 </style>
