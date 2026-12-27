@@ -665,6 +665,18 @@ test('2012 brags, and its share buttons share nothing', async ({ page }) => {
   expect(asked.filter(u => !/^(data:|http:\/\/localhost)/.test(u))).toEqual([])
 })
 
+test('1989 draws me with letters, once', async ({ page }) => {
+  await open(page, '/about', '1989')
+  await expect(page.getByRole('img', { name: /^Moriel Schottlender, drawn/ })).toHaveCount(1)
+  await expect(page.locator('.r-file')).toHaveCount(0)
+  // Every line of the computer is as wide as its frame.
+  const lines = (await page.locator('.r-portrait').innerText()).split('\n')
+  expect(lines).toHaveLength(17)
+  expect(lines.slice(0, 14).map(l => l.length)).toEqual(Array(14).fill(27))
+  await page.setViewportSize({ width: 320, height: 700 })
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
+})
+
 test('1989 explains that the web isn\'t there yet', async ({ page }) => {
   await open(page, '/', '1989')
   await expect(page.getByText('there\'s no web yet')).toBeInViewport()
