@@ -1,7 +1,7 @@
 ---
 title: WikiRealms
 tagline: Every Wikipedia article is a world.
-group: playground
+group: tools
 status: live
 url: https://wikirealms.netlify.app
 added: "2026-08-31"
