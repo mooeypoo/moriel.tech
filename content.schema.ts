@@ -1,6 +1,7 @@
 // The shape of every content file. The site and `scripts/validate-content.ts` both use it.
 import { z } from 'zod'
 
+const era = z.enum(['1989', '1992', '1997', '2000', '2012', '2018', 'today', 'future'])
 const url = z.string().regex(/^https?:\/\/\S+$/, 'must be a full address, starting with https://')
 const image = z.string().regex(/^\/img\/\S+$/, 'must be a file in public/, written like /img/projects/name.webp')
 const date = z.string({ error: 'must be a date in quotes, like "2026-12-26", "2026-12" or "2026"' })
@@ -24,7 +25,7 @@ const promo = z.object({
   popup: z.object({ title: z.string(), text: z.string(), icon: image }),
   /** Different words for some eras. A list, because Nuxt Content breaks keys that are numbers, like 1989. */
   popupEras: z.array(z.object({
-    era: z.enum(['1989', '1992', '1997', '2000', '2012', '2018', 'today', 'future']),
+    era,
     title: z.string(),
     text: z.string(),
   })).default([]),
@@ -130,7 +131,8 @@ export const siteSchema = z.object({
     themes: slugs,
     links: z.array(z.object({ label: z.string(), url })).min(1),
   })),
-  nav: z.array(menuLink),
+  /** `eras` renames a link in some eras. Optional, because Nuxt Content ignores defaults inside a list. */
+  nav: z.array(menuLink.extend({ eras: z.array(z.object({ era, label: z.string() })).optional() })),
   socials: z.array(menuLink.extend({ me: z.boolean().optional() })),
   signoff: z.string(),
 })

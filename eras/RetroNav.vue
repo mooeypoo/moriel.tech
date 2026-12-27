@@ -2,9 +2,10 @@
 import type { Site } from '~/utils/site'
 
 const props = defineProps<{ site: Site, separator?: string }>()
+const { era } = useEra()
 const items = computed(() => [
   { label: 'Home', url: '/' },
-  ...props.site.nav,
+  ...props.site.nav.map(({ label, url, eras }) => ({ label: eras?.find(e => e.era === era.value)?.label ?? label, url })),
   { label: 'Invite me', url: '/speaking' },
   { label: props.site.promoted.promo.button, url: props.site.promoted.url },
 ])
