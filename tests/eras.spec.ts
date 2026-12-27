@@ -610,10 +610,54 @@ for (const width of [1280, 390, 320]) test(`the popups of the future open each o
   expect(violations.map(v => v.id)).toEqual([])
   await popup.getByRole('button', { name: 'I miss the popups' }).click()
   await expect(shown).toContainText('Are you a robot?')
-  await expect(page.locator('.f-last .help-bubble')).toBeVisible()
   await page.getByRole('button', { name: 'Stop helping me' }).click()
   await expect(popup).toHaveCount(0)
-  await expect(page.locator('.f-last')).toHaveCount(0)
+})
+
+test('the price list of the future sells nothing', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await open(page, '/', 'future')
+  const prices = page.getByRole('region', { name: 'Pick a plan' })
+  await prices.getByRole('button', { name: 'Choose Pro' }).click()
+  await expect(prices.getByRole('status')).toContainText('I can\'t take your money')
+  await expect(prices.locator('form, input, a')).toHaveCount(0)
+  expect((await new AxeBuilder({ page }).analyze()).violations.map(v => v.id)).toEqual([])
+  await page.getByRole('button', { name: 'Stop helping me' }).click()
+  await expect(prices).toHaveCount(0)
+})
+
+test('the assistant can sound human, and never touches the page\'s own words', async ({ page }) => {
+  await page.addInitScript(() => { Math.random = () => 0 })
+  await open(page, '/talks', 'future')
+  const title = page.locator('main .help-bubble').first()
+  await expect(title).toContainText('may be hard to scale')
+  const own = await ownWords(page)
+  await page.getByRole('button', { name: 'Humanize' }).click()
+  await expect(title).toContainText('“Talks and podcasts” may be')
+  await expect(title.locator('.help-label')).toHaveText(/^[^A-Z]+ (lol|tbh|haha|idk|sorry|lmao)$/)
+  expect(await ownWords(page)).toBe(own)
+  await page.getByRole('button', { name: 'Be AI again' }).click()
+  await expect(title.locator('.help-label')).toHaveText('Suggested edit')
+})
+
+test('the assistant gets worse from page to page, until humans help', async ({ page }) => {
+  await open(page, '/', 'future')
+  const visit = (name: string) => page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name, exact: true }).click()
+  const worn = page.locator('.f-worn')
+  await visit('Talks')
+  await expect(page).toHaveURL(/talks/)
+  await expect(worn).toHaveCount(0)
+  for (const [name, quality] of [['Projects', 80], ['Videos', 60], ['About', 40], ['Now', 20], ['Invite me', 0]] as const) {
+    await visit(name)
+    await expect(worn).toContainText(`${quality}%`)
+  }
+  await expect(page.locator('.f-last .help-label')).toHaveText(/^(words\W*)+$/i)
+  // Around the form, everything still makes sense.
+  await expect(page.locator('.help-way-out')).toContainText('This form works, and a human reads it.')
+  await page.getByRole('button', { name: 'Let it learn from humans again' }).click()
+  await expect(worn).toHaveCount(0)
+  await expect(page.locator('.f-sign p:focus')).toBeVisible()
+  await expect(page.locator('.f-last .help-label')).not.toHaveText(/^(words\W*)+$/i)
 })
 
 test('the form of the future sends only your own words', async ({ page }) => {

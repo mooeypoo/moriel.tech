@@ -4,7 +4,8 @@
  * To add one, copy a line in any list. The assistant picks at random, and repeats itself only when it runs out.
  */
 export interface Button { label: string, reply: string }
-export interface Remark { label: string, text: string, buttons: Button[] }
+/** "clear" remarks always make sense, even when the assistant has worn out. */
+export interface Remark { label: string, text: string, buttons: Button[], clear?: boolean }
 export interface Seen { title: string, words: number, items: number, rows: number, pictures: number }
 type Say = (_seen: Seen) => Remark
 
@@ -37,9 +38,10 @@ const ON_TITLE: Say[] = [
 ]
 export const onTitle = (seen: Seen) => pick(ON_TITLE)!(seen)
 
-export const ASSUMED = joke('To save time, I assumed:', 'Your name has two parts, in English letters. You read from left to right. You\'re in California. You wanted this.', 'That\'s all wrong', 'Thank you for your feedback! I\'ve assumed that it was positive.')
+export const ASSUMED: Remark = { clear: true, ...joke('To save time, I assumed:', 'Your name has two parts, in English letters. You read from left to right. You\'re in California. You wanted this.', 'That\'s all wrong', 'Thank you for your feedback! I\'ve assumed that it was positive.') }
 
 export const ON_THANKS: Remark = {
+  clear: true,
   label: 'Meeting notes',
   text: 'Moriel\'s agent met with your agent. They agreed to circle back. No humans were consulted. Kidding: a human reads these.',
   buttons: [],
@@ -153,7 +155,15 @@ export const POPUPS: Remark[] = [
 ]
 export const NO_MORE_POPUPS: Remark = { label: 'That was the last popup', text: 'I closed them all for you. I also opened them. Please rate me five stars.', buttons: [{ label: 'I miss the popups', reply: '' }] }
 
-/** One popup at the end of every page. */
+/** The price list on the homepage. The answers say that nothing is for sale. */
+export const PLANS = [
+  { name: 'Free', price: '$0, and all your attention', features: ['3 thoughts a day', 'Help you didn\'t ask for', 'Ads for boats'], button: 'Choose Free', reply: 'You already have it. Everybody does. I\'m sorry.' },
+  { name: 'Pro', price: '$20 a month', features: ['The same 3 thoughts, faster', 'A badge', 'An email about your badge'], button: 'Choose Pro', reply: 'I can\'t take your money, because I\'m a joke. Buy a friend lunch.' },
+  { name: 'Ultra', price: '$200 a month, or one small boat', features: ['A second assistant, to check the first', 'A third, to calm them down', 'A bigger badge'], button: 'Choose Ultra', reply: 'All three assistants said no. It\'s the first thing they\'ve agreed on.' },
+  { name: 'Go outside', price: '$0, for real', features: ['Unlimited thoughts', 'Works offline', 'Trees', 'Weather in full resolution', 'Other people', 'Dogs', 'No badge'], button: 'Go outside', reply: 'Great choice! This site will still be here when you\'re back.', best: true },
+]
+
+/** One popup at the end of every page, except the homepage. */
 const AT_THE_END: Remark[] = [
   {
     label: 'While you were reading, I rebuilt this site',

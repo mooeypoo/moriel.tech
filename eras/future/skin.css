@@ -21,6 +21,7 @@
 .efuture main,
 .efuture > nav,
 .efuture .f-last,
+.efuture .f-prices,
 .efuture .f-end,
 .efuture footer {
   max-width: 1120px;
@@ -48,8 +49,21 @@
   line-height: 1.15;
   letter-spacing: -0.02em;
 }
-.efuture .f-sign button {
+.efuture .f-sign p:focus {
+  outline: 0;
+}
+.efuture .f-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
   margin-left: auto;
+}
+.efuture .f-worn {
+  flex: 1 0 100%;
+  max-width: none !important;
+}
+.efuture .f-sign .f-worn button {
+  margin-left: 8px;
 }
 .efuture .f-chat {
   padding-top: 0 !important;
@@ -78,6 +92,7 @@
 .efuture .f-top button,
 .efuture .f-end button,
 .efuture .f-last button,
+.efuture .f-prices button,
 .efuture .help-bubble button,
 .efuture .help-way-out button,
 .efuture .help-popups button,
@@ -94,6 +109,7 @@
 }
 .efuture .f-top button:hover,
 .efuture .f-end button:hover,
+.efuture .f-prices button:hover,
 .efuture .help-bubble button:hover,
 .efuture .help-way-out button:hover,
 .efuture .help-popups button:hover,
@@ -165,6 +181,47 @@
 .efuture .f-last .help-bubble {
   max-width: 460px;
   margin: 0 auto;
+}
+
+/* The price list */
+.efuture .f-prices > ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 14px;
+  margin: 18px 0;
+  padding: 0;
+  list-style: none;
+}
+.efuture .f-prices > ul > li {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 18px;
+  border: 1px solid #8a7fb0;
+  border-radius: 18px;
+  background: #fff;
+}
+.efuture .f-prices > ul > .f-outside {
+  border-color: #0b5d3b;
+  background: #0b5d3b;
+  color: #fff;
+}
+.efuture .f-prices h3,
+.efuture .f-prices p {
+  margin: 0;
+}
+.efuture .f-prices h3 {
+  font-size: 1.5rem;
+}
+.efuture .f-price {
+  font-weight: 600;
+}
+.efuture .f-prices .help-buttons {
+  margin-top: auto;
+}
+.efuture .f-prices .f-answer:not(:empty) {
+  background: #1d1633;
+  color: #fff;
 }
 
 /* Everything important gets a sparkle, because that means AI. */
@@ -509,8 +566,12 @@
     margin: 30px 16px;
     padding: 22px 18px;
   }
-  .efuture .f-sign button {
-    margin-left: 0;
+  .efuture .f-controls {
+    margin: 6px 0 0;
+  }
+  .efuture .f-sign .f-worn button {
+    display: block;
+    margin: 6px 0 0;
   }
 }
 @media (prefers-reduced-motion: reduce) {

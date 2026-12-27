@@ -37,7 +37,7 @@ A brainstorm with Moriel first. Nothing here is decided. The goal: publishing a 
 
 Decided with Moriel before launch:
 
-- **The future is a parody of AI.** An assistant interrupts every page, and the homepage has popups that open other popups. It must be obvious that this isn't the real site, there is always a way back, and the real content is never changed or covered. Old `?era=future` links keep working.
+- **The future is a parody of AI.** An assistant interrupts every page, and the homepage has popups that open other popups and a price list that sells nothing. The assistant gets worse the more pages you open. It must be obvious that this isn't the real site, there is always a way back, and the real content is never changed or covered. Old `?era=future` links keep working.
 - **2018 is added**, between 2012 and today: cookie banner, notification request, "We've updated our privacy policy", flat illustration, buzzwords, and reading times. All of it is for show, and the site still sets no cookies.
 - **2012** gets share buttons that load nothing, a pointless QR code, and "This site is responsive!".
 - **1992** gets back the old site's joke: pictures are tiny and take forever to load.
