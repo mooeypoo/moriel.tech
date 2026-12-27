@@ -2,8 +2,11 @@
 title: About
 heading: Hi, I'm Moriel
 description: Who Moriel Schottlender is, other writing, and thanks.
-photo: /img/speaker/moriel-smiling.jpg
-photoAlt: Moriel Schottlender smiling, with short dark curly hair, colorful glasses and a striped shirt
+photos:
+  - file: /img/speaker/moriel-formal.jpg
+    alt: Moriel Schottlender, with short red hair and dark-framed glasses, looking at the camera
+  - file: /img/speaker/moriel-smiling.jpg
+    alt: Moriel Schottlender smiling, with short dark curly hair, colorful glasses and a striped shirt
 reviewed: false
 ---
 

@@ -14,7 +14,7 @@ The new site is built on the `redesign` branch, one pull request per milestone. 
 | **M7** | Write-up drafts for every project and talk, for Moriel to edit | Done |
 | **M8** | Search and sharing details, link checks, and final speed and accessibility reports | Done |
 | **M9** | The future becomes a parody of AI, with its own contact page | Done |
-| **M10** | A new era, 2018, plus touches to 1989 and 2012 | In review |
+| **M10** | A new era, 2018, plus touches to the older ones | Done |
 
 ## Before launch
 
@@ -40,8 +40,8 @@ Decided with Moriel before launch:
 - **The future is a parody of AI.** An assistant interrupts every page. It must be obvious that this isn't the real site, there is always a way back, and the real content is never changed or covered. Old `?era=future` links keep working.
 - **2018 is added**, between 2012 and today: cookie banner, notification request, "We've updated our privacy policy", flat illustration, buzzwords, and reading times. All of it is for show, and the site still sets no cookies.
 - **2012** gets share buttons that load nothing, a pointless QR code, and "This site is responsive!".
-- **1992** gets back the photo that takes forever to load, from the old site.
-- **1989** says that there's no web yet, and what a BBS is.
+- **1992** gets back the old site's joke: pictures are tiny and take forever to load.
+- **1989** says that there's no web yet, and what a BBS is. The About page has one portrait drawn with letters and symbols.
 - Eight stops is the most the slider should hold on a phone.
 
 Still open, for after launch: what happens to "today" when it's old enough to be an era of its own?

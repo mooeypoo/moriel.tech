@@ -308,6 +308,7 @@ const wrongTabs = (page: Page) => page.evaluate(() => [...document.querySelector
   .filter(a => (/^http/.test(a.protocol) && a.host !== location.host) !== (a.target === '_blank' && a.getAttribute('aria-describedby') === 'new-tab')).map(a => a.href))
 
 test('links to other sites open in a new tab, on every page', async ({ page, request }) => {
+  test.slow() // it opens them all
   const sitemap = await (await request.get('/sitemap.xml')).text()
   for (const [, path] of sitemap.matchAll(/<loc>https:\/\/moriel\.tech(.*?)<\/loc>/g)) {
     await open(page, path || '/')
@@ -444,8 +445,8 @@ test('nothing keeps moving for more than five seconds, unless there is a way to 
   for (const era of ['today', ...ERAS.filter(e => e !== 'today')]) {
     await open(page, '/', era)
     const endless = await page.evaluate(() => document.getAnimations().filter(a => Number(a.effect!.getComputedTiming().endTime) > 5000).length)
-    // The slow photo of 1992 has no button, on purpose: it takes ten seconds, once.
-    expect(endless, era).toBe(era === '1997' || era === '1992' ? 1 : 0)
+    // The slow pictures of 1992 have no button, on purpose: each takes ten seconds, once.
+    expect(endless, era).toBe({ 1992: 2, 1997: 1 }[era] ?? 0)
   }
   await open(page, '/', '1997')
   const sign = page.getByAltText('Under construction')
@@ -466,14 +467,34 @@ test('with reduced motion, nothing moves in any era', async ({ browser }) => {
   expect(await page.getByAltText('Under construction').evaluate(img => (img as HTMLImageElement).currentSrc)).toContain('still')
 })
 
-test('eras without pictures link to them and say what they show', async ({ page, request }) => {
-  for (const era of ['1989', '1992']) {
-    await open(page, '/projects/dddnd', era)
-    await expect(page.locator('main img:visible')).toHaveCount(0)
-    await expect(page.locator('.r-file')).toContainText('gold castle emblem')
-    expect((await request.get((await page.getByRole('link', { name: 'Picture' }).getAttribute('href'))!)).ok()).toBe(true)
-  }
+test('1989 links to pictures and says what they show', async ({ page, request }) => {
+  await open(page, '/projects/dddnd', '1989')
+  await expect(page.locator('main img:visible')).toHaveCount(0)
+  await expect(page.locator('.r-file')).toContainText('gold castle emblem')
+  expect((await request.get((await page.getByRole('link', { name: 'Picture' }).getAttribute('href'))!)).ok()).toBe(true)
 })
+
+for (const [path, count] of [['/projects/dddnd', 1], ['/talks/wait-tahw', 1], ['/about', 2], ['/', 2]] as const) {
+  test(`the pictures on ${path} load slowly in 1992, once you can see them`, async ({ page }) => {
+    await open(page, path, '1992')
+    const pictures = page.locator('main .r-slow')
+    await expect(pictures).toHaveCount(count)
+    await expect(page.locator('.r-file')).toHaveCount(0)
+    for (const picture of await pictures.all()) {
+      await picture.scrollIntoViewIfNeeded()
+      await expect(picture).toHaveClass(/loading/)
+      await expect(picture).toContainText('Loading image…')
+      const img = picture.locator('img')
+      await expect(img).toHaveAttribute('alt', /\w+ \w+/)
+      // Tiny, and stretched.
+      await expect.poll(() => img.evaluate(el => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0)
+      expect(await img.evaluate(el => (el as HTMLImageElement).naturalWidth)).toBeLessThanOrEqual(96)
+      expect((await img.boundingBox())!.width).toBeGreaterThan(150)
+      await img.evaluate(el => el.getAnimations()[0]!.finish())
+      await expect(picture).not.toContainText('Loading')
+    }
+  })
+}
 
 test('the Flash intro can be skipped', async ({ page }) => {
   await open(page, '/', '2000')
@@ -644,12 +665,62 @@ test('2012 brags, and its share buttons share nothing', async ({ page }) => {
   expect(asked.filter(u => !/^(data:|http:\/\/localhost)/.test(u))).toEqual([])
 })
 
+test('1989 draws me with letters, once', async ({ page }) => {
+  await open(page, '/about', '1989')
+  await expect(page.getByRole('img', { name: /^Moriel Schottlender, drawn/ })).toHaveCount(1)
+  await expect(page.locator('.r-file')).toHaveCount(0)
+  // Every line of the computer is as wide as its frame.
+  const lines = (await page.locator('.r-portrait').innerText()).split('\n')
+  expect(lines).toHaveLength(17)
+  expect(lines.slice(0, 14).map(l => l.length)).toEqual(Array(14).fill(27))
+  await page.setViewportSize({ width: 320, height: 700 })
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
+})
+
 test('1989 explains that the web isn\'t there yet', async ({ page }) => {
   await open(page, '/', '1989')
   await expect(page.getByText('there\'s no web yet')).toBeInViewport()
   await expect(page.locator('.dial')).toContainText('No web yet: 1989')
   await page.getByRole('button', { name: 'Go to a later web' }).click()
   await expect(page.locator('.dial')).toContainText('The web of 1992')
+})
+
+// 1992 has a window instead of a title. 1989 puts every link in brackets.
+const TITLES = { 1989: 'MORIEL\'S BOARD', 1992: '', 1997: 'Moriel\'s Home Page', 2000: 'Moriel does tech', 2012: 'Moriel Schottlender', 2018: 'moriel', today: 'Moriel Schottlender, home', future: 'Welcome to the future' }
+for (const [era, title] of Object.entries(TITLES)) {
+  test(`${era} has a way back to the main page`, async ({ page }) => {
+    for (const name of [era === 'today' ? '' : 'Home', title].filter(Boolean)) {
+      await open(page, '/talks/wait-tahw', era)
+      await page.locator('[data-era]').getByRole('link', { name: era === '1989' ? `[${name}]` : name, exact: true }).click()
+      await expect(page.locator('main h1')).toHaveText('Software is human.', { ignoreCase: true })
+      await expect(page).toHaveURL(era === 'today' ? /:\d+\/$/ : new RegExp(`/\\?era=${era}$`))
+    }
+  })
+}
+
+for (const era of ['today', '1997', '2000', '2012', '2018', 'future']) {
+  test(`my photos on the About page stay small in ${era}`, async ({ page }) => {
+    await open(page, '/about', era)
+    for (const width of [1920, 1280, 390]) {
+      await page.setViewportSize({ width, height: 900 })
+      await expect(page.locator('main .photos img')).toHaveCount(2)
+      for (const photo of await page.locator('main .photos img').all()) {
+        const box = (await photo.boundingBox())!
+        expect(box.width, `at ${width}px`).toBeLessThanOrEqual(220)
+        expect(Math.abs(box.height - box.width), `square at ${width}px`).toBeLessThan(15)
+      }
+    }
+  })
+}
+
+test('my photo has the quality of its year', async ({ page }) => {
+  for (const [era, width] of [['1992', 50], ['1997', 150], ['2012', 0], ['future', 0]] as const) {
+    await open(page, '/', era)
+    const photo = page.getByAltText('Moriel Schottlender')
+    await expect(photo).toBeVisible()
+    await expect.poll(() => photo.evaluate(img => (img as HTMLImageElement).naturalWidth), era).toBeGreaterThan(0)
+    if (width) expect(await photo.evaluate(img => (img as HTMLImageElement).naturalWidth), era).toBe(width)
+  }
 })
 
 test('the picture of 1992 takes ten seconds, gets stuck, and finishes', async ({ page }) => {
@@ -661,13 +732,13 @@ test('the picture of 1992 takes ten seconds, gets stuck, and finishes', async ({
     return Math.round(Number(/([\d.]+)%/.exec(getComputedStyle(img).clipPath)?.[1] ?? 0))
   }, ms)
   const top = (await page.locator('main h1').boundingBox())!.y
-  await expect(page.getByText('Loading image…')).toBeVisible()
+  await expect(page.locator('.r-hero .r-slow p')).toHaveText('Loading image…')
   expect(await missingAt(0)).toBe(100)
   expect(await missingAt(4500)).toBe(48)
   expect(await missingAt(6500)).toBe(48)
   expect(await missingAt(9000)).toBeLessThan(20)
   await missingAt(9950)
-  await expect(page.getByText('Loading image…')).toHaveCount(0)
+  await expect(page.locator('.r-hero .r-slow p')).toHaveCount(0)
   expect(await picture.evaluate(img => img.getAnimations().length)).toBe(0)
   expect((await page.locator('main h1').boundingBox())!.y).toBe(top)
 })

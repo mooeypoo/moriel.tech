@@ -12,7 +12,7 @@ function skip() {
 </script>
 
 <template>
-  <header class="r-banner"><img src="/img/clipart-notebookpencil.png" alt="" width="84" height="84"><b>Moriel does tech</b></header>
+  <header class="r-banner"><img src="/img/clipart-notebookpencil.png" alt="" width="84" height="84"><b><NuxtLink to="/">Moriel does tech</NuxtLink></b></header>
   <div v-if="route.path === '/' && !skipped" class="r-intro" role="region" aria-label="Flash intro">
     <p>Loading Flash intro... 99%</p><span class="r-load" aria-hidden="true"><i /></span>
     <button type="button" @click="skip">Skip intro &gt;&gt;</button>

@@ -103,7 +103,7 @@ You can send people straight to one kind of request, for example `moriel.tech/sp
 
 ## Change the About and Now pages
 
-They are plain text files: `content/pages/about.md` and `content/pages/now.md`. Each `##` heading becomes a section on the page. On the Now page, change `updated:` when you edit it.
+They are plain text files: `content/pages/about.md` and `content/pages/now.md`. Each `##` heading becomes a section on the page. On the Now page, change `updated:` when you edit it. The photos at the top of About are the `photos:` list.
 
 ## Links to other sites
 

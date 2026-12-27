@@ -122,3 +122,16 @@
 .retro nav a[aria-current="page"] {
   font-weight: 700;
 }
+
+/* The title at the top leads home, and looks like a title. */
+.retro .r-title a,
+.retro .r-banner a,
+.retro .f-title a {
+  color: inherit;
+  text-decoration: none;
+}
+.retro .r-title a:hover,
+.retro .r-banner a:hover,
+.retro .f-title a:hover {
+  text-decoration: underline;
+}

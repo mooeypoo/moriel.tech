@@ -10,9 +10,10 @@ const still = '/img/under-construction-still.gif'
 
 <template>
   <header class="r-top" :class="{ stopped }">
-    <p class="r-title">Moriel's Home Page</p>
+    <p class="r-title"><NuxtLink to="/">Moriel's Home Page</NuxtLink></p>
     <template v-if="route.path === '/'">
-      <img class="r-me" src="/img/moriel.webp" width="130" height="130" alt="Moriel Schottlender">
+      <!-- 150 pixels, stretched, as was the custom. -->
+      <img class="r-me" src="/img/moriel-150px.jpg" width="200" height="200" alt="Moriel Schottlender">
       <picture>
         <source media="(prefers-reduced-motion: reduce)" :srcset="still">
         <img :src="stopped ? still : '/img/under-construction.gif'" width="574" height="51" alt="Under construction">

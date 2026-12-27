@@ -23,7 +23,7 @@ function toggle() {
 <template>
   <header class="f-top">
     <div class="f-sign">
-      <p class="f-title">Welcome to the future</p>
+      <p class="f-title"><NuxtLink to="/">Welcome to the future</NuxtLink></p>
       <p>Written by a human. Interrupted by AI.<br>Help given on this page: {{ quiet ? 0 : given }}. Help asked for: 0.</p>
       <button type="button" :aria-pressed="quiet" @click="toggle">{{ quiet ? 'Help me again' : 'Stop helping me' }}</button>
     </div>

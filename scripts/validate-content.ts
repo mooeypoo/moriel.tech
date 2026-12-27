@@ -72,9 +72,8 @@ for (const { title, link } of speaker?.topics ?? []) {
   const [, folder, slug] = /^\/(projects|talks)\/([^/]+)$/.exec(link?.url ?? '') ?? []
   if (link && !(folder ? exists(folder, slug!) : /^https?:\/\//.test(link.url))) report('speaker.yml', `topics: "${title}" links to ${link.url}, which doesn't exist. Use a full address, or one like /talks/name`)
 }
-for (const [slug, { photo, photoAlt, updated }] of pages) {
-  if (photo) checkPicture(`pages/${slug}.md`, photo)
-  if (photo && !photoAlt) report(`pages/${slug}.md`, 'photoAlt: is missing. Describe the photo for people who can\'t see it')
+for (const [slug, { photos, updated }] of pages) {
+  for (const { file } of photos) checkPicture(`pages/${slug}.md`, file)
   if (slug === 'now' && !updated) report('pages/now.md', 'updated: is missing. Write the date you changed it, like "2026-12-26"')
 }
 

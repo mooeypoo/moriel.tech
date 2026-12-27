@@ -23,6 +23,15 @@
   color: #ff5fc0;
   margin: 0.8rem 0;
 }
+.e1989 .r-portrait {
+  width: max-content;
+  margin: 1.4rem 0;
+  font-size: 0.85rem;
+  line-height: 1.15;
+}
+.e1989 .r-portrait b {
+  color: #0ff;
+}
 .e1989 a {
   color: #0ff;
   text-decoration: none;

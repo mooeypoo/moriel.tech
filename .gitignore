@@ -103,4 +103,5 @@ playwright-report/
 
 # Copies of pictures, made before every build
 /public/img/small/
+/public/img/tiny/
 /public/img/share/

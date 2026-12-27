@@ -28,7 +28,7 @@ const cats = String.raw`/^(o.o)^\ `.repeat(12)
       <pre class="r-ansi r-welcome" aria-hidden="true">{{ welcome }}</pre>
       <pre class="r-cat" aria-hidden="true">{{ cats }}</pre>
     </template>
-    <p v-else class="r-board">MORIEL'S BOARD <span aria-hidden="true">{{ cats }}</span></p>
+    <p v-else class="r-board"><NuxtLink to="/">MORIEL'S BOARD</NuxtLink> <span aria-hidden="true">{{ cats }}</span></p>
   </header>
   <nav aria-label="Main"><p>Main menu</p><RetroNav :site="site" /></nav>
 </template>
