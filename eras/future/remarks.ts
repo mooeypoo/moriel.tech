@@ -151,7 +151,7 @@ export const POPUPS: Remark[] = [
     ],
   },
 ]
-export const NO_MORE_POPUPS = { label: 'That was the last popup', text: 'I closed them all for you. I also opened them. Please rate me five stars.', again: 'I miss the popups' }
+export const NO_MORE_POPUPS: Remark = { label: 'That was the last popup', text: 'I closed them all for you. I also opened them. Please rate me five stars.', buttons: [{ label: 'I miss the popups', reply: '' }] }
 
 /** One popup at the end of every page. */
 const AT_THE_END: Remark[] = [

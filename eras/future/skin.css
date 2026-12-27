@@ -111,10 +111,8 @@
 .efuture .f-pop {
   --step: calc(var(--left) * 5px);
 
-  display: flex;
-  flex-direction: column;
+  display: grid;
   max-width: 460px;
-  min-height: 346px; /* room for the longest one, so the page doesn't jump */
   margin: 0 auto;
   border: 2px solid #1d1633;
   border-radius: 12px;
@@ -126,6 +124,18 @@
     var(--step) var(--step) 0 1px #1d1633;
   color: #1d1633;
 }
+
+/* All in the same spot, so there's always room for the tallest one. */
+.efuture .f-pop > div {
+  display: flex;
+  flex-direction: column;
+  grid-area: 1 / 1;
+  min-width: 0;
+  visibility: hidden;
+}
+.efuture .f-pop > .f-shown {
+  visibility: visible;
+}
 .efuture .f-pop .f-bar {
   margin: 0;
   padding: 8px 14px;
@@ -135,15 +145,15 @@
   font-weight: 700;
   line-height: 1.3;
 }
-.efuture .f-pop > div,
+.efuture .f-words,
 .efuture .f-pop .help-buttons {
   margin: 0;
   padding: 12px 14px;
 }
-.efuture .f-pop > div:focus {
+.efuture .f-words:focus {
   outline: 0;
 }
-.efuture .f-pop > div p {
+.efuture .f-words p {
   margin: 0 0 8px;
   font-size: 1.2rem;
   line-height: 1.35;
@@ -151,16 +161,6 @@
 .efuture .f-pop .help-buttons {
   margin-top: auto;
   padding-top: 0;
-}
-@media (min-width: 600px) {
-  .efuture .f-pop {
-    min-height: 244px;
-  }
-}
-@media (max-width: 380px) {
-  .efuture .f-pop {
-    min-height: 420px;
-  }
 }
 .efuture .f-last .help-bubble {
   max-width: 460px;
