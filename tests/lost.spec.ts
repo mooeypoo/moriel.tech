@@ -13,6 +13,8 @@ for (const era of ERAS) {
     const main = page.locator('main')
     await expect(main.locator('h1')).toHaveCount(1)
     await expect(main).toContainText(/there's no page (here|at this address)/i)
+    await expect(main, 'the website makes an effort').toContainText('I do have something close: Wait, ?tahW')
+    await expect(main, 'nobody is blamed').not.toContainText(/typo|mistake|fault/i)
     await expect(page, 'the address stays, so a typo can be fixed').toHaveURL(/\/talk\/wait-tahw/)
     if (era !== 'today') {
       await expect(page.getByRole('region', { name: 'Era notice' })).toBeVisible()
@@ -34,7 +36,7 @@ test('an address without a page can be read without scripts, and search engines 
     const answer = await request.get(path)
     expect(answer.status(), path).toBe(404)
     const html = await answer.text()
-    expect(html).toContain('There&#39;s no page here, and it&#39;s not your fault')
+    expect(html).toContain('There&#39;s no page here')
     expect(html).toContain('href="/talks"')
     expect(html).toContain('content="noindex"')
   }

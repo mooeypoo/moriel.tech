@@ -24,20 +24,21 @@ async function goToRealSite() {
 <template>
   <div class="lost" :class="{ page: isToday }">
     <template v-if="isToday">
-      <h1>There's no page here, and it's not your fault</h1>
-      <p class="intro">Software calls this “Error 404.” That's no way to talk to a person, so here's the human version.</p>
+      <h1>You and this website expected different things</h1>
+      <p class="intro">There's no page here. Software calls that “Error 404,” which is no way to talk to a person. Here's what happened:</p>
       <dl class="human">
-        <div><dt>If you typed the address</dt><dd>People make typos. Good software expects that. <template v-if="meant">Did you mean <NuxtLink :to="meant.path">{{ meant.title }}</NuxtLink>?</template></dd></div>
-        <div><dt>If you followed a link</dt><dd>Somebody moved a page and forgot that people were using it. If the link was on this site, that somebody was me. <NuxtLink to="/contact">Tell me</NuxtLink>, and I'll fix it.</dd></div>
-        <div><dt>If you're software</dt><dd>404.</dd></div>
+        <div><dt>You expected</dt><dd>A page.</dd></div>
+        <div><dt>The website expected</dt><dd>That you'd know the exact address of every page, down to the last letter, and never want anything else.</dd></div>
       </dl>
-      <h2>Where would you like to go?</h2>
+      <p class="intro">One of these is reasonable. We're having a word with the website.</p>
+      <h2>The website would like to try again</h2>
+      <p class="intro">“<template v-if="meant">I do have something close: <NuxtLink :to="meant.path">{{ meant.title }}</NuxtLink>. I also have these:</template><template v-else>I don't have that page, but I'd love to show you one of these:</template>”</p>
     </template>
     <component :is="skin.lost" v-else-if="skin?.lost" :asked="asked" />
     <section class="r-help">
       <template v-if="!isToday">
         <h2>There's no page at this address</h2>
-        <p>It may have a typo, or the page may have moved. <template v-if="meant">Did you mean <NuxtLink :to="meant.path">{{ meant.title }}</NuxtLink>?</template></p>
+        <p v-if="meant">But I do have something close: <NuxtLink :to="meant.path">{{ meant.title }}</NuxtLink>.</p>
         <div class="r-real">
           <p><strong>New here?</strong> This is a playful version of Moriel's site, dressed up as {{ era === 'future' ? 'the future' : era }}. Today's version is the real one.</p>
           <p><a class="k-btn" href="/" @click.prevent="goToRealSite">Go to the real site</a></p>
