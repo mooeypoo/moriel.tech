@@ -18,7 +18,7 @@ useWorkMeta('Invite me to speak', `Topics, formats, bios and photos of ${speaker
         <p class="actions"><a class="btn fill big k-btn" href="#invite">Tell me about your event</a> <a class="btn line big k-btn" href="#kit">Bios and photos</a></p>
       </div>
       <VideoCover v-if="isToday && given.video" :title="star.title" :video="given.video" :note="card.meta"><WorkPicture v-bind="card" eager /></VideoCover>
-      <p v-else>See me on stage: <NuxtLink :to="star.path">{{ star.title }}</NuxtLink>, {{ card.meta }}</p>
+      <p v-else>See me on stage: <NuxtLink :to="star.path">{{ star.title }}</NuxtLink>, {{ card.meta }}<template v-if="given.video">. <a :href="given.video">Watch it</a></template></p>
     </section>
 
     <section class="topics" aria-labelledby="topics">

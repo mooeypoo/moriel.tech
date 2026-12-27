@@ -53,6 +53,9 @@
   height: auto;
   animation: arrive 10s;
 }
+.e1992 li .r-slow img {
+  height: 124px;
+}
 .e1992 .waiting img {
   animation-play-state: paused;
 }

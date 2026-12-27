@@ -28,7 +28,7 @@ const facts = [
     <div class="side">
       <div class="photos">
         <figure v-for="h in speaker.headshots" :key="h.file">
-          <img :src="h.file" v-bind="choices(h.file, '320px')" :alt="h.alt" width="320" height="320" loading="lazy">
+          <EraPicture :src="h.file" v-bind="choices(h.file, '320px')" :alt="h.alt" width="320" height="320" loading="lazy" />
           <figcaption><a :href="h.file" :download="`moriel-schottlender-${h.file.split('-').pop()}`">Download<span class="more"> the {{ h.file.replace(/.*-|\..*/g, '') }} photo</span></a></figcaption>
         </figure>
       </div>

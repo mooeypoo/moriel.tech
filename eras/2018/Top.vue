@@ -31,8 +31,8 @@ usePageReader((main) => { minutes.value = Math.max(1, Math.round(main.textConten
     <nav aria-label="Main"><RetroNav :site="site" /></nav>
     <p class="r-read">{{ minutes }} min read</p>
   </header>
-  <div v-if="cookies !== 'gone' || (bell && route.path === '/')" class="r-asks" role="region" aria-label="Pretend requests from 2018">
-    <div v-if="bell && route.path === '/'" class="r-bell">
+  <div v-if="route.path === '/' && (bell || cookies !== 'gone')" class="r-asks" role="region" aria-label="Pretend requests from 2018">
+    <div v-if="bell" class="r-bell">
       <p><strong>moriel.tech</strong> wants to show you notifications. You've been here for one second.</p>
       <p><button type="button" @click="closeBell">Block</button><button type="button" @click="closeBell">Also block</button></p>
     </div>

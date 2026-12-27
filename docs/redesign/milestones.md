@@ -42,6 +42,7 @@ Decided with Moriel before launch:
 - **2012** gets share buttons that load nothing, a pointless QR code, and "This site is responsive!".
 - **1992** gets back the old site's joke: pictures are tiny and take forever to load.
 - **1989** says that there's no web yet, and what a BBS is. The About page has one portrait drawn with letters and symbols.
+- **Jokes come on top of the content, never instead of it.** Every era has all the text and links that today has, and a test checks it. Pictures may fit their time: 1989 links to them.
 - Eight stops is the most the slider should hold on a phone.
 
 Still open, for after launch: what happens to "today" when it's old enough to be an era of its own?

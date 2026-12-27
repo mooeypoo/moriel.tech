@@ -4,16 +4,17 @@ import type { Site } from '~/utils/site'
 const { site } = defineProps<{ site: Site }>()
 const { era, skin } = useEra()
 const [talks, projects] = await Promise.all([useTalks(site), useProjects(site)])
-const { mixed, isVideo, newestIn } = await useLatest()
+const { mixed, isVideo } = await useLatest()
 const themes = await useThemes(talks, projects, site)
-const { star, others } = pickTalks(talks, site)
+const { star, given, others } = pickTalks(talks, site)
 const made = pickProjects(projects, site).slice(0, site.home.projects.count)
+const offer = await useOffer()
 </script>
 
 <template>
   <div class="r-hero">
     <component :is="skin.picture" v-if="skin?.picture" />
-    <img v-else-if="era === '2012' || era === 'future'" class="r-me" src="/img/moriel.webp" width="200" height="200" alt="Moriel Schottlender">
+    <img v-else-if="era === '2012' || era === '2018' || era === 'future'" class="r-me" src="/img/moriel.webp" width="200" height="200" alt="Moriel Schottlender">
     <h1>{{ site.hero.headline }}</h1>
     <p class="r-lead">{{ site.hero.lead }} {{ site.hero.method }}</p>
     <p class="r-cred">I'm Moriel Schottlender. {{ site.hero.credibility }}</p>
@@ -33,12 +34,12 @@ const made = pickProjects(projects, site).slice(0, site.home.projects.count)
   </section>
   <section class="r-themes">
     <h2>What I work on</h2>
-    <dl><div v-for="t in themes" :key="t.title"><dt>{{ t.title }}</dt><dd>{{ t.blurb }}</dd></div></dl>
+    <dl><div v-for="t in themes" :key="t.title"><dt>{{ t.title }}</dt><dd>{{ t.blurb }}<template v-if="t.examples.length"> See: <template v-for="(e, i) in t.examples" :key="e.to"><template v-if="i">, </template><NuxtLink :to="e.to">{{ e.title }}</NuxtLink> ({{ e.kind.toLowerCase() }})</template>.</template></dd></div></dl>
   </section>
   <section class="r-latest">
     <h2>Watch and listen</h2>
     <ul>
-      <li v-for="t in [star, ...others]" :key="t.path"><div><NuxtLink :to="t.path">{{ t.title }}</NuxtLink> ({{ mainDelivery(t.deliveries).event }}, {{ mainDelivery(t.deliveries).date.slice(0, 4) }})</div></li>
+      <li v-for="t in [star, ...others]" :key="t.path"><div><NuxtLink :to="t.path">{{ t.title }}</NuxtLink> ({{ mainDelivery(t.deliveries).event }}, {{ mainDelivery(t.deliveries).date.slice(0, 4) }})<template v-if="t === star && given.video">. <a :href="given.video">Watch it</a></template></div></li>
     </ul>
     <p><NuxtLink to="/talks">See all {{ talks.length }} talks and podcasts</NuxtLink></p>
   </section>
@@ -49,20 +50,16 @@ const made = pickProjects(projects, site).slice(0, site.home.projects.count)
     </ul>
     <p><NuxtLink to="/videos">All videos</NuxtLink>, <a href="https://blog.moriel.tech">read the blog</a></p>
   </section>
-  <section v-if="site.series.length" class="r-series">
-    <h2>Series</h2>
-    <ul>
-      <li v-for="s in site.series" :key="s.title"><div><a :href="s.links[0]!.url">{{ s.title }}</a>: {{ s.blurb }} <template v-if="newestIn(s.title)">Newest: <a :href="newestIn(s.title)!.url">{{ newestIn(s.title)!.title }}</a></template></div></li>
-    </ul>
-  </section>
+  <SeriesList v-if="site.series.length" :site="site" />
   <section class="r-projects">
     <h2>Things I've made</h2>
     <ul>
       <li v-for="p in made" :key="p.path">
-        <img v-if="p.cover" :src="p.cover" :alt="p.coverAlt" loading="lazy">
+        <ListPicture v-if="p.cover" :src="p.cover" :alt="p.coverAlt" />
         <div><NuxtLink :to="p.detail ? p.path : p.url">{{ p.title }}</NuxtLink>: {{ p.tagline }}</div>
       </li>
     </ul>
     <p><NuxtLink to="/projects">See all projects</NuxtLink></p>
   </section>
+  <RetroInvite title="Bring me to your event, team or podcast" :text="offer" />
 </template>
