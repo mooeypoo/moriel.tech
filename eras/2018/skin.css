@@ -145,6 +145,11 @@
   padding: 34px 46% 34px 0;
   background: url("./hello.svg") right center / 42% auto no-repeat;
 }
+.e2018 .r-hero .r-me {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+}
 .e2018 .r-hero .r-lead {
   font-size: 1.2rem;
 }

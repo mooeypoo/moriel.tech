@@ -13,7 +13,7 @@ const visit = project.promo?.action ?? (project.url.startsWith('https://github.c
 const facts = { Kind: GROUPS[project.group].label, Status: { live: 'Live', beta: 'In beta', soon: 'Coming soon', archived: 'Archived' }[project.status], License: project.license }
 /** Three more: the same group first. */
 const more = projects.filter(p => p.path !== path && p.group !== 'archive')
-  .sort((a, b) => Number(b.group === project.group) - Number(a.group === project.group)).slice(0, 3).map(projectCard)
+  .sort((a, b) => Number(b.group === project.group) - Number(a.group === project.group)).slice(0, 3)
 useWorkMeta(project.title, project.tagline, project.cover, project.coverAlt)
 </script>
 
@@ -44,7 +44,7 @@ useWorkMeta(project.title, project.tagline, project.cover, project.coverAlt)
     </div>
     <section class="more">
       <div><h2>More projects</h2><NuxtLink to="/projects">See all projects</NuxtLink></div>
-      <WorkWall :cards="more" heading="h3" />
+      <WorkWall :cards="more.map(projectCard)" heading="h3" />
     </section>
   </div>
   <div v-else>
@@ -64,6 +64,11 @@ useWorkMeta(project.title, project.tagline, project.cover, project.coverAlt)
         <dl><template v-for="(value, name) in facts" :key="name"><template v-if="value"><dt>{{ name }}</dt><dd>{{ value }}</dd></template></template></dl>
       </aside>
     </div>
+    <section class="r-more">
+      <h2>More projects</h2>
+      <ul><li v-for="p in more" :key="p.path"><div><NuxtLink :to="p.detail ? p.path : p.url">{{ p.title }}</NuxtLink>: {{ p.tagline }}</div></li></ul>
+      <p><NuxtLink to="/projects">See all projects</NuxtLink></p>
+    </section>
   </div>
 </template>
 

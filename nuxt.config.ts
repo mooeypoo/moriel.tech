@@ -11,6 +11,18 @@ export default defineNuxtConfig({
   css: ['~/assets/css/base.css'],
   components: [{ path: '~/components', pathPrefix: false }],
 
+  // Every page, and the parts of a written page (headings, paragraphs, lists), come with the first download.
+  // As separate files, any that failed to arrive, like after a new version went live, took the text with them.
+  hooks: {
+    'pages:extend': (pages) => {
+      for (const page of pages) page._sync = true // not in Nuxt's docs. The test "a page keeps its text" says if it stops working
+    },
+    'components:extend': (components) => {
+      // Nuxt 4.7 fails if there's nothing left to load later, so ProseScript stays as it was. Nothing here uses it.
+      for (const c of components) if (c.pascalName.startsWith('Prose') && c.pascalName !== 'ProseScript') c.global = 'sync'
+    },
+  },
+
   // Shows "draft" labels while you work and on previews, never on the live site.
   runtimeConfig: { public: { showDrafts: isPreview || process.env.NODE_ENV === 'development' } },
 
@@ -35,6 +47,10 @@ export default defineNuxtConfig({
       script: [{ innerHTML: ERA_BOOT_SCRIPT, tagPosition: 'head' }],
     },
   },
+
+  // Every page is made in advance. Without this, Nuxt looks that up in a file that's gone once a newer version is live,
+  // and a tab that was already open showed pages without their content.
+  routeRules: { '/**': { prerender: true } },
 
   // Keep loaded content when the era changes. See composables/useContent.ts
   experimental: { purgeCachedData: false },
