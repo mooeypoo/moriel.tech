@@ -21,7 +21,7 @@ useFacts(await usePerson(await useSite(), 'about'))
         <ContentRenderer class="story" :value="start" />
       </div>
     </section>
-    <section v-for="s in sections" :key="s.name" :class="['part', s.name]">
+    <section v-for="s in sections" :key="s.name" :class="['part', s.name, { telling: !s.groups.length }]">
       <ContentRenderer class="intro" :value="s.heading" />
       <div v-if="s.groups.length" class="groups"><ContentRenderer v-for="(g, i) in s.groups" :key="i" class="group" :value="g" /></div>
     </section>
@@ -47,6 +47,12 @@ useFacts(await usePerson(await useSite(), 'about'))
 .today .groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 40px clamp(28px, 4vw, 64px); margin-top: clamp(28px, 3vw, 48px); }
 .today .intro :deep(p) { max-width: 40em; }
 
+/* A section that is only text: the heading, and the words beside it. */
+.today .telling .intro { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0 clamp(28px, 5vw, 88px); }
+.today .telling .intro :deep(h2) { grid-row: 1 / span 20; }
+.today .telling .intro :deep(p) { grid-column: 2; max-width: 34em; margin: 0 0 1.2rem; font-size: 1.3rem; }
+.today .telling .intro :deep(p:last-child) { margin-bottom: 0; }
+
 /* Other hats: a big name, and what it is beside it. */
 .today .other-hats .groups { grid-template-columns: minmax(0, 1fr); gap: clamp(28px, 3vw, 48px); }
 .today .other-hats .group { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: .8rem clamp(28px, 5vw, 88px); align-items: baseline; }
@@ -57,6 +63,8 @@ useFacts(await usePerson(await useSite(), 'about'))
 
 @media (max-width: 800px) {
   .today .opening, .today .credits-and-thanks, .today .other-hats .group { grid-template-columns: minmax(0, 1fr); }
+  .today .telling .intro { display: block; }
+  .today .telling .intro :deep(h2) { margin-bottom: 1.2rem; }
   .today .photos { grid-template-columns: repeat(2, minmax(0, 140px)); gap: 14px; }
 }
 </style>
