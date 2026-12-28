@@ -27,11 +27,7 @@ bios:
 disclaimer:
   text: Views are her own.
   optional: true
-  note: For events not connected to Wikimedia.
-introScript: >-
-  Our next speaker is Moriel Schottlender, a Principal Software Engineer at the
-  Wikimedia Foundation with a physics degree and about twenty years in software.
-  She's here to show us the assumptions hiding in the software we build.
+  note: Please add this after whichever bio you use.
 oneLiner: >-
   I'm a Principal Software Engineer at the Wikimedia Foundation. I help engineers
   see the assumptions, tradeoffs and human consequences hiding in their software,
@@ -50,15 +46,15 @@ availability: >-
   covered, and for events outside the NYC area, travel and accommodation. Running a community event
   on a shoestring? Tell me about it. Talks are given in a personal capacity unless noted.
 # "link" is optional: something people can watch, read or try before they invite you.
-topics: # TODO(Moriel): the blurbs come from the early wireframe. Are they right for these talks?
+topics:
   - title: Who Does the AI Fail?
-    blurb: What coding agents assume about your users, from a step-by-step experiment with two agents.
+    blurb: What coding agents assume about your users and your engineers, and what that does to your product and delivery. Drawn from my own experiments with AI agents.
     link: { label: See the experiment, url: /projects/what-ai-assumes }
   - title: Evolving Wikipedia with DDD
     blurb: Modernizing a system that serves hundreds of languages without stopping the world.
     link: { label: Watch the talk, url: /talks/evolving-wikipedia }
   - title: Engineering at Speed
-    blurb: Slicing big problems, shipping fast, and growing juniors when AI writes code.
+    blurb: "Human-centered engineering in the age of AI: slicing big problems, shipping fast, and growing juniors when AI writes code."
     link: { label: Read the series, url: https://blog.moriel.tech/engineering-at-speed/ }
   - title: The Physics of Software
     blurb: "Conservation, entropy, hysteresis: laws your system can't escape, and how to design with them."

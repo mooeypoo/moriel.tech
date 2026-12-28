@@ -1,14 +1,13 @@
 <script setup lang="ts">
 import type { SpeakerCollectionItem } from '@nuxt/content'
 
-/** Everything an organizer copies into a program, a website or an MC's notes. */
+/** Everything an organizer copies into a program or a website. */
 const { speaker } = defineProps<{ speaker: SpeakerCollectionItem }>()
 const count = (text: string) => text.trim().split(/\s+/).length
 const texts = [
   { title: 'Short bio', text: speaker.bios.short },
   { title: 'Medium bio', text: speaker.bios.medium },
   { title: 'Long bio', text: speaker.bios.long },
-  { title: 'To introduce me on stage', text: speaker.introScript },
   { title: 'In my own words', text: speaker.oneLiner },
 ]
 const facts = [
@@ -43,10 +42,10 @@ const facts = [
         <p class="words">{{ t.text.trim() }}</p>
       </div>
       <div class="text">
-        <h3>Optional line</h3>
-        <CopyButton :text="speaker.disclaimer.text" label="Optional line" />
-        <p class="words">{{ speaker.disclaimer.text }}</p>
+        <h3>Disclaimer to add to a bio</h3>
+        <CopyButton :text="speaker.disclaimer.text" label="Disclaimer" />
         <p class="when">{{ speaker.disclaimer.note }}</p>
+        <p class="words">{{ speaker.disclaimer.text }}</p>
       </div>
     </div>
   </section>
