@@ -48,13 +48,13 @@ availability: >-
 # "link" is optional: something people can watch, read or try before they invite you.
 topics:
   - title: Who Does the AI Fail?
-    blurb: What coding agents assume about your users, and your engineers, and how it impacts your product and delivery. From experiments with AI agents, I show the hidden assumptions and their consequences.
+    blurb: What coding agents assume about your users and your engineers, and what that does to your product and delivery. Drawn from my own experiments with AI agents.
     link: { label: See the experiment, url: /projects/what-ai-assumes }
   - title: Evolving Wikipedia with DDD
     blurb: Modernizing a system that serves hundreds of languages without stopping the world.
     link: { label: Watch the talk, url: /talks/evolving-wikipedia }
   - title: Engineering at Speed
-    blurb: "Human-centered engineering at the age of AI: Slicing big problems, shipping fast, and growing juniors when AI writes code."
+    blurb: "Human-centered engineering in the age of AI: slicing big problems, shipping fast, and growing juniors when AI writes code."
     link: { label: Read the series, url: https://blog.moriel.tech/engineering-at-speed/ }
   - title: The Physics of Software
     blurb: "Conservation, entropy, hysteresis: laws your system can't escape, and how to design with them."
