@@ -146,7 +146,6 @@ export const speakerSchema = z.object({
   location: z.string(),
   bios: z.object({ short: z.string(), medium: z.string(), long: z.string() }),
   disclaimer: z.object({ text: z.string(), optional: z.boolean(), note: z.string() }),
-  introScript: z.string(),
   oneLiner: z.string(),
   avNeeds: z.string(),
   headshots: z.array(z.object({ file: image, alt: z.string() })),

@@ -27,11 +27,7 @@ bios:
 disclaimer:
   text: Views are her own.
   optional: true
-  note: For events not connected to Wikimedia.
-introScript: >-
-  Our next speaker is Moriel Schottlender, a Principal Software Engineer at the
-  Wikimedia Foundation with a physics degree and about twenty years in software.
-  She's here to show us the assumptions hiding in the software we build.
+  note: Please add this after whichever bio you use.
 oneLiner: >-
   I'm a Principal Software Engineer at the Wikimedia Foundation. I help engineers
   see the assumptions, tradeoffs and human consequences hiding in their software,
