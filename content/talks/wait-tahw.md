@@ -9,7 +9,6 @@ deliveries:
     date: "2018-08-23"
     format: lightning
     titleThere: BiDi WAT??
-    eventUrl: https://ltr.wtf/talks/2018-08-23-bidi-wat.html
     video: https://www.youtube.com/watch?v=17R_P_oRYnM&t=2159s
   - event: Strange Loop
     date: "2017"
@@ -18,12 +17,17 @@ deliveries:
     main: true
     eventUrl: https://www.thestrangeloop.com/2017/wait-it-does-tahw-how-supporting-right-to-left-can-expose-your-bad-ux-decisions.html
     video: https://www.youtube.com/watch?v=xpumLsaAWGw
+    slides: https://speakerdeck.com/mooeypoo/wait-it-does-tahw-how-supporting-right-to-left-can-expose-your-bad-ux-decisions
   - event: linux.conf.au
     date: "2016"
     format: talk
     city: Geelong, Australia
-    eventUrl: https://ltr.wtf/talks/2016-11-02-linux-conf-au.html
     video: https://www.youtube.com/watch?v=OCQd02hORJQ
+  - event: Wikimedia Tech Talks
+    date: "2015-11-02"
+    format: talk
+    titleThere: "Nothing Left but Always Right: The Twisted Road to RTL Support"
+    video: https://www.youtube.com/watch?v=qmLdHuFRGgM
 related:
   - { type: project, ref: rtl-wtf }
 ---
@@ -34,10 +38,11 @@ Supporting right-to-left languages isn't just translation and fonts. It makes yo
 
 That's hard, and it's also useful. When you have to reconsider your design for people who read in the other direction, you start to notice problems that were hurting everyone all along. Fix those, and you get stronger code and a smoother experience in every language.
 
-## Three times, three versions
+## Four times, four versions
 
 - **Strange Loop** is about design: how right-to-left support exposes decisions that weren't great to begin with, and how to fix them.
 - **linux.conf.au** goes deeper into the technical side: how a cursor should move through mixed text, file names in a terminal, and the hidden characters that hold a sentence together.
 - **Women in Localization** got the lightning version, "BiDi WAT??": a quick look at the more mind-boggling effects of bad support.
+- **Wikimedia Tech Talks** is where it started: what makes right-to-left hard on the web, which solutions there are, and what we were doing about it for Wikipedia's readers.
 
 You can play with the examples yourself at [rtl.wtf](/projects/rtl-wtf).
