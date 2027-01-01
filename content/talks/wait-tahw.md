@@ -17,6 +17,7 @@ deliveries:
     main: true
     eventUrl: https://www.thestrangeloop.com/2017/wait-it-does-tahw-how-supporting-right-to-left-can-expose-your-bad-ux-decisions.html
     video: https://www.youtube.com/watch?v=xpumLsaAWGw
+    slides: https://speakerdeck.com/mooeypoo/wait-it-does-tahw-how-supporting-right-to-left-can-expose-your-bad-ux-decisions
   - event: linux.conf.au
     date: "2016"
     format: talk
