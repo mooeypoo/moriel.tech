@@ -28,6 +28,8 @@ Everything you'd normally change is in `content/`. You can edit it on GitHub, an
 | **Update the Now page** | Edit `content/pages/now.md`, and change the `updated:` date |
 | **Show a new post or video** | Nothing. [It happens by itself](docs/automatic-updates.md) |
 | **Edit the About page** | Edit `content/pages/about.md` |
+| **Edit the Privacy page** | Edit `content/pages/privacy.md` |
+| **See how visits are counted** | Read [Counting visits](docs/analytics.md) and [Brand journeys](docs/brand-journeys.md). It's off until you turn it on |
 | **Change the colors** | Edit the list at the top of `assets/css/base.css` |
 
 A project can be promoted once its file has a `promo:` block, with its own button, text, color and pictures. `content/projects/plotdevice.md` is a good one to copy. Use a light color, because dark text goes on top of it.
@@ -55,6 +57,7 @@ npm test           # lint, types, and browser tests against the build
 | `content.schema.ts` | Every field a content file can have |
 | `pages/`, `components/` | Pages, and the pieces they use |
 | `eras/` | One folder per retro era: its frame and its styles |
+| `analytics/` | Counting visits without cookies, when it's turned on |
 | `scripts/fetch-latest.ts` | Gets the newest posts and videos before each build |
 | `scripts/make-pictures.ts` | Makes phone-sized, tiny (for 1992) and shareable copies of every cover before each build |
 | `scripts/make-share-cards.ts` | Draws the picture that shared links show, for pages without a wide picture |
