@@ -120,6 +120,7 @@ export const siteSchema = z.object({
     home: z.object({ seenAt: z.string(), themes: z.string(), talks: z.string(), latest: z.string(), projects: z.string() }),
     projects: z.object({ intro: z.string(), archive: z.string(), more: z.string() }),
     talks: z.object({ all: z.string() }),
+    videos: z.object({ notice: z.string() }),
     invite: z.object({ home: z.string(), about: z.string(), talks: z.string(), talk: z.string(), podcast: z.string() }),
   }),
   description: z.string().max(160),

@@ -4,7 +4,7 @@ import { expect, test, type Page } from '@playwright/test'
 import type { Latest } from '../scripts/feeds'
 
 const ERAS = ['1989', '1992', '1997', '2000', '2012', '2018', 'today', 'future']
-const PAGES = ['/', '/projects', '/projects/dddnd', '/talks', '/talks/wait-tahw', '/contact', '/about', '/speaking', '/now', '/videos']
+const PAGES = ['/', '/projects', '/projects/dddnd', '/talks', '/talks/wait-tahw', '/contact', '/about', '/speaking', '/now', '/videos', '/privacy']
 
 const onScreen = (page: Page) => page.locator('[data-era]').getAttribute('data-era')
 const slider = (page: Page) => page.getByRole('slider')

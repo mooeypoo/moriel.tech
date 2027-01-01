@@ -11,6 +11,12 @@
   to = "/about#credits-and-thanks"
   status = 301
 
+# Other sites learn that a visitor came from here, and never from which page. YouTube's player needs that much.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
 # Browsers must always check for the newest copy of the file that removes the old offline cache.
 [[headers]]
   for = "/sw.js"

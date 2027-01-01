@@ -1,7 +1,11 @@
+import { fileURLToPath } from 'node:url'
+import { publicPaths } from './analytics/public-paths'
 import { ERA_BOOT_SCRIPT } from './utils/eras'
 
 // Netlify sets CONTEXT. Anything that isn't the live site must stay out of search engines.
 const isPreview = Boolean(process.env.CONTEXT) && process.env.CONTEXT !== 'production'
+// Off unless Netlify's settings say COUNT_VISITS=on, for the live site. See docs/analytics.md.
+const countVisits = process.env.CONTEXT === 'production' && process.env.COUNT_VISITS === 'on'
 
 export default defineNuxtConfig({
   compatibilityDate: '2026-01-01',
@@ -24,7 +28,7 @@ export default defineNuxtConfig({
   },
 
   // Shows "draft" labels while you work and on previews, never on the live site.
-  runtimeConfig: { public: { showDrafts: isPreview || process.env.NODE_ENV === 'development' } },
+  runtimeConfig: { public: { showDrafts: isPreview || process.env.NODE_ENV === 'development', countVisits } },
 
   app: {
     head: {
@@ -38,6 +42,7 @@ export default defineNuxtConfig({
         { name: 'twitter:card', content: 'summary_large_image' },
         { name: 'twitter:creator', content: '@mooeypoo' },
         ...(isPreview ? [{ name: 'robots', content: 'noindex, nofollow' }] : []),
+        ...(countVisits ? [{ name: 'count-visits', content: 'on' }] : []),
       ],
       link: [
         { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico', sizes: '32x32' },
@@ -54,6 +59,8 @@ export default defineNuxtConfig({
   // Every page is made in advance. Without this, Nuxt looks that up in a file that's gone once a newer version is live,
   // and a tab that was already open showed pages without their content.
   routeRules: { '/**': { prerender: true } },
+
+  vite: { define: { __PUBLIC_PATHS__: JSON.stringify(publicPaths(fileURLToPath(new URL('content', import.meta.url)))) } },
 
   // Keep loaded content when the era changes. See composables/useContent.ts
   experimental: { purgeCachedData: false },
