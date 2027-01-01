@@ -267,7 +267,7 @@ Each page lists its **content and order** (required) and acceptance criteria.
 - **1997:** Geocities/Netscape. Tables for layout, tiled or starfield backgrounds, an "under construction" banner, a marquee, a visitor counter, a guestbook, "best viewed in Netscape".
 - **2000:** early-2000s personal sites. Clip art, notebook/paper textures, Flash-intro energy, splash pages, web buttons (88×31).
 - **2012:** skeuomorphism and Web 2.0. Glossy buttons, gradients, drop shadows, leather or linen textures, rounded "badge" corners.
-- **2018:** flat illustration, soft cards, and requests: cookies, notifications, a new privacy policy. All pretend, and nothing covers the page.
+- **2018:** flat illustration, soft cards, and requests: notifications, a newsletter, a new privacy policy. All pretend, and nothing covers the page.
 - **Future:** a parody of AI. A pretend assistant interrupts every page, and never changes or covers the content. It says that it's a parody, and there is always a way back.
 
 ## 9. Visual design

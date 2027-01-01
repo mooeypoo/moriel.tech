@@ -31,7 +31,7 @@ Ordinary links tell moriel.tech that a visitor came from rtl.wtf or dddnd.app. W
 
 | View | Hostname | Answers |
 |---|---|---|
-| Both sites | no filter, or both hosts | How many people reached either site, and what led to speaking |
+| Both sites | is `moriel.tech` or `blog.moriel.tech` | How many people reached either site, and what led to speaking |
 | Blog | is `blog.moriel.tech` | How many people read the blog, which posts, and where they came from |
 | Portfolio | is `moriel.tech` | How many people saw the talks and the invitation |
 
@@ -45,7 +45,7 @@ To make a view:
 Good to know:
 
 - **Both home pages are `/`**, so Plausible adds them together under Top Pages. To split them, open the ⋮ menu on that report, and under **Break down by** choose **URL**.
-- **Before the rename, the property should only have the blog in it.** So for older dates, the numbers without a filter are the blog's. If an older date shows nothing with the Blog filter, remove the filter. (To be sure, open **Filter** → **Hostname** on your property today, and see which hosts are listed.)
+- **Older dates also count preview sites.** The blog's old script ran on its Netlify previews too (`deploy-preview-…netlify.app`). So for dates before the switch, use the Blog view, not the numbers without a filter. The new counting ignores previews.
 - **Don't filter a funnel by hostname** when its steps are on both sites.
 
 ### Don't add up the two sites
@@ -62,7 +62,7 @@ Somebody who visits both counts once in each view, and once in the combined one.
 
 ## Save the blog's baseline first
 
-Before you rename anything, pick a fixed range, like the last 3 full months. Write down visitors, pageviews, the 10 most-read posts, time on page and the top 10 sources. Also keep a copy of everything: site settings → **Imports & exports** → export. After the rename, open the same dates again. The numbers should be the same.
+Before you rename anything, pick a fixed range, like the last 3 full months. Filter by **Hostname** is `blog.moriel.tech`, to leave out preview sites. Write down visitors, pageviews, the 10 most-read posts, time on page and the top 10 sources. Also keep a copy of everything: site settings → **Imports & exports** → export. (The export has the previews in it, so its totals can be higher.) After the rename, open the same dates again, with the same filter. The numbers should be the same.
 
 ## Funnels
 

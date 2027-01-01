@@ -39,7 +39,7 @@ Decided with Moriel before launch:
 
 - **Every era has its own "not found" page.** Below the joke, all of them say that there's no page, guess which one was meant, and lead newcomers to today's site.
 - **The future is a parody of AI.** An assistant interrupts every page, and the homepage has popups that open other popups and a price list that sells nothing. Sentences that nobody needs flood the page, and the end says that people can still change this. It must be obvious that this isn't the real site, there is always a way back, and the real content is never changed or covered. Old `?era=future` links keep working.
-- **2018 is added**, between 2012 and today: cookie banner, notification request, "We've updated our privacy policy", flat illustration, buzzwords, and reading times. All of it is for show, and the site still sets no cookies.
+- **2018 is added**, between 2012 and today: notification request, a pop-up for a newsletter that doesn't exist, a banner about everybody's new privacy policy, flat illustration, buzzwords, and reading times. All of it is for show, and the site still sets no cookies.
 - **2012** gets share buttons that load nothing, a pointless QR code, and "This site is responsive!".
 - **1992** gets back the old site's joke: pictures are tiny and take forever to load.
 - **1989** says that there's no web yet, and what a BBS is. The About page has one portrait drawn with letters and symbols.
