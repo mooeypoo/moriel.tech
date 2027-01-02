@@ -17,4 +17,4 @@ I also count a few things that people do, so I can tell if the site works:
 
 I don't send what you type, or anything after the "?" in an address. This page isn't counted.
 
-To tell visitors apart within one day, Plausible processes IP addresses and browser information. It says that it doesn't store raw IP addresses. See [Plausible's data policy](https://plausible.io/data-policy).
+The statistics are totals. I can't find one person's visits in them. To tell visitors apart within one day, Plausible processes IP addresses and browser information. It says that it doesn't store raw IP addresses. See [Plausible's data policy](https://plausible.io/data-policy).

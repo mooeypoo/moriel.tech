@@ -8,13 +8,13 @@ reviewed: false
 
 Very little. There are no accounts and no ads, and I don't set any cookies.
 
-I'm Moriel Schottlender, and I run this site and [my blog](https://blog.moriel.tech). This page is about both. If you have a question, or want something deleted, [write to me](/contact).
+I'm Moriel Schottlender, and I run this site and [my blog](https://blog.moriel.tech). This page is about both. If you have a question, [write to me](/contact).
 
 ## When you write to me
 
 The form sends me what you typed, and which version of the site you were looking at, like 1997. Netlify, the company that hosts this site, receives your message and stores it for me.
 
-I use it to answer you. I don't put you on a mailing list, and I don't connect your message to visitor statistics. If you'd like me to delete it, [tell me](/contact).
+I use it to answer you. I don't put you on a mailing list, and I don't connect your message to visitor statistics.
 
 ## When you play a video
 
@@ -41,8 +41,6 @@ Links to other sites lead to places with their own rules.
 
 I don't count visits to moriel.tech.
 
-On the blog I use [Plausible](https://plausible.io), which works without cookies. It shows me which addresses were opened, which page a visit came from, which links to other sites were followed, and the approximate location, browser and type of device. To tell visitors apart within one day, Plausible processes IP addresses and browser information. It says that it doesn't store raw IP addresses. See [Plausible's data policy](https://plausible.io/data-policy).
+On the blog I use [Plausible](https://plausible.io), which works without cookies. It shows me which addresses were opened, which page a visit came from, which links to other sites were followed, and the approximate location, browser and type of device. The statistics are totals. I can't find one person's visits in them.
 
-## Your choices
-
-Depending on where you live, you may have a right to see, correct or delete information about you, to object to how it's used, or to complain to a privacy regulator. To ask me about any of it, [write to me](/contact).
+To tell visitors apart within one day, Plausible processes IP addresses and browser information. It says that it doesn't store raw IP addresses. See [Plausible's data policy](https://plausible.io/data-policy).
