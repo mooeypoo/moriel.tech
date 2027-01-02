@@ -33,7 +33,7 @@ They don't say who you are. You can remove them by clearing this site's data in 
 
 - **Netlify** hosts both sites. To send you a page, it handles your IP address and browser information, and it keeps logs. See [Netlify's privacy policy](https://www.netlify.com/privacy/).
 - **Giscus and GitHub** run the comments on the blog. Posts connect to giscus.app to show them, and you need a GitHub account to write one.
-- **GitHub** also stores the recordings of blog posts, so your browser connects to it on a post that you can listen to.
+- **GitHub** also stores the audio versions of blog posts, so your browser connects to it on a post that you can listen to.
 
 Links to other sites lead to places with their own rules.
 

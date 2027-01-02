@@ -13,7 +13,7 @@ It shows me which public pages were opened and for how long, how far down people
 I also count a few things that people do, so I can tell if the site works:
 
 - **Here:** seeing or opening a talk, seeing or pressing the invitation to speak, choosing something in the menu, following a link to the blog or to YouTube, playing a video, using the time slider, and starting the contact form. That means only that somebody started, and which kind of event they chose.
-- **On the blog:** opening a list of posts, reading at least half of a post, going on to another post or to this site, playing a video or a recording, and following a link to YouTube.
+- **On the blog:** opening a list of posts, reading at least half of a post, going on to another post or to this site, playing a video, listening to a post, and following a link to YouTube.
 
 I don't send what you type, or anything after the "?" in an address. This page isn't counted.
 
