@@ -62,7 +62,7 @@ The display name is only a label. `Site:` is moriel.tech, `Blog:` is the blog, a
 | `Article Engaged` | `Blog: Article Engaged` |
 | `Related Article Clicked` | `Blog: Related Article Clicked` |
 | `Portfolio Link Clicked` | `Blog: Portfolio Link Clicked` |
-| `Recording Started` | `Blog: Recording Started` |
+| `Listen Started` | `Blog: Listen Started` |
 | `Video Started` | `Video Started` |
 | `YouTube Link Clicked` | `YouTube Link Clicked` |
 
