@@ -24,12 +24,16 @@ One message for each page that opens, messages about how long it stayed open and
 | `Section Selected` | Chose something in the menu | `section`: talks, projects, videos, about, now |
 | `Talks Visible` | A talk was on screen | `place`: home, talks |
 | `Talk Opened` | Opened a talk's page, or its video | `place`: home, talks, speaking, talk, other. `way`: page, play, recording |
+| `Video Started` | Pressed play on a video, and it opened on the page. In the older eras, videos open on YouTube instead | `place`: home, talks, speaking, talk, videos |
+| `YouTube Link Clicked` | Followed a link to YouTube | `kind`: video, channel. `place`: menu, footer, page |
 | `Invite Visible` | An invitation button was on screen | `place`: hero, band |
 | `Invite Clicked` | Pressed a link to the Speaking page | `place`: menu, hero, band, text |
 | `Speaking Contact Started` | Started filling in the form, for one of these | `kind`: speaking, workshop, comedy, podcast |
 | `Contact Started` | Started filling in the form, for something else | |
 | `Writing Link Clicked` | Followed a link to the blog | `kind`: article, index. `place`: menu, footer, page |
 | `Timeline Used` | Moved the time slider. Once per page | |
+
+Playing a talk sends both `Video Started` and `Talk Opened`, and so does following a link to a talk's recording, with `YouTube Link Clicked`. We don't know if anybody watched, or for how long: see [Videos](brand-journeys.md#videos).
 
 "On screen" means at least half of it, for one full second, in a tab that's in front. It's a chance to see something, not proof that somebody read it. The invitation in the menu is always visible, so only its clicks are counted.
 

@@ -46,6 +46,7 @@ Good to know:
 
 - **Both home pages are `/`**, so Plausible adds them together under Top Pages. To split them, open the ⋮ menu on that report, and under **Break down by** choose **URL**.
 - **Older dates also count preview sites.** The blog's old script ran on its Netlify previews too (`deploy-preview-…netlify.app`). So for dates before the switch, use the Blog view, not the numbers without a filter. The new counting ignores previews.
+- **To see how many people landed on each home page,** filter by Hostname and open **Entry Pages**. `/` is that site's home page. `Brand Arrival` with the same filter is everybody who came to that site, on any page.
 - **Don't filter a funnel by hostname** when its steps are on both sites.
 
 ### Don't add up the two sites
@@ -64,7 +65,19 @@ Somebody who visits both counts once in each view, and once in the combined one.
 
 Before you rename anything, pick a fixed range, like the last 3 full months. Filter by **Hostname** is `blog.moriel.tech`, to leave out preview sites. Write down visitors, pageviews, the 10 most-read posts, time on page and the top 10 sources. Also keep a copy of everything: site settings → **Imports & exports** → export. (The export has the previews in it, so its totals can be higher.) After the rename, open the same dates again, with the same filter. The numbers should be the same.
 
+## Videos
+
+| Question | Where to look |
+|---|---|
+| How many people pressed play on our sites? | `Video Started`. Its `place` says where, and `post` is the blog |
+| How many went to YouTube? | `YouTube Link Clicked`. Its `kind` is a video or the channel |
+| Did they watch, and for how long? | YouTube Studio → Analytics → traffic sources → **External**. Only for Moriel's own videos |
+
+The numbers won't match YouTube's, which has its own rules for what a view is.
+
 ## Funnels
+
+In Plausible, the goals' names start with `Site:` or `Blog:` ([the list](plausible-setup.md#4-add-the-goals)). The tables here leave that out.
 
 A funnel counts people who did all the steps in this order on the same day. They may do other things in between. It isn't the rate for one post or one game.
 
