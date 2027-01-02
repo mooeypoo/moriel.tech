@@ -4,7 +4,7 @@ import { expect, test, type Page } from '@playwright/test'
 import type { Latest } from '../scripts/feeds'
 
 const ERAS = ['1989', '1992', '1997', '2000', '2012', '2018', 'today', 'future']
-const PAGES = ['/', '/projects', '/projects/dddnd', '/talks', '/talks/wait-tahw', '/contact', '/about', '/speaking', '/now', '/videos']
+const PAGES = ['/', '/projects', '/projects/dddnd', '/talks', '/talks/wait-tahw', '/contact', '/about', '/speaking', '/now', '/videos', '/privacy']
 
 const onScreen = (page: Page) => page.locator('[data-era]').getAttribute('data-era')
 const slider = (page: Page) => page.getByRole('slider')
@@ -800,20 +800,21 @@ test('the site sets no cookies and talks to no other site, in any era', async ({
   expect([...elsewhere]).toEqual([])
 })
 
-test('2018 asks about cookies, sets none, and forgets the answer', async ({ page, context }) => {
+test('2018 links to the real privacy page, and its newsletter keeps nothing', async ({ page, context }) => {
   await open(page, '/', '2018')
-  await expect(page.getByText('This site has no cookies')).toBeVisible()
+  await expect(page.getByText('Join our newsletter!')).toBeVisible()
+  await expect(page.locator('.r-policy a')).toHaveAttribute('href', '/privacy')
   await page.getByRole('button', { name: 'Also block' }).click()
   await expect(page.getByText('wants to show you notifications')).toHaveCount(0)
-  await page.getByRole('button', { name: 'Accept all none of them' }).click()
-  await expect(page.getByText('We\'ll forget your choice')).toBeFocused()
+  await page.getByRole('button', { name: 'Yes, I love email' }).click()
+  await expect(page.getByText('Nothing is on its way')).toBeFocused()
   await page.getByRole('link', { name: 'About', exact: true }).click()
   await expect(page.locator('main h1')).toContainText('Hi')
   await expect(page.locator('.r-asks')).toHaveCount(0)
   expect(await context.cookies()).toEqual([])
   expect(await page.evaluate(() => Object.keys(localStorage))).toEqual(['era'])
   await open(page, '/', '2018')
-  await expect(page.getByText('This site has no cookies')).toBeVisible()
+  await expect(page.getByText('Join our newsletter!')).toBeVisible()
 })
 
 test('2018 counts the minutes of the page you are on', async ({ page }) => {

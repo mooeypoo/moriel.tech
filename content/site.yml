@@ -31,6 +31,9 @@ words:
     more: More projects
   talks:
     all: Everything so far
+  videos:
+    # Under a video that plays on the page.
+    notice: Pressing play connects your browser to YouTube.
   # The invitation at the end of a page.
   invite:
     home: Bring me to your event, team or podcast

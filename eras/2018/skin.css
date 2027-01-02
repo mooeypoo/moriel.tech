@@ -22,6 +22,9 @@
 .e2018 a {
   color: #4338ca;
 }
+.e2018 .r-policy a {
+  color: inherit;
+}
 .e2018 .r-head,
 .e2018 .r-asks,
 .e2018 main,
@@ -87,7 +90,7 @@
 .e2018 .r-asks p:focus {
   outline: 0;
 }
-.e2018 .r-asks .r-cookie p:only-child {
+.e2018 .r-asks .r-letter p:only-child {
   display: block;
 }
 .e2018 .r-bell {
@@ -95,7 +98,7 @@
   border: 1px solid #b9bcd6;
   box-shadow: 0 10px 30px #2b2d4229;
 }
-.e2018 .r-cookie {
+.e2018 .r-letter {
   flex: 1 1 400px;
   background: #2b2d42;
   color: #fff;

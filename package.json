@@ -22,6 +22,7 @@
   },
   "dependencies": {
     "@nuxt/content": "^3.17.1",
+    "@plausible-analytics/tracker": "0.4.7",
     "nuxt": "^4.7.1",
     "vue": "^3.5.48",
     "yaml": "^2.9.1",
