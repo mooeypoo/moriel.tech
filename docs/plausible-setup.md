@@ -33,29 +33,38 @@ The same, in **moriel.tech's** project, with the value `on`.
 
 Site settings → **Goals** → **Add goal**. Names have to match exactly, including capitals.
 
+The display name is only a label. `Site:` is moriel.tech, `Blog:` is the blog, and no mark means both.
+
 **Pageview** goals. These don't cost anything:
 
 | Path | Display name |
 |---|---|
-| `/posts/*/` | `Article Viewed` |
-| `/speaking` | `Speaking Destination Viewed` |
-| `/thanks` | `Message Page Viewed` |
+| `/posts/*/` | `Blog: Article Viewed` |
+| `/speaking` | `Site: Speaking Destination Viewed` |
+| `/thanks` | `Site: Message Page Viewed` |
 | `/**` | `Brand Arrival` |
 
-**Custom event** goals:
+**Custom event** goals. Leave their custom properties empty:
 
-| From moriel.tech | From the blog |
+| Event name | Display name |
 |---|---|
-| `Portfolio Viewed` | `Blog Index Viewed` |
-| `Section Selected` | `Article Engaged` |
-| `Talks Visible` | `Related Article Clicked` |
-| `Talk Opened` | `Portfolio Link Clicked` |
-| `Invite Visible` | `Recording Started` |
-| `Invite Clicked` | |
-| `Speaking Contact Started` | |
-| `Contact Started` | |
-| `Writing Link Clicked` | |
-| `Timeline Used` | |
+| `Portfolio Viewed` | `Site: Portfolio Viewed` |
+| `Section Selected` | `Site: Section Selected` |
+| `Talks Visible` | `Site: Talks Visible` |
+| `Talk Opened` | `Site: Talk Opened` |
+| `Invite Visible` | `Site: Invite Visible` |
+| `Invite Clicked` | `Site: Invite Clicked` |
+| `Speaking Contact Started` | `Site: Speaking Contact Started` |
+| `Contact Started` | `Site: Contact Started` |
+| `Writing Link Clicked` | `Site: Writing Link Clicked` |
+| `Timeline Used` | `Site: Timeline Used` |
+| `Blog Index Viewed` | `Blog: Index Viewed` |
+| `Article Engaged` | `Blog: Article Engaged` |
+| `Related Article Clicked` | `Blog: Related Article Clicked` |
+| `Portfolio Link Clicked` | `Blog: Portfolio Link Clicked` |
+| `Recording Started` | `Blog: Recording Started` |
+| `Video Started` | `Video Started` |
+| `YouTube Link Clicked` | `YouTube Link Clicked` |
 
 Then, under **Custom properties**, add: `place`, `way`, `section`, `kind`, `page`, `to`.
 

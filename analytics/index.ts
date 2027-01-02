@@ -1,5 +1,6 @@
 import { init, track, type PlausibleRequestPayload } from '@plausible-analytics/tracker'
-import { approvedSource, countedAddress, EVENTS, isAllowed, meaningOf, PROPERTY, talkPlace, type Details, type EventName } from './events'
+import { youtubePlayer } from '../utils/work'
+import { approvedSource, countedAddress, EVENTS, isAllowed, meaningOf, PROPERTY, talkPlace, youtubeKind, type Details, type EventName } from './events'
 import { whenSeen } from './seen'
 
 declare const __PUBLIC_PATHS__: string[]
@@ -83,15 +84,21 @@ export function startCounting() {
     if (event.target.closest('.dial button')) return countOnce('Timeline Used')
     const link = event.target.closest('a')
     if (!link) return
-    if (link.closest('.video')) {
+    // The same rule as VideoCover: a plain click plays the video here, and any other click opens YouTube.
+    const plain = event.type === 'click' && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey
+    if (link.closest('.video') && plain && youtubePlayer(link.href)) {
       const place = talkPlace(path)
+      count('Video Started', { place: path === '/videos' ? 'videos' : place })
       // The Videos page plays videos that aren't talks.
       if (place !== 'other') count('Talk Opened', { place, way: 'play' })
       return
     }
     const place = link.closest('footer') ? 'footer' : !link.closest('main') ? 'menu' : link.closest('.invite, .r-invite') ? 'band' : link.matches('.btn, .k-btn') ? 'hero' : 'text'
-    const meaning = meaningOf(new URL(link.href), path, place)
+    const to = new URL(link.href)
+    const meaning = meaningOf(to, path, place)
     if (meaning) count(...meaning)
+    const kind = youtubeKind(to)
+    if (kind) count('YouTube Link Clicked', { kind, place: place === 'menu' || place === 'footer' ? place : 'page' })
   }
   document.addEventListener('input', ({ target }) => {
     if (!(target instanceof HTMLElement)) return

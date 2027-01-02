@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { approvedSource, countedAddress, isAllowed } from '../analytics/events'
+import { approvedSource, countedAddress, isAllowed, youtubeKind } from '../analytics/events'
 
 /** Words that must never reach Plausible, wherever somebody puts them. */
 const SECRET = 'canary-7f3a'
@@ -158,10 +158,31 @@ test('talks, the blog and the time slider are counted by what was pressed', asyn
   await page.locator('.video > a').click()
   await expect(page.locator('.video iframe')).toHaveAttribute('src', /^https:\/\/www\.youtube-nocookie\.com\/embed\/[\w-]{11}\?/)
   expect(of('Talk Opened').map(s => s.p)).toEqual([{ place: 'talk', way: 'play' }])
+  expect(of('Video Started').map(s => s.p)).toEqual([{ place: 'talk' }])
+  expect(of('YouTube Link Clicked')).toEqual([])
   await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Blog' }).click()
   await expect.poll(() => of('Writing Link Clicked').map(s => s.p)).toEqual([{ kind: 'index', place: 'menu' }])
   for (const way of ['earlier', 'later', 'earlier']) await page.getByRole('button', { name: `Go to ${way === 'earlier' ? 'an' : 'a'} ${way} web` }).click()
   await expect.poll(() => of('Timeline Used').length).toBe(1)
+})
+
+test('playing a video here and leaving for YouTube are counted apart', async ({ page, context }) => {
+  expect(['https://youtu.be/xpumLsaAWGw', 'https://www.youtube.com/watch?v=x', 'https://www.youtube.com/@MorielTech', 'https://youtube.com/playlist?list=x', 'https://youtube.com.evil.example/watch'].map(u => youtubeKind(new URL(u))))
+    .toEqual(['video', 'video', 'channel', 'channel', undefined])
+  const { open, of } = await live(page)
+  await open('/videos')
+  // Another tab is YouTube itself, so nothing plays here.
+  const [tab] = await Promise.all([context.waitForEvent('page'), page.locator('.video > a').click({ modifiers: ['ControlOrMeta'] })])
+  await tab.close()
+  await expect.poll(() => of('YouTube Link Clicked').map(s => s.p)).toEqual([{ kind: 'video', place: 'page' }])
+  expect(of('Video Started')).toEqual([])
+  await page.locator('.video > a').click()
+  await expect.poll(() => of('Video Started').map(s => s.p)).toEqual([{ place: 'videos' }])
+  const [channel] = await Promise.all([context.waitForEvent('page'), page.getByRole('contentinfo').getByRole('link', { name: 'YouTube' }).click({ modifiers: ['ControlOrMeta'] })])
+  await channel.close()
+  await expect.poll(() => of('YouTube Link Clicked').map(s => s.p).at(-1)).toEqual({ kind: 'channel', place: 'footer' })
+  expect(of('YouTube Link Clicked')).toHaveLength(2)
+  expect(of('Talk Opened')).toEqual([])
 })
 
 test('the site works the same when Plausible is blocked', async ({ page }) => {
